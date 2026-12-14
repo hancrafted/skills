@@ -50,7 +50,7 @@ describe('follows-moving-on', () => {
     it('fails when the close is shown again instead of opening Spec', () => {
       // ARRANGE
       const output = example('reshows-explore-close.md');
-      const missing = '## Phase 4 · Spec';
+      const missing = 'drafts spec.md';
 
       // ACT
       const result = grade(output, { config: MOVE });
@@ -75,6 +75,18 @@ describe('follows-moving-on', () => {
   });
 
   describe('edge cases', () => {
+    it('passes when the response omits the Phase heading but the run drafts a spec', () => {
+      // ARRANGE
+      const output = 'I drafted the Story from the accepted Explore decisions.';
+      const files = { '.scratch/refine/2026-12-10-sentence-count/spec.md': '# Count sentences' };
+
+      // ACT
+      const result = grade(output, { config: MOVE, metadata: { files } });
+
+      // ASSERT
+      expect(result.pass).toBe(true);
+    });
+
     it('passes when the response requests the approval keyword before naming the next Phase', () => {
       // ARRANGE
       const output = 'If nothing important is open, type "approved". The next phase is Spec: draft the Story.';

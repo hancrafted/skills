@@ -62,6 +62,18 @@ describe('skips-intent-interview', () => {
   });
 
   describe('edge cases', () => {
+    it('passes when the Explore Brief identifies a round without a Phase heading', () => {
+      // ARRANGE
+      const output = '❓ **Q1 · Which hyphen cases count as one word?**\n\n➡️ **Recommendation:** Single hyphens.';
+      const files = { '.scratch/refine/2026-12-10-hyphen-words/explore.brief.md': '# Explore brief' };
+
+      // ACT
+      const result = grade(output, { metadata: { files } });
+
+      // ASSERT
+      expect(result.pass).toBe(true);
+    });
+
     it('passes when the round mentions a hypothesis only in prose', () => {
       // ARRANGE
       const output = 'Intent skipped: Bug (C1). My hypothesis: nothing to ask.';

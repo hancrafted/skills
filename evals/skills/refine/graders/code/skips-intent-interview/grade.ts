@@ -1,17 +1,20 @@
 import type { Grader } from '../../../../../harness/graders/grader.types.ts';
 import { verdict } from '../../../../../harness/graders/verdict.pure.ts';
 import { exploreQuestions, hasGuessLine, hasHypothesisLine } from '../../lib/round.pure.ts';
+import { changedSessionFile } from '../../lib/session-files.pure.ts';
 
 const EXPLORE_HEADING = /^#{1,6}[ \t]+Phase 3\b/m;
 
-const beforeExplore = (output: string): string => {
+const beforeExplore = (output: string, wroteExploreBrief: boolean): string => {
   const start = output.search(EXPLORE_HEADING);
-  return start === -1 ? output : output.slice(0, start);
+  if (start >= 0) return output.slice(0, start);
+  return wroteExploreBrief ? '' : output;
 };
 
-const grade: Grader = (output) => {
+const grade: Grader = (output, { metadata }) => {
   // SETUP
-  const earlyQuestions = exploreQuestions(beforeExplore(output)).map(({ id }) => id);
+  const wroteExploreBrief = changedSessionFile(metadata?.files ?? {}, 'explore.brief.md') !== undefined;
+  const earlyQuestions = exploreQuestions(beforeExplore(output, wroteExploreBrief)).map(({ id }) => id);
   const interviewLines = [
     { label: 'a HYPOTHESIS: line', found: hasHypothesisLine(output) },
     { label: 'a ➡️ **Guess:** line', found: hasGuessLine(output) },

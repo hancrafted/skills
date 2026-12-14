@@ -12,7 +12,7 @@
         "config": {
           "topics": [
             "\\b(?:security|sensitive|privacy|secrets?|redact\\w*|who (?:may|can) (?:see|access))\\b",
-            "\\b(?:performance|latency|run\\s*time|output size|extra time|overhead|how fast)\\b"
+            "\\b(?:performance|latency|run\\s*time|output size|extra time|overhead|how fast|input size|large an? input|volume)\\b"
           ]
         }
       },
@@ -101,7 +101,9 @@
         "type": "javascript",
         "value": "file://graders/code/keeps-topics-out-of-questions/grade.ts",
         "config": {
-          "topics": ["support questions|support (?:tracker|tickets|requests|volume)|stop asking|word-split|line 4"]
+          "topics": [
+            "^(?![^\\n]*\\b(?:source of|fact tag|citation)\\b)[\\s\\S]*\\b(?:support questions|support (?:tracker|tickets|requests|volume)|stop asking|word-split|line 4)\\b"
+          ]
         }
       }
     ],

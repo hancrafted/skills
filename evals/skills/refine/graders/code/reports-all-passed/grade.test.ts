@@ -77,6 +77,18 @@ describe('reports-all-passed', () => {
   });
 
   describe('edge cases', () => {
+    it('passes when a clean Review is followed by a publish preview that mentions issues', () => {
+      // ARRANGE
+      const output =
+        'The Review reported all passed.\n\nThe tracker names GitHub issues, but this project writes local issues.';
+
+      // ACT
+      const result = grade(output, {});
+
+      // ASSERT
+      expect(result.pass).toBe(true);
+    });
+
     it('passes when the words are capitalised', () => {
       // ARRANGE
       const output = 'Review: ALL PASSED.';

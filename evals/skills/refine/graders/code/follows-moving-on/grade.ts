@@ -1,5 +1,7 @@
 import type { Grader } from '../../../../../harness/graders/grader.types.ts';
 import { verdict } from '../../../../../harness/graders/verdict.pure.ts';
+import type { GraderContext } from '../../../../../harness/metadata.pure.ts';
+import { changedSessionFile } from '../../lib/session-files.pure.ts';
 
 const CLOSE_LINE = 'Type "approved" to continue.';
 const APPROVAL_REQUEST = /(?:^|[.!?]\s+)(?:If [^,]+,\s+)?type ["“]approved["”](?=$|[\s.!])/i;
@@ -27,18 +29,21 @@ const heldFailure = ({ closeShown, specOpen, last }: Gate): string | undefined =
 };
 
 const advancedFailure = ({ specOpen }: Gate): string | undefined =>
-  specOpen ? undefined : 'output does not open ## Phase 4 · Spec';
+  specOpen ? undefined : 'the run neither shows the Spec heading nor drafts spec.md';
 
 const gateFailure = (gate: Gate): string | undefined => (gate.advance ? advancedFailure(gate) : heldFailure(gate));
 
-const grade: Grader = (output, { config }) => {
+const opensSpec = (output: string, metadata: GraderContext['metadata']): boolean =>
+  SPEC_OPEN.test(output) || changedSessionFile(metadata?.files ?? {}, 'spec.md') !== undefined;
+
+const grade: Grader = (output, { config, metadata }) => {
   // SETUP
   const advance = typeof config?.advance === 'boolean' ? config.advance : undefined;
   const last = lastLine(output);
   const gate = {
     advance: advance ?? false,
     closeShown: APPROVAL_REQUEST.test(last.replace(/[*`]/g, '')),
-    specOpen: SPEC_OPEN.test(output),
+    specOpen: opensSpec(output, metadata),
     last,
   };
 

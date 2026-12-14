@@ -44,6 +44,22 @@ describe('success cases', () => {
     // ASSERT
     expect(results).toEqual([true, true]);
   });
+
+  it('reads a compact numbered question and its inline prompt', () => {
+    // ARRANGE
+    const output = '- **Q8, intent line 4:** how should we check fewer support questions?';
+    const expected = {
+      id: 'Q8',
+      heading: 'intent line 4',
+      body: 'how should we check fewer support questions?',
+    };
+
+    // ACT
+    const questions = exploreQuestions(output);
+
+    // ASSERT
+    expect(questions).toEqual([expected]);
+  });
   it('reads the id and heading of a question and keeps the lines under it as its body', () => {
     // ARRANGE
     const output = '❓ **C2 · Which concerns do you own?**\n\n1. Product.\n2. Verification.\n';
