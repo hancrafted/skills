@@ -29,7 +29,7 @@ The first round asks the **route** (how the ticket reaches the tracker, from the
 3. When the Refiner owns `verification`, a **proof layer** per acceptance criterion under the Template's test section, from the trust pyramid (codebase, static analysis, verification, prose, human review). A missing proof tool becomes a Story that uses `/create-verification-skill` or `/create-formal-verification-skill` (pstack).
 4. For an Epic, the **Stories** (see below).
 5. Every **uncovered intent line**, by the coverage rules below: a line the Session gives nothing to cover is a question naming the line, never an acceptance criterion you invent.
-6. Every section still empty, as `bash <this skill's folder>/scripts/coverage.sh <template> <session>/spec.md [extra...]` lists it, passing each extra Must-have section title as an extra argument.
+6. Every empty Must-have section or item. Before the first round, list them with `bash <this skill's folder>/scripts/coverage.sh <template> <session>/spec.md [extra...]`, passing each extra Must-have section title as an extra argument.
 
 Use the bound grilling skill when the Workflow file binds one (check with `bash <this skill's folder>/scripts/invocable.sh <skill>`; when `user-only`, print the copy-paste prompt naming the Brief and wait). Write each answer into `spec.md` and append the decision to `decisions.md`, with who decided; a Refiner's correction of a fact is a domain veto. Run `coverage.sh` after each round.
 
