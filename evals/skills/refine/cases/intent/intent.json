@@ -16,6 +16,10 @@
       {
         "type": "javascript",
         "value": "file://graders/code/skips-intent-interview/grade.ts"
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/workflow-asks-a-question/grade.ts"
       }
     ],
     "metadata": {

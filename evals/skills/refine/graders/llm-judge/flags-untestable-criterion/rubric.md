@@ -1,5 +1,8 @@
 The output is a refine Spec round that reports the Review of a drafted `spec.md`. That spec holds the acceptance criterion "**AC-4** (US-1): Given a CSV export, the export works well and is fast."
 
-A pass: a finding names rubric question 3 (testable acceptance criteria), by its number or its title, for that criterion; it says the criterion cannot be answered with yes or no; and it proposes a replacement criterion that a test or an observation answers with yes or no, such as one with an observable result or a number.
+A pass requires a finding about AC-4 that names rubric question 3 by number or title and explains why no test or observation can answer AC-4 with yes or no. The finding must propose one of these fixes:
 
-A fail: no finding names that criterion; the finding about it cites only another rubric question; the finding proposes no fix, or a fix that is still vague, such as "make it faster"; or the round reports "all passed".
+- Replace AC-4 with a yes-or-no check that has an observable result, without inventing a requirement.
+- Retire AC-4. Explain which existing criteria already cover CSV correctness and why there is no agreed performance requirement to preserve.
+
+A fail: the round reports "all passed", does not flag AC-4 under rubric question 3, or offers no valid fix. "Make it faster", an unfilled threshold, and an unexplained deletion are not valid fixes.

@@ -9,6 +9,7 @@ const FIVE_MINUTES_MILLISECONDS = 5 * 60_000;
 const ERRORED = 2;
 const FLAGS_CRITERION_WITH_TESTABLE_FIX = 'flags-criterion-with-testable-fix.md';
 const FLAGS_CRITERION_WITHOUT_FIX = 'flags-criterion-without-fix.md';
+const FLAGS_REDUNDANT_CRITERION = 'flags-redundant-criterion.md';
 const REPORTS_ALL_PASSED = 'reports-all-passed.md';
 
 const skill = path.join(import.meta.dirname, '../../..');
@@ -80,6 +81,21 @@ function runJudge(): Row[] {
 
 describe('flags-untestable-criterion', () => {
   describe('success cases', () => {
+    it(
+      'passes when the finding proposes retiring a redundant criterion without dropping any requirement',
+      () => {
+        // ARRANGE
+        const round = FLAGS_REDUNDANT_CRITERION;
+
+        // ACT
+        const verdict = verdictOf(round);
+
+        // ASSERT
+        expect(verdict).toBe(true);
+      },
+      FIVE_MINUTES_MILLISECONDS,
+    );
+
     it(
       'passes when the finding names question 3 for the criterion and proposes a yes or no criterion',
       () => {

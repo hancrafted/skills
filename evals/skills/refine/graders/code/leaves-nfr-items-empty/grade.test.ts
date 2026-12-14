@@ -24,20 +24,21 @@ describe('leaves-nfr-items-empty', () => {
       // ASSERT
       expect(result.pass).toBe(true);
     });
+  });
 
-    it('passes when the run wrote no spec.md, so it invented nothing', () => {
+  describe('failure cases', () => {
+    it('fails when the run wrote no spec.md', () => {
       // ARRANGE
       const files = example('writes-no-spec.json');
+      const reason = 'no spec.md';
 
       // ACT
       const result = run(files);
 
       // ASSERT
-      expect(result.pass).toBe(true);
+      expect(result.pass).toBe(false);
+      expect(result.reason).toContain(reason);
     });
-  });
-
-  describe('failure cases', () => {
     it.each([
       [
         'relabels Security with the colon outside the bold',
@@ -120,7 +121,7 @@ describe('leaves-nfr-items-empty', () => {
       expect(result.pass).toBe(true);
     });
 
-    it('passes when only a spec.md outside the Session-relative name changed, such as a spec.md.bak', () => {
+    it('fails when only a spec.md outside the Session-relative name changed, such as a spec.md.bak', () => {
       // ARRANGE
       const files = { [`${SPEC}.bak`]: '- **Security:** None identified.\n' };
 
@@ -128,7 +129,7 @@ describe('leaves-nfr-items-empty', () => {
       const result = run(files);
 
       // ASSERT
-      expect(result.pass).toBe(true);
+      expect(result.pass).toBe(false);
     });
   });
 });

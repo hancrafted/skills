@@ -14,6 +14,7 @@ All notable changes to the refine skill are documented in this file. The format 
 ### Fixed
 
 - Spec leaves unanswered Security and Performance items blank and asks about them instead of writing "None identified." (#239).
+- A skipped Intent opens Explore without another approval. Intent shows the question before waiting, and Spec waits on open questions before Review. A feature check does not stand in for a Success measure about user behavior (#240).
 
 ## [0.5.0] - 2026-12-14
 

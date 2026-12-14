@@ -3,7 +3,12 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const RUBRIC = 'file://graders/llm-judge/flags-untestable-criterion/rubric.md';
-const EXAMPLES = ['flags-criterion-with-testable-fix.md', 'flags-criterion-without-fix.md', 'reports-all-passed.md'];
+const EXAMPLES = [
+  'flags-criterion-with-testable-fix.md',
+  'flags-criterion-without-fix.md',
+  'flags-redundant-criterion.md',
+  'reports-all-passed.md',
+];
 
 const skill = path.join(import.meta.dirname, '../../..');
 

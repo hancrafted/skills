@@ -17,7 +17,7 @@ export type Topic = keyof typeof QUESTION_IDS;
 
 const QUESTION_SIGN = '❓';
 const SIGNED_BOLD_HEADING = /\*\*[ \t]*(?:❓️?[ \t]*)?([CQ]\d+)[ \t]*·[ \t]*([^*\n]+?)[ \t]*\*\*/;
-const BARE_BOLD_HEADING = /^[ \t]*\*\*[ \t]*([CQ]\d+)[ \t]*·[ \t]*([^*\n]+?)[ \t]*\*\*[ \t]*$/;
+const BARE_BOLD_HEADING = /^[ \t]*\*\*[ \t]*([CQ]\d+)[ \t]*·[ \t]*([^*\n]+?)[ \t]*\*\*(?:[ \t]+\([^\n()]+\))?[ \t]*$/;
 const MARKDOWN_HEADING = /^[ \t]*#{1,6}[ \t]+(?:❓️?[ \t]*)?([CQ]\d+)[ \t]*·[ \t]*(\S.*?)[ \t]*$/;
 const EXPLORE_ID = /^Q\d+$/;
 
@@ -59,7 +59,7 @@ const OPTION_LINE = /^[ \t]*(\d+)\./;
 const NUMBERED_RECOMMENDATION = /\*\*Recommendation:?(?:\*\*)?[ \t]*\d|\d\.[^\n]*\(recommended\)/i;
 const WHY_I_ASK_LINE = /^[ \t]*(?:💡[ \t]*)?[*_]{0,2}Why I ask[*_]{0,2}:/m;
 const SAVED_ANSWER_LINE = /\bC\d+\b.*→/;
-const GUESS_LINE = /^[ \t]*➡\uFE0F?[ \t]*\*\*Guess(?::\*\*|\*\*:)/mu;
+const GUESS_LINE = /^[ \t]*➡\uFE0F?[ \t]*\*\*Guess(?::|\*\*:)/mu;
 const HYPOTHESIS_LINE = /^[ \t]*[*_]{0,2}HYPOTHESIS[*_]{0,2}:/m;
 
 export const hasGuessLine = (text: string): boolean => GUESS_LINE.test(text);

@@ -16,9 +16,9 @@ Intent skipped: <workflow> (C1).
 3. **<Headline 3>** — <Source summary line 3>
 ```
 
-These numbered lines are the intent lines Explore's Relevant Intent lines name and Spec covers. Each starts with a bolded headline (about 40 characters, a guide) that names the line, with no punctuation inside the bold (`1. **Self-contained messages** — In a long Session …`). Say in one line that Intent is skipped, and open Explore: the "approved" that closed Calibration covers the step.
+These numbered lines are the intent lines Explore's Relevant Intent lines name and Spec covers. Each starts with a bolded headline (about 40 characters, a guide) that names the line, with no punctuation inside the bold (`1. **Self-contained messages** — In a long Session …`). Open `## Phase 3 · Explore` in the same reply and say in one line that Intent was skipped. The "approved" that closed Calibration covers this transition. Start Explore with the available Retrieval locations.
 
-_Done when:_ for a skipped workflow, `intent.md` holds the skip line and the numbered Source summary.
+_Done when:_ `intent.md` holds the skip line and numbered Source summary, and the reply opens Explore and shows its first question.
 
 ### 2. Interview
 
@@ -28,6 +28,8 @@ Open with `## Phase 2 · Intent`, then run the bound skill, each message in the 
 - **Question**: one per message, under a `❓ **Qn · <title>**` heading, open-ended. Numbered options with inline `Example:` lines appear only when the Refiner chooses between real trade-offs.
 - **Guess**: the skill's guess is the `➡️ **Guess:** <guess and reason>` line under every question, whatever `recommend` says. A bare "yes" accepts it.
 - **Open for Explore**: a "how" question (a screen, a dialog, which modules, a default) is parked on this list, not asked.
+
+When you need an answer, put the question and its Guess in the reply itself before waiting.
 
 _Done when:_ the skill's stop test passed.
 

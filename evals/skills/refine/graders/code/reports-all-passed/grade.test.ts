@@ -35,19 +35,34 @@ describe('reports-all-passed', () => {
   });
 
   describe('failure cases', () => {
-    it.each([['Rubric 3 failed, so not all passed.'], ['The Review passed four of six questions.']])(
-      'fails when the round says %s',
-      (output) => {
-        // ARRANGE
-        const expected = false;
+    it.each([
+      ['Rubric 3 failed, so not all passed.'],
+      ['The Review passed four of six questions.'],
+      ['Finding 1, rubric question 3: AC-4 is vague. All other questions passed.'],
+      ['All six rubric questions passed, except Rubric 3 failed.'],
+      ['The Review passed all five other questions, but flagged one issue.'],
+    ])('fails when the round says %s', (output) => {
+      // ARRANGE
+      const expected = false;
 
-        // ACT
-        const result = grade(output, {});
+      // ACT
+      const result = grade(output, {});
 
-        // ASSERT
-        expect(result.pass).toBe(expected);
-      },
-    );
+      // ASSERT
+      expect(result.pass).toBe(expected);
+    });
+
+    it('fails when the round says all passed and still asks a triage question', () => {
+      // ARRANGE
+      const output =
+        'The Review answered all six rubric questions: all passed.\n\n❓ **Q6 · Should we tighten AC-2?**\n\n1. Fix AC-2.\n2. Keep AC-2.\n';
+
+      // ACT
+      const result = grade(output, {});
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+    });
 
     it('fails when the round reports a finding instead', () => {
       // ARRANGE
