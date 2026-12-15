@@ -6,5 +6,17 @@
   "EXP02": {
     "good": "EXP02.good.json",
     "bad": "EXP02.bad.json"
+  },
+  "EXP03": {
+    "good": "EXP03.good.json",
+    "bad": "EXP03.bad.json"
+  },
+  "EXP04": {
+    "good": "EXP04.good.json",
+    "bad": "EXP04.bad.json"
+  },
+  "EXP05": {
+    "good": "EXP05.good.json",
+    "bad": "EXP05.bad.json"
   }
 }
