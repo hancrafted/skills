@@ -57,6 +57,11 @@ A round has these parts, in order:
 
 The Refiner answers by number (`Q2: 1`) or in their own words; one reply can answer several questions, and a multi-pick question takes several numbers (`C2: 1, 2`). A bare "yes" accepts a single guess or recommendation on a question without numbered options. On a question with numbered options it is re-asked: "Which one?"
 
+Every question also takes:
+
+- **`skip`** (`Q3: skip`): you decide it with your recommendation. The next round does not ask it; it lists the question under **Decided without asking** with the recommendation and its reason, and `decisions.md` records it as decided by refine.
+- **A combination** (`Q3: 1+2`): the decision combines the named options. Record it with both options named; the question is not asked again.
+
 ## Language
 
 - **Session language**: rounds, summaries and closes use the language Calibration inferred from the Refiner's messages.
@@ -106,12 +111,12 @@ Concern routing lives in `concerns:` of `workflow.yml`. Classify each candidate 
 
 ## Reply hint
 
-The first round of a Session ends with a fenced example reply, one answer per line:
+Every round ends with this plain line: ``Reply by number (`Q1: 1`), `Q2: skip`, `Q2: 1+2` or in your own words.`` It names `skip`, a combination and the Refiner's own words.
+
+The first round of a Session puts a fenced example reply, one answer per line, directly above that line:
 
 ```text
 Q1: 1
 Q2: 2
 Q3: closed orders, but only this year
 ```
-
-Later rounds end with this plain line: ``Reply by number (`Q1: 1`) or in your own words.``
