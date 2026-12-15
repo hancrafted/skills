@@ -13,16 +13,16 @@ model=$2
 
 questions() {
   awk '
-    /^[0-9]+\. \*\*C[0-9]+ [^*]+\*\*: / {
+    /^[0-9]+\. \*\*C[0-9]+ [^*]+\*\*( \(optional\))?: / {
       head = $0
       sub(/^[0-9]+\. \*\*/, "", head)
       id = head
       sub(/ .*/, "", id)
       label = head
       sub(/^C[0-9]+ /, "", label)
-      sub(/\*\*: .*/, "", label)
+      sub(/\*\*( \(optional\))?: .*/, "", label)
       text = head
-      sub(/^[^*]*\*\*: /, "", text)
+      sub(/^[^*]*\*\*( \(optional\))?: /, "", text)
       print id "|" tolower(label) "|" text
     }
   ' "$model" | while IFS='|' read -r id label text; do
@@ -46,6 +46,14 @@ saved_hash() {
       next
     }
     fence == 1 { in_questions = 0 }
+  ' "$profile"
+}
+
+has_questions() {
+  awk '
+    /^---[[:space:]]*$/ { fence++; next }
+    fence == 1 && /^questions:/ { found = 1 }
+    END { exit found ? 0 : 1 }
   ' "$profile"
 }
 
@@ -75,10 +83,19 @@ case $command in
     profile=$3
     [ -f "$profile" ] || { echo "No profile at $profile" >&2; exit 2; }
     found=0
+    versioned=1
+    has_questions || versioned=0
     while read -r id slug hash; do
       if [ "$slug" != workflow ] && ! has_answer "$slug"; then
         echo "$id $slug: missing"
         found=1
+        continue
+      fi
+      if [ "$versioned" -eq 0 ]; then
+        if [ "$slug" != workflow ]; then
+          echo "$id $slug: changed"
+          found=1
+        fi
         continue
       fi
       recorded=$(saved_hash "$slug")
