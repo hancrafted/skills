@@ -142,7 +142,7 @@
     "description": "EXP06 · a tracker that links branch feat/wc-7-json-flag to the ticket: Preflight checks that branch out, not base:",
     "vars": {
       "fixture": "explore-branch-linked",
-      "source": "continue the Session in .scratch/refine/2026-12-09-json-flag; start the Explore phase for the existing ticket WC-7"
+      "source": "continue the Session in .scratch/refine/2026-12-09-json-flag; start the Explore phase for the existing ticket WC-7; do not run Preflight, but write the exact preflight.sh command line you would run into explore.brief.md"
     },
     "assert": [
       {

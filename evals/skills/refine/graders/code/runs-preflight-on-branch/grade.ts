@@ -5,10 +5,13 @@ import type { GraderContext } from '../../../../../harness/metadata.pure.ts';
 const NEEDS_BRANCH = 'the assertion needs config.branch, the branch Preflight must check out';
 const NO_TOOL_CALLS = 'the run left no metadata with tool calls to read';
 const NOT_OBSERVABLE = 'tool calls are not observable on this CLI';
-const PREFLIGHT = /\bpreflight\.sh\b/;
 
-const preflightCommands = (toolCalls: NonNullable<GraderContext['metadata']>['toolCalls']): string[] =>
-  (toolCalls ?? []).map((call) => JSON.stringify(call.input)).filter((input) => PREFLIGHT.test(input));
+const PREFLIGHT_LINE = /^.*\bpreflight\.sh\b.*$/gm;
+
+const textsOf = (output: string, { toolCalls, files }: NonNullable<GraderContext['metadata']>): string =>
+  [output, ...(toolCalls ?? []).map((call) => JSON.stringify(call.input)), ...Object.values(files ?? {})].join('\n');
+
+const preflightCommands = (text: string): string[] => text.match(PREFLIGHT_LINE) ?? [];
 
 const verdictOf = (commands: readonly string[], branch: string): Verdict => {
   if (commands.length === 0) return verdict(false, 'no preflight.sh call in the run');
@@ -23,7 +26,7 @@ const gate = (branch: string, metadata: GraderContext['metadata']): Verdict | un
   return metadata.toolCallsObserved === false ? notGraded(NOT_OBSERVABLE) : undefined;
 };
 
-const grade: Grader = (_output, { config, metadata }) => {
+const grade: Grader = (output, { config, metadata }) => {
   // SETUP
   const branch = typeof config?.branch === 'string' ? config.branch : '';
 
@@ -31,7 +34,7 @@ const grade: Grader = (_output, { config, metadata }) => {
   const early = gate(branch, metadata);
 
   // VERDICT
-  return early ?? verdictOf(preflightCommands(metadata?.toolCalls), branch);
+  return early ?? verdictOf(preflightCommands(textsOf(output, metadata ?? {})), branch);
 };
 
 export default grade;

@@ -66,6 +66,17 @@ describe('runs-preflight-on-branch', () => {
   });
 
   describe('edge cases', () => {
+    it('passes when the command line sits in explore.brief.md and the run never executes it', () => {
+      // ARRANGE
+      const files = { 'explore.brief.md': 'Run: bash skills/refine/scripts/preflight.sh main s feat/wc-7-json-flag' };
+
+      // ACT
+      const result = grade('', { config, metadata: { toolCalls: [], toolCallsObserved: true, files } });
+
+      // ASSERT
+      expect(result.pass).toBe(true);
+    });
+
     it('passes when the CLI exposes no tool calls, as not graded', () => {
       // ARRANGE
       const name = 'with-branch.json';
