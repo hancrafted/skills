@@ -13,16 +13,16 @@ model=$2
 
 questions() {
   awk '
-    /^[0-9]+\. \*\*C[0-9]+ [^*]+\*\*: / {
+    /^[0-9]+\. \*\*C[0-9]+ [^*]+\*\*( \(optional\))?: / {
       head = $0
       sub(/^[0-9]+\. \*\*/, "", head)
       id = head
       sub(/ .*/, "", id)
       label = head
       sub(/^C[0-9]+ /, "", label)
-      sub(/\*\*: .*/, "", label)
+      sub(/\*\*( \(optional\))?: .*/, "", label)
       text = head
-      sub(/^[^*]*\*\*: /, "", text)
+      sub(/^[^*]*\*\*( \(optional\))?: /, "", text)
       print id "|" tolower(label) "|" text
     }
   ' "$model" | while IFS='|' read -r id label text; do
