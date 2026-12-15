@@ -76,6 +76,8 @@ Every question also takes:
 
 Concern routing lives in `concerns:` of `workflow.yml`. Classify each candidate question, silently, into the first `ask` topic of the Refiner's concerns (C2) that fits; several concerns route as the union of their topics. Ask it in that topic's place, in plain words framed by what the user sees when the Refiner's concerns ask no engineering topic (contracts, seams, architecture, NFRs). A question that fits no `ask` topic is decided by you and listed under **Decided without asking**, with its reason. Wording, section order and story IDs are always decided.
 
+**Unowned findings**: a contract, code or architecture proposal that Explore finds for a concern outside the Refiner's concerns is not a decision. List it under **Decided without asking** as parked, and let `spec.md` hold it only under Open Questions, marked "to be refined further", never under Implementation Decisions.
+
 **Left to implementation**: implementation internals (function names, file layout, private helpers, algorithms inside a seam) are neither asked nor decided; list them under **Left to implementation**, without a reason. A question that changes dependency or import rules is an engineering topic, not an internal.
 
 ## Phase heading and close

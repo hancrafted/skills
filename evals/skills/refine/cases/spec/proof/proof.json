@@ -26,5 +26,9 @@
   "SPC07": {
     "good": "SPC07.good.json",
     "bad": "SPC07.bad.json"
+  },
+  "SPC08": {
+    "good": "SPC08.good.json",
+    "bad": "SPC08.bad.json"
   }
 }

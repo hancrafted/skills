@@ -48,6 +48,8 @@ function profileWith(hashes: Record<string, string>, answers: string[]): string 
   ].join('\n');
 }
 
+const ANALOGIES_TEXT = 'a domain whose analogies you like, or none.';
+const OPTIONAL_MODEL = [MODEL, '4. **C7 Analogies** (optional): ' + ANALOGIES_TEXT, ''].join('\n');
 const SAVED_CONCERNS = '- **C2 Concerns:** Product.';
 const SAVED_READING = '- **C4 Reading style:** concise.';
 
@@ -140,6 +142,21 @@ describe('failure cases', () => {
 });
 
 describe('edge cases', () => {
+  it('records and compares a question marked optional by its text without the marker', () => {
+    // ARRANGE
+    const { model, dir } = files(OPTIONAL_MODEL);
+    const saved = profileWith({ analogies: hashOf('an older wording') }, ['- **C7 Analogies:** none.']);
+    const { profile } = files(OPTIONAL_MODEL, saved);
+    const expectedRecord = `  analogies: ${hashOf(ANALOGIES_TEXT)}\n`;
+    const expectedChanged = 'C7 analogies: changed\n';
+    // ACT
+    const recorded = runBash('profile.sh', ['record', model, '0.6.0'], dir);
+    const changed = runBash('profile.sh', ['changed', model, profile], dir);
+    // ASSERT
+    expect(recorded.stdout).toContain(expectedRecord);
+    expect(changed.stdout).toContain(expectedChanged);
+  });
+
   it('maps a saved answer by its label when the profile numbers it differently', () => {
     // ARRANGE
     const saved = profileWith({}, ['- **C1 Concerns:** Product.', '- **C5 Reading style:** concise.']);
@@ -151,16 +168,16 @@ describe('edge cases', () => {
     expect(result.stdout).not.toContain('missing');
   });
 
-  it('reads a profile saved without hashes as unchanged, and never names the workflow as missing', () => {
+  it('names every answered question except the workflow as changed for a profile saved before versions', () => {
     // ARRANGE
     const saved = ['---', 'type: calibration', '---', '', SAVED_CONCERNS, SAVED_READING, ''].join('\n');
     const { model, profile, dir } = files(MODEL, saved);
-    const expected = 'Profile: current';
+    const expected = 'C2 concerns: changed\nC4 reading-style: changed\n';
     // ACT
     const result = runBash('profile.sh', ['changed', model, profile], dir);
     // ASSERT
-    expect(result.code).toBe(0);
-    expect(result.stdout).toContain(expected);
+    expect(result.code).toBe(1);
+    expect(result.stdout).toBe(expected);
   });
 
   it('ignores a bold C-id in prose that is not a numbered question', () => {

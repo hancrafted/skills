@@ -229,5 +229,27 @@
       "suite": "spec",
       "why": "The Review rubric lists nothing for a passed question and says all passed when none failed, so a sound spec gets no invented finding."
     }
+  },
+  {
+    "description": "SPC08 · Product only: a contract proposal from Explore sits only under Open Questions, marked to be refined further",
+    "vars": {
+      "fixture": "spec-unowned-product",
+      "source": "approved: continue the Session in .scratch/refine/2026-12-11-show-words"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://graders/code/parks-proposal-in-open-questions/grade.ts",
+        "config": {
+          "proposal": "word ?list|return(?:s)? the words",
+          "marker": "to be refined further"
+        }
+      }
+    ],
+    "metadata": {
+      "id": "SPC08",
+      "suite": "spec",
+      "why": "A concern the Refiner does not own gets no decision: Spec holds its findings only under Open Questions, marked to be refined further, never under Implementation Decisions."
+    }
   }
 ]
