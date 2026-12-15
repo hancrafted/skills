@@ -22,7 +22,7 @@ _Done when:_ every proposed change has a verdict in `decisions.md`.
 
 ### 3. Save the profile
 
-When the home's `local/calibration.md` is missing or differs from `calibration.md` with the confirmed changes applied, ask whether to save it as the default. On yes, write it to `local/calibration.md` with `stale_after` set by the interval in the home's `AGENTS.md`. On no, write nothing.
+When the home's `local/calibration.md` is missing or differs from `calibration.md` with the confirmed changes applied, ask whether to save it as the default. On yes, write it to `local/calibration.md` with `stale_after` set by the interval in the home's `AGENTS.md`, and put the output of `bash <this skill's folder>/scripts/profile.sh record <this skill's folder>/references/mental-model.md <metadata.version>` in its front matter: the refine version and each question's hash. On no, write nothing.
 
 _Done when:_ the Refiner answered, and `local/calibration.md` changed only on a yes.
 

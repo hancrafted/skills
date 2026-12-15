@@ -16,7 +16,7 @@ The skill home of `/refine`: the project's answers to its setup, written by Proj
 - `overrides/`: optional, committed. All project prose: one Override file per Phase that needs one, and `grilling-format.md`, which extends refine's default round format and wins only where it differs. Owned by the Maintainer.
 - `templates/`: optional, committed. The project's own Templates, carrying `<!-- Must-have. ... -->` markers; the Template map names them.
 - `local/`: the Refiner's own files, gitignored, written by User setup. Only these are read; anything else here is ignored.
-  - `local/calibration.md`: the Calibration profile the Refiner accepted as their default. Front matter `type: calibration`, `stale_after` (three months after the last write); a stale profile is reviewed with the Refiner before use.
+  - `local/calibration.md`: the Calibration profile the Refiner accepted as their default. Front matter `type: calibration`, `stale_after` (three months after the last write), `refine` (the refine version that saved it) and `questions` (a hash per Calibration question, written by `scripts/profile.sh record`); a stale profile is reviewed with the Refiner before use.
   - `local/grilling-format.md`: optional. Rules the Refiner adds to the grilling format. It may only add rules that do not conflict with the project's.
 
 Session state is not here: it lives in `.scratch/refine/<key>-<slug>/` (`<date>-<slug>` for an idea), gitignored. The project's tracker steps live in `docs/agents/issue-tracker.md`, owned by its own setup.

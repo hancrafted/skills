@@ -52,7 +52,7 @@ const SAVED_CONCERNS = '- **C2 Concerns:** Product.';
 const SAVED_READING = '- **C4 Reading style:** concise.';
 
 describe('success cases', () => {
-  it.fails('records the refine version and one hash per Calibration question', () => {
+  it('records the refine version and one hash per Calibration question', () => {
     // ARRANGE
     const { model, dir } = files(MODEL);
     const expected = [
@@ -70,7 +70,7 @@ describe('success cases', () => {
     expect(result.stdout).toBe(expected);
   });
 
-  it.fails('reports a profile whose recorded hashes all match as following the questions', () => {
+  it('reports a profile whose recorded hashes all match as following the questions', () => {
     // ARRANGE
     const saved = profileWith({ concerns: hashOf(CONCERNS_TEXT), 'reading-style': hashOf(READING_TEXT) }, [
       SAVED_CONCERNS,
@@ -87,7 +87,7 @@ describe('success cases', () => {
 });
 
 describe('failure cases', () => {
-  it.fails('names a question whose text changed since the profile was saved', () => {
+  it('names a question whose text changed since the profile was saved', () => {
     // ARRANGE
     const saved = profileWith({ concerns: hashOf('an older wording'), 'reading-style': hashOf(READING_TEXT) }, [
       SAVED_CONCERNS,
@@ -102,7 +102,7 @@ describe('failure cases', () => {
     expect(result.stdout).toBe(expected);
   });
 
-  it.fails('names a question the profile holds no answer for', () => {
+  it('names a question the profile holds no answer for', () => {
     // ARRANGE
     const saved = profileWith({ concerns: hashOf(CONCERNS_TEXT) }, [SAVED_CONCERNS]);
     const { model, profile, dir } = files(MODEL, saved);
@@ -114,7 +114,7 @@ describe('failure cases', () => {
     expect(result.stdout).toBe(expected);
   });
 
-  it.fails('refuses a call with an unknown command', () => {
+  it('refuses a call with an unknown command', () => {
     // ARRANGE
     const { model, dir } = files(MODEL);
     const expected = 'Usage';
@@ -126,7 +126,7 @@ describe('failure cases', () => {
     expect(result.stderr).toContain(expected);
   });
 
-  it.fails('refuses a missing profile', () => {
+  it('refuses a missing profile', () => {
     // ARRANGE
     const { model, profile, dir } = files(MODEL);
     const expected = 'No profile';
@@ -140,7 +140,7 @@ describe('failure cases', () => {
 });
 
 describe('edge cases', () => {
-  it.fails('maps a saved answer by its label when the profile numbers it differently', () => {
+  it('maps a saved answer by its label when the profile numbers it differently', () => {
     // ARRANGE
     const saved = profileWith({}, ['- **C1 Concerns:** Product.', '- **C5 Reading style:** concise.']);
     const { model, profile, dir } = files(MODEL, saved);
@@ -151,7 +151,7 @@ describe('edge cases', () => {
     expect(result.stdout).not.toContain('missing');
   });
 
-  it.fails('reads a profile saved without hashes as unchanged, and never names the workflow as missing', () => {
+  it('reads a profile saved without hashes as unchanged, and never names the workflow as missing', () => {
     // ARRANGE
     const saved = ['---', 'type: calibration', '---', '', SAVED_CONCERNS, SAVED_READING, ''].join('\n');
     const { model, profile, dir } = files(MODEL, saved);
@@ -163,7 +163,7 @@ describe('edge cases', () => {
     expect(result.stdout).toContain(expected);
   });
 
-  it.fails('ignores a bold C-id in prose that is not a numbered question', () => {
+  it('ignores a bold C-id in prose that is not a numbered question', () => {
     // ARRANGE
     const { model, dir } = files(MODEL);
     // ACT
