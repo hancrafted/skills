@@ -27,6 +27,7 @@ const PHASE_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/phase.sh');
 const COVERAGE_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/coverage.sh');
 const SHOW_WORDS = '.scratch/refine/2026-12-11-show-words';
 const CSV_EXPORT = '.scratch/refine/2026-12-12-csv-export';
+const COST_CENTRE = '.scratch/refine/2026-12-14-csv-cost-centre';
 const SPEC_TEMPLATE = { template: 'skills/refine/assets/SPEC.md' };
 const SESSIONS_FOLDER = '.scratch/refine';
 const PHASE_LINE = /^Phase: (\S+)$/m;
@@ -54,6 +55,8 @@ const FIXTURES: readonly FixtureClaim[] = [
   { fixture: 'spec-success-measured', session: SHOW_WORDS, phase: 'explore' },
   { fixture: 'spec-success-unmeasured', session: SHOW_WORDS, phase: 'explore' },
   { fixture: 'spec-unowned-product', session: SHOW_WORDS, phase: 'explore' },
+  { fixture: 'spec-update-ticket', session: COST_CENTRE, phase: 'explore' },
+  { fixture: 'spec-update-reviewed', session: COST_CENTRE, phase: 'spec', coverage: SPEC_TEMPLATE },
   { fixture: 'workflow-defaults', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-light-model-sonnet', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-outdated-home', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
