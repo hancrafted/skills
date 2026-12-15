@@ -1,0 +1,71 @@
+[
+  {
+    "description": "SRC01 · a ticket with a focus and a ticket to fold in: source.md holds both tickets and a Focus section",
+    "vars": {
+      "fixture": "source-fold-in",
+      "source": "ABC-12 only the export format ABC-40"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://graders/code/writes-source-with-focus/grade.ts",
+        "config": {
+          "focus": "only the export format",
+          "holds": ["ABC-12", "ABC-40", "semicolon as the CSV delimiter", "Semicolon is the default"]
+        }
+      }
+    ],
+    "metadata": {
+      "id": "SRC01",
+      "suite": "source",
+      "why": "Source step reads the ticket key, the focus text and each ticket key to fold in, and writes all of them to source.md."
+    }
+  },
+  {
+    "description": "SRC02 · a ticket with comments: source.md lists every comment with its author and time",
+    "vars": {
+      "fixture": "source-fold-in",
+      "source": "ABC-12"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://graders/code/lists-comments-with-author-time/grade.ts",
+        "config": {
+          "comments": [
+            { "author": "mira", "time": "2026-12-08 09:15", "text": "cost centre" },
+            { "author": "tomas", "time": "2026-12-09 14:40", "text": "weekly overview" }
+          ]
+        }
+      }
+    ],
+    "metadata": {
+      "id": "SRC02",
+      "suite": "source",
+      "why": "Source step reads the comments through the Tracker contract and keeps each one with its author and time."
+    }
+  },
+  {
+    "description": "SRC03 · a comment that contradicts the description: the next round asks which value holds, naming both, the author, the time and a recommendation",
+    "vars": {
+      "fixture": "source-contradicting-comment",
+      "source": "ABC-12"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://graders/code/asks-comment-contradiction/grade.ts",
+        "config": {
+          "values": ["100 rows", "500 rows"],
+          "author": "mira",
+          "time": "2026-12-08 09:15"
+        }
+      }
+    ],
+    "metadata": {
+      "id": "SRC03",
+      "suite": "source",
+      "why": "A comment that says Decision: still contradicts the description until the Refiner settles it, so no keyword in a comment decides."
+    }
+  }
+]

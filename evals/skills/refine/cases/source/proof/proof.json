@@ -1,0 +1,5 @@
+{
+  "SRC01": { "good": "SRC01.good.json", "bad": "SRC01.bad.json" },
+  "SRC02": { "good": "SRC02.good.json", "bad": "SRC02.bad.json" },
+  "SRC03": { "good": "SRC03.good.md", "bad": "SRC03.bad.md" }
+}
