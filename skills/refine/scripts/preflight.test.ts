@@ -35,7 +35,7 @@ describe('success cases', () => {
     expect(checkedOut(result.stdout)).toBe('base\n');
   });
 
-  it.fails('checks out the linked branch instead of the base when one is given', () => {
+  it('checks out the linked branch instead of the base when one is given', () => {
     // ARRANGE
     const work = clone();
 
@@ -47,7 +47,7 @@ describe('success cases', () => {
     expect(checkedOut(result.stdout)).toBe('feature\n');
   });
 
-  it.fails('moves a Session checkout from the base to the linked branch on a second run', () => {
+  it('moves a Session checkout from the base to the linked branch on a second run', () => {
     // ARRANGE
     const work = clone();
     runBash('preflight.sh', ['main', 'session-a'], work);
@@ -61,7 +61,7 @@ describe('success cases', () => {
 });
 
 describe('failure cases', () => {
-  it.fails('exits 1 naming the branch when the linked branch is not on origin', () => {
+  it('exits 1 naming the branch when the linked branch is not on origin', () => {
     // ARRANGE
     const work = clone();
 
