@@ -147,7 +147,7 @@ describe('failure cases', () => {
     expect(result.stderr).toContain(expected);
   });
 
-  it.fails('names each missing required entry and exits 1', () => {
+  it('names each missing required entry and exits 1', () => {
     // ARRANGE
     const { root, dir } = homeWithContract('- **Create an issue**: `gh issue create`.\n');
     const expectedRead = 'Missing Tracker contract entry: Read an issue (docs/agents/issue-tracker.md)';
