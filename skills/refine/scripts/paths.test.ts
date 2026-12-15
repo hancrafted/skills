@@ -20,6 +20,18 @@ function home(files: Record<string, string>): string {
   return dir;
 }
 
+const CONTRACT_HOME = 'docs/agents/skill-home/refine';
+
+function homeWithContract(contract: string | undefined): { root: string; dir: string } {
+  const root = makeDir('paths-contract');
+  const files: Record<string, string> = {
+    [`${CONTRACT_HOME}/workflow.yml`]: 'phases: {}\n',
+  };
+  if (contract !== undefined) files['docs/agents/issue-tracker.md'] = contract;
+  writeTree(root, files);
+  return { root, dir: join(root, CONTRACT_HOME) };
+}
+
 describe('success cases', () => {
   it('passes when every path in workflow.yml resolves relative to the home', () => {
     // ARRANGE
@@ -31,6 +43,30 @@ describe('success cases', () => {
     const expected = 'Paths: ok';
     // ACT
     const result = runBash('paths.sh', [dir], dir);
+    // ASSERT
+    expect(result.code).toBe(0);
+    expect(result.stdout).toContain(expected);
+  });
+
+  it('passes when Read an issue and Update an issue are present, with Linked branch optional', () => {
+    // ARRANGE
+    const { root, dir } = homeWithContract(
+      '- **Read an issue**: `gh issue view`.\n- **Update an issue**: `gh issue edit`.\n',
+    );
+    const expected = 'Paths: ok';
+    // ACT
+    const result = runBash('paths.sh', [dir], root);
+    // ASSERT
+    expect(result.code).toBe(0);
+    expect(result.stdout).toContain(expected);
+  });
+
+  it('accepts headings as well as bold entries', () => {
+    // ARRANGE
+    const { root, dir } = homeWithContract('## Read an issue\n\n## Update an issue\n\n## Linked branch\n');
+    const expected = 'Paths: ok';
+    // ACT
+    const result = runBash('paths.sh', [dir], root);
     // ASSERT
     expect(result.code).toBe(0);
     expect(result.stdout).toContain(expected);
@@ -110,6 +146,19 @@ describe('failure cases', () => {
     expect(result.code).toBe(usageExit);
     expect(result.stderr).toContain(expected);
   });
+
+  it.fails('names each missing required entry and exits 1', () => {
+    // ARRANGE
+    const { root, dir } = homeWithContract('- **Create an issue**: `gh issue create`.\n');
+    const expectedRead = 'Missing Tracker contract entry: Read an issue (docs/agents/issue-tracker.md)';
+    const expectedUpdate = 'Missing Tracker contract entry: Update an issue (docs/agents/issue-tracker.md)';
+    // ACT
+    const result = runBash('paths.sh', [dir], root);
+    // ASSERT
+    expect(result.code).toBe(1);
+    expect(result.stdout).toContain(expectedRead);
+    expect(result.stdout).toContain(expectedUpdate);
+  });
 });
 
 describe('edge cases', () => {
@@ -151,6 +200,27 @@ describe('edge cases', () => {
     const expected = 'Paths: ok';
     // ACT
     const result = runBash('paths.sh', [dir], dir);
+    // ASSERT
+    expect(result.code).toBe(0);
+    expect(result.stdout).toContain(expected);
+  });
+
+  it('does not report a missing Linked branch', () => {
+    // ARRANGE
+    const { root, dir } = homeWithContract('- **Read an issue**: x.\n- **Update an issue**: y.\n');
+    const unexpected = 'Linked branch';
+    // ACT
+    const result = runBash('paths.sh', [dir], root);
+    // ASSERT
+    expect(result.stdout).not.toContain(unexpected);
+  });
+
+  it('skips the check when the project has no Tracker contract file', () => {
+    // ARRANGE
+    const { root, dir } = homeWithContract(undefined);
+    const expected = 'Paths: ok';
+    // ACT
+    const result = runBash('paths.sh', [dir], root);
     // ASSERT
     expect(result.code).toBe(0);
     expect(result.stdout).toContain(expected);
