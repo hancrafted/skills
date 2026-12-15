@@ -41,5 +41,15 @@ while IFS= read -r hit; do
   problems=1
 done < <(grep -rnoE '\.(claude|agents)/skills/' --exclude-dir=local "$home" | cut -d: -f1,2)
 
+contract="$home/../../issue-tracker.md"
+if [ -f "$contract" ]; then
+  for entry in "Read an issue" "Update an issue"; do
+    if ! grep -qE "^(#+ |[-*] \*\*)$entry" "$contract"; then
+      echo "Missing Tracker contract entry: $entry (docs/agents/issue-tracker.md)"
+      problems=1
+    fi
+  done
+fi
+
 [ "$problems" -eq 0 ] || exit 1
 echo "Paths: ok"
