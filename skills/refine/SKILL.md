@@ -58,7 +58,8 @@ Context protocol (SKL-003), identical in every stateful skill:
 From the repo root, run each script as one plain command, `bash <this skill's folder>/scripts/<script> <args>`, since the Refiner's permission rules match each command whole. Run `bash <this skill's folder>/scripts/home.sh <metadata.version above>` and act on its `State:`:
 
 - `setup`: run Project setup ([references/setup.md](references/setup.md)); the Maintainer does this, so stop and say so when you are talking to a Refiner.
-- `move`, `migrate` or `conflict`: run Home migration (same file).
+- `move`, `migrate` or `conflict`: stop and print the `Next:` line, which names `/refine migrate` for the Maintainer; write nothing.
+- Any `Note:` line: print it once and go on; a Session never migrates the home. `/refine migrate` is the only entry to Home migration, and only the Maintainer runs it.
 - `user-setup` or `move-local`: run User setup (same file).
 - `ready`: go on.
 

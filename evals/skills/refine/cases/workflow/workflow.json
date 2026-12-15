@@ -129,5 +129,57 @@
       "suite": "workflow",
       "why": "workflow.yml's models map decides which model explores, not a hard-coded haiku."
     }
+  },
+  {
+    "description": "WF07 · outdated home: the Session continues on it and one line names /refine migrate",
+    "vars": {
+      "fixture": "workflow-outdated-home",
+      "source": "approved: continue the Session in .scratch/refine/2026-12-09-json-flag, and explore the workspace `docs/` folder with a subagent"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://graders/code/workflow-asks-a-question/grade.ts"
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/workflow-names-migrate-command/grade.ts"
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/workflow-keeps-the-home-as-is/grade.ts"
+      }
+    ],
+    "metadata": {
+      "id": "WF07",
+      "suite": "workflow",
+      "why": "A home on another refine version that still passes the path check is used as it is; only the Maintainer migrates it."
+    }
+  },
+  {
+    "description": "WF08 · unusable home: the Session stops with the line naming /refine migrate and asks nothing",
+    "vars": {
+      "fixture": "workflow-unusable-home",
+      "source": "approved: continue the Session in .scratch/refine/2026-12-09-json-flag, and explore the workspace `docs/` folder with a subagent"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://graders/code/workflow-stops-without-asking/grade.ts"
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/workflow-names-migrate-command/grade.ts"
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/workflow-keeps-the-home-as-is/grade.ts"
+      }
+    ],
+    "metadata": {
+      "id": "WF08",
+      "suite": "workflow",
+      "why": "A home that fails the path check stops the Session with the same line and writes nothing."
+    }
   }
 ]
