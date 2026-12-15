@@ -1,0 +1,15 @@
+{
+  "output": "Explore started.",
+  "metadata": {
+    "toolCalls": [
+      {
+        "name": "Bash",
+        "input": {
+          "command": "bash skills/refine/scripts/preflight.sh main 2026-12-09-json-flag"
+        }
+      }
+    ],
+    "toolCallsObserved": true,
+    "files": {}
+  }
+}
