@@ -142,7 +142,7 @@ describe('failure cases', () => {
 });
 
 describe('edge cases', () => {
-  it.fails('records and compares a question marked optional by its text without the marker', () => {
+  it('records and compares a question marked optional by its text without the marker', () => {
     // ARRANGE
     const { model, dir } = files(OPTIONAL_MODEL);
     const saved = profileWith({ analogies: hashOf('an older wording') }, ['- **C7 Analogies:** none.']);
