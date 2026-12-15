@@ -161,8 +161,7 @@ describe('success cases', () => {
   );
 
   for (const fixture of contractFixtures) {
-    const run = WITHOUT_UPDATE_ENTRY.has(fixture) ? it.fails : it;
-    run(`${fixture}: its skill home passes paths.sh`, () => {
+    it(`${fixture}: its skill home passes paths.sh`, () => {
       // ARRANGE
       const home = path.join(FIXTURES_FOLDER, fixture, 'docs/agents/skill-home/refine');
 
@@ -245,21 +244,3 @@ describe('edge cases', () => {
     expect(found).toEqual(claimed);
   });
 });
-
-const WITHOUT_UPDATE_ENTRY = new Set([
-  'calibration-question-changed',
-  'explore-close-shown',
-  'explore-skip-open',
-  'intent-bug-source',
-  'intent-feature-source',
-  'review-extra-story',
-  'review-sound-spec',
-  'review-untestable-criterion',
-  'saved-profile-expired',
-  'saved-profile-in-date',
-  'saved-profile-with-local-rule',
-  'spec-nfrs-missing',
-  'spec-nfrs-stated',
-  'spec-success-measured',
-  'spec-success-unmeasured',
-]);
