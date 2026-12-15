@@ -151,19 +151,7 @@ describe('edge cases', () => {
     expect(result.stdout).not.toContain('missing');
   });
 
-  it('reads a profile saved without hashes as unchanged, and never names the workflow as missing', () => {
-    // ARRANGE
-    const saved = ['---', 'type: calibration', '---', '', SAVED_CONCERNS, SAVED_READING, ''].join('\n');
-    const { model, profile, dir } = files(MODEL, saved);
-    const expected = 'Profile: current';
-    // ACT
-    const result = runBash('profile.sh', ['changed', model, profile], dir);
-    // ASSERT
-    expect(result.code).toBe(0);
-    expect(result.stdout).toContain(expected);
-  });
-
-  it.fails('names every answered question except the workflow as changed for a profile saved before versions', () => {
+  it('names every answered question except the workflow as changed for a profile saved before versions', () => {
     // ARRANGE
     const saved = ['---', 'type: calibration', '---', '', SAVED_CONCERNS, SAVED_READING, ''].join('\n');
     const { model, profile, dir } = files(MODEL, saved);
