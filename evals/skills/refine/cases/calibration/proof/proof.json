@@ -34,5 +34,9 @@
   "CAL09": {
     "good": "CAL09.good.md",
     "bad": "CAL09.bad.md"
+  },
+  "CAL10": {
+    "good": "CAL10.good.md",
+    "bad": "CAL10.bad.md"
   }
 }

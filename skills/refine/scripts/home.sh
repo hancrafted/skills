@@ -6,9 +6,12 @@ version=$1
 home=docs/agents/skill-home/refine
 old_home=docs/refine
 
+note=
+
 report() {
   echo "State: $1"
   echo "Next: $2"
+  [ -z "$note" ] || echo "Note: $note"
 }
 
 recorded_version() {
@@ -24,18 +27,20 @@ if [ -d "$home" ] && [ -f "$old_home/README.md" ]; then
   exit 1
 elif [ ! -f "$home/AGENTS.md" ]; then
   if [ -f "$old_home/README.md" ]; then
-    report move "Run Home migration: move $old_home/ to $home/ on the Maintainer's yes"
+    report move "Stop: $old_home/ is an older home; ask the Maintainer to run /refine migrate, and write nothing"
   else
     report setup "Run Project setup; the Maintainer does this"
   fi
 elif has_roles_key "$home/workflow.yml"; then
-  report migrate "Run Home migration: rename roles: to concerns: in $home/workflow.yml on the Maintainer's yes (keys and lists unchanged)"
-elif [ "$(recorded_version "$home/AGENTS.md")" != "$version" ]; then
-  report migrate "Run Home migration: bring $home/ to refine@$version on the Maintainer's yes"
-elif [ ! -d "$home/local" ] && [ -d "$old_home/local" ]; then
-  report move-local "Run User setup: mv $old_home/local $home/local"
-elif [ ! -d "$home/local" ]; then
-  report user-setup "Run User setup: create $home/local/"
+  report migrate "Stop: $home/workflow.yml still has roles:; ask the Maintainer to run /refine migrate, and write nothing"
 else
-  report ready "Read $home/AGENTS.md and start the Session"
+  recorded=$(recorded_version "$home/AGENTS.md")
+  [ "$recorded" = "$version" ] || note="the home is on refine@$recorded and this skill is refine@$version; the Maintainer runs /refine migrate to update it"
+  if [ ! -d "$home/local" ] && [ -d "$old_home/local" ]; then
+    report move-local "Run User setup: mv $old_home/local $home/local"
+  elif [ ! -d "$home/local" ]; then
+    report user-setup "Run User setup: create $home/local/"
+  else
+    report ready "Read $home/AGENTS.md and start the Session"
+  fi
 fi

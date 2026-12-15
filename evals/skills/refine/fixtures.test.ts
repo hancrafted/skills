@@ -55,6 +55,8 @@ const FIXTURES: readonly FixtureClaim[] = [
   { fixture: 'spec-success-unmeasured', session: SHOW_WORDS, phase: 'explore' },
   { fixture: 'workflow-defaults', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-light-model-sonnet', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
+  { fixture: 'workflow-outdated-home', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
+  { fixture: 'workflow-unusable-home', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-recommend-off', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-teaching-principles', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
 ];
