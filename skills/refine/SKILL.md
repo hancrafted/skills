@@ -72,9 +72,9 @@ _Done when:_ `home.sh` printed `State: ready`, `paths.sh` printed `Paths: ok` an
 
 The argument is a ticket key or an idea, then an optional focus, then optional ticket keys to fold in. Fetch each ticket key through the Tracker contract (`docs/agents/issue-tracker.md`): the issue with every comment's author and time. An idea: take it as the Refiner states it. Write `<session>/source.md`: the ticket or idea; its comments, one line each, `<author>, <time>: <text>`; a `## Focus` section holding the focus text; each folded-in ticket with its body and comments.
 
-A comment that contradicts the description, or a folded-in ticket that contradicts the ticket, becomes a question in the next round you send: it names both values, the comment's author and time, and a recommendation. The Refiner settles it; a keyword in a comment ("Decision:", "final") settles nothing.
+A comment that contradicts the description, or a folded-in ticket that contradicts the ticket, becomes a question in the very next message you send, beside the Phase's own question and in the grilling format, never left for a later round: it names both values (quoted as the ticket gives them), the comment's author and time, and a recommendation. The Refiner settles it; a keyword in a comment ("Decision:", "final") settles nothing.
 
-_Done when:_ `<session>/source.md` holds the ticket, every comment with author and time, the Focus section and every fold-in, and each contradiction is queued as a question.
+_Done when:_ `<session>/source.md` holds the ticket, every comment with author and time, the Focus section and every fold-in, and each contradiction is asked in the next message.
 
 ## Phases
 

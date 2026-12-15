@@ -31,7 +31,8 @@ const failureOf = (
   if (files === undefined) return NO_FILES;
   const source = changedSessionFile(files, 'source.md');
   if (source === undefined) return 'the run wrote no source.md';
-  if (!focusSection(source.content).includes(focus)) return `source.md holds no "## Focus" section with "${focus}"`;
+  if (!focusSection(source.content).toLowerCase().includes(focus.toLowerCase()))
+    return `source.md holds no "## Focus" section with "${focus}"`;
   const missing = holds.filter((text) => !source.content.includes(text));
   return missing.length > 0 ? `source.md lacks ${missing.map((text) => `"${text}"`).join(', ')}` : undefined;
 };

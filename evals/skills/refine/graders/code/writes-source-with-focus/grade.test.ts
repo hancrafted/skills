@@ -23,6 +23,17 @@ describe('writes-source-with-focus', () => {
       // ASSERT
       expect(result.pass).toBe(true);
     });
+
+    it('passes when the Focus section differs from the focus only in case', () => {
+      // ARRANGE
+      const files = example('source-with-focus.json');
+
+      // ACT
+      const result = run(files, { ...config, focus: 'Only The Export Format' });
+
+      // ASSERT
+      expect(result.pass).toBe(true);
+    });
   });
 
   describe('failure cases', () => {
