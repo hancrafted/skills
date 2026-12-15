@@ -10,7 +10,7 @@ const hintOf = (text: string): string => HINT_LINE.exec(text)?.[1]?.replace(/^['
 const argumentHint = (): string => hintOf(readFileSync(SKILL, 'utf8'));
 
 describe('success cases', () => {
-  it.fails('refine argument-hint names a ticket key or idea, a focus and ticket keys to fold in', () => {
+  it('refine argument-hint names a ticket key or idea, a focus and ticket keys to fold in', () => {
     // ARRANGE
     const parts = ['ticket', 'idea', 'focus', 'fold'];
 

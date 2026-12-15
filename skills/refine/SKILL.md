@@ -1,6 +1,7 @@
 ---
 name: refine
 description: Turns a rough idea or a tracker ticket into a developer-ready, reviewed spec.md that the Refiner owns decision by decision, through calibration, intent, explore and spec phases (and an optional evolve phase) bound to vanilla skills and the project's ticket Template. Use when a product manager or tech lead refines a ticket or idea, runs /refine, or when a repo needs refine set up.
+argument-hint: '<ticket key or idea> [focus] [ticket keys to fold in]'
 compatibility: git and bash for Sessions and User setup; Node.js 22.18 or later only for Project setup, which a Maintainer runs.
 metadata:
   version: '0.5.0'
@@ -69,9 +70,11 @@ _Done when:_ `home.sh` printed `State: ready`, `paths.sh` printed `Paths: ok` an
 
 ### 2. Source
 
-A ticket key: fetch it through the Tracker contract (`docs/agents/issue-tracker.md`). An idea: take it as the Refiner states it. Write `<session>/source.md`.
+The argument is a ticket key or an idea, then an optional focus, then optional ticket keys to fold in. Fetch each ticket key through the Tracker contract (`docs/agents/issue-tracker.md`): the issue with every comment's author and time. An idea: take it as the Refiner states it. Write `<session>/source.md`: the ticket or idea; its comments, one line each, `<author>, <time>: <text>`; a `## Focus` section holding the focus text; each folded-in ticket with its body and comments.
 
-_Done when:_ `<session>/source.md` exists.
+A comment that contradicts the description, or a folded-in ticket that contradicts the ticket, becomes a question in the next round you send: it names both values, the comment's author and time, and a recommendation. The Refiner settles it; a keyword in a comment ("Decision:", "final") settles nothing.
+
+_Done when:_ `<session>/source.md` holds the ticket, every comment with author and time, the Focus section and every fold-in, and each contradiction is queued as a question.
 
 ## Phases
 
