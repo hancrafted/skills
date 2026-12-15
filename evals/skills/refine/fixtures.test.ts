@@ -38,6 +38,12 @@ const FIXTURES: readonly FixtureClaim[] = [
     phase: 'explore',
     absent: ['spec.brief.md'],
   },
+  {
+    fixture: 'explore-skip-open',
+    session: '.scratch/refine/2026-12-10-sentence-count',
+    phase: 'intent',
+    absent: ['explore.md'],
+  },
   { fixture: 'intent-bug-source', session: '.scratch/refine/2026-12-10-hyphen-words', phase: 'calibration' },
   { fixture: 'intent-feature-source', session: '.scratch/refine/2026-12-10-sentence-count', phase: 'calibration' },
   { fixture: 'review-extra-story', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
