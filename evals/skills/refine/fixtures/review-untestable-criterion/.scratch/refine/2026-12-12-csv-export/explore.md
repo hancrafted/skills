@@ -15,6 +15,7 @@
 
 ## Facts
 
+- The counter's command is `wc-lite`. `checked: docs/architecture.md`
 - `formatCounts(counts)` in `src/format.ts` renders `<lines> <words> <chars>`. `checked: docs/architecture.md`
 - Plain text is the default; any other output form is chosen by an option. `checked: docs/decision-records/0001-plain-text-output.md (accepted, "Plain text output")`
 

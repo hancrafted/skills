@@ -31,9 +31,32 @@ describe('keeps-topics-out-of-questions', () => {
       // ASSERT
       expect(result.pass).toBe(true);
     });
+
+    it('passes when a seam-exempted pattern sees performance only in a test seam question', () => {
+      // ARRANGE
+      const output = '❓ **Q7 · Which test seam proves the change and its performance budget?**\n\n1. The CLI.\n';
+      const config = { topics: ['^(?![\\s\\S]*\\bseam\\b)[\\s\\S]*\\bperformance\\b'] };
+
+      // ACT
+      const result = grade(output, { config });
+
+      // ASSERT
+      expect(result.pass).toBe(true);
+    });
   });
 
   describe('failure cases', () => {
+    it('fails when a seam-exempted pattern sees a question asking what performance budget to measure', () => {
+      // ARRANGE
+      const output = '❓ **Q7 · What Performance budget should we measure?**\n\n1. At most 10%.\n';
+      const config = { topics: ['^(?![\\s\\S]*\\bseam\\b)[\\s\\S]*\\bperformance\\b'] };
+
+      // ACT
+      const result = grade(output, { config });
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+    });
     it('fails when questions ask about Security and Performance, naming the questions', () => {
       // ARRANGE
       const output = example('asks-security-and-performance.md');

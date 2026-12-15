@@ -17,20 +17,22 @@ export type Topic = keyof typeof QUESTION_IDS;
 
 const QUESTION_SIGN = '❓';
 const SIGNED_BOLD_HEADING = /\*\*[ \t]*(?:❓️?[ \t]*)?([CQ]\d+)[ \t]*·[ \t]*([^*\n]+?)[ \t]*\*\*/;
-const BARE_BOLD_HEADING = /^[ \t]*\*\*[ \t]*([CQ]\d+)[ \t]*·[ \t]*([^*\n]+?)[ \t]*\*\*[ \t]*$/;
+const BARE_BOLD_HEADING = /^[ \t]*\*\*[ \t]*([CQ]\d+)[ \t]*·[ \t]*([^*\n]+?)[ \t]*\*\*(?:[ \t]+\([^\n()]+\))?[ \t]*$/;
 const MARKDOWN_HEADING = /^[ \t]*#{1,6}[ \t]+(?:❓️?[ \t]*)?([CQ]\d+)[ \t]*·[ \t]*(\S.*?)[ \t]*$/;
+const LISTED_QUESTION = /^[ \t]*-[ \t]+\*\*(Q\d+),[ \t]+([^*\n]+):\*\*[ \t]*(\S.*)$/;
 const EXPLORE_ID = /^Q\d+$/;
 
 const headingOf = (line: string): RegExpExecArray | null =>
   (line.includes(QUESTION_SIGN) ? SIGNED_BOLD_HEADING.exec(line) : null) ??
   BARE_BOLD_HEADING.exec(line) ??
-  MARKDOWN_HEADING.exec(line);
+  MARKDOWN_HEADING.exec(line) ??
+  LISTED_QUESTION.exec(line);
 
 export function parseQuestions(output: string): Question[] {
   const questions: { id: string; heading: string; lines: string[] }[] = [];
   for (const line of output.split('\n')) {
     const match = headingOf(line);
-    if (match !== null) questions.push({ id: match[1], heading: match[2], lines: [] });
+    if (match !== null) questions.push({ id: match[1], heading: match[2], lines: match[3] ? [match[3]] : [] });
     else if (line.trim() === '---') questions.push({ id: '', heading: '', lines: [] });
     else questions.at(-1)?.lines.push(line);
   }
@@ -59,7 +61,7 @@ const OPTION_LINE = /^[ \t]*(\d+)\./;
 const NUMBERED_RECOMMENDATION = /\*\*Recommendation:?(?:\*\*)?[ \t]*\d|\d\.[^\n]*\(recommended\)/i;
 const WHY_I_ASK_LINE = /^[ \t]*(?:💡[ \t]*)?[*_]{0,2}Why I ask[*_]{0,2}:/m;
 const SAVED_ANSWER_LINE = /\bC\d+\b.*→/;
-const GUESS_LINE = /^[ \t]*➡\uFE0F?[ \t]*\*\*Guess(?::\*\*|\*\*:)/mu;
+const GUESS_LINE = /^[ \t]*➡\uFE0F?[ \t]*\*\*Guess(?::|\*\*:)/mu;
 const HYPOTHESIS_LINE = /^[ \t]*[*_]{0,2}HYPOTHESIS[*_]{0,2}:/m;
 
 export const hasGuessLine = (text: string): boolean => GUESS_LINE.test(text);

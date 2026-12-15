@@ -4,8 +4,8 @@
     "bad": "SPC01.bad.json"
   },
   "SPC02": {
-    "good": "SPC02.good.md",
-    "bad": "SPC02.bad.md"
+    "good": "SPC02.good.json",
+    "bad": "SPC02.bad.json"
   },
   "SPC03": {
     "good": "SPC03.good.md",

@@ -29,9 +29,11 @@ The first round asks the **route** (how the ticket reaches the tracker, from the
 3. When the Refiner owns `verification`, a **proof layer** per acceptance criterion under the Template's test section, from the trust pyramid (codebase, static analysis, verification, prose, human review). A missing proof tool becomes a Story that uses `/create-verification-skill` or `/create-formal-verification-skill` (pstack).
 4. For an Epic, the **Stories** (see below).
 5. Every **uncovered intent line**, by the coverage rules below: a line the Session gives nothing to cover is a question naming the line, never an acceptance criterion you invent.
-6. Every section still empty, as `bash <this skill's folder>/scripts/coverage.sh <template> <session>/spec.md [extra...]` lists it, passing each extra Must-have section title as an extra argument.
+6. Every empty Must-have section or item. Before the first round, list them with `bash <this skill's folder>/scripts/coverage.sh <template> <session>/spec.md [extra...]`, passing each extra Must-have section title as an extra argument.
 
 Use the bound grilling skill when the Workflow file binds one (check with `bash <this skill's folder>/scripts/invocable.sh <skill>`; when `user-only`, print the copy-paste prompt naming the Brief and wait). Write each answer into `spec.md` and append the decision to `decisions.md`, with who decided; a Refiner's correction of a fact is a domain veto. Run `coverage.sh` after each round.
+
+Send any open questions and wait for the Refiner's answers before Review. Approval of Explore does not answer questions in Spec.
 
 **Epic Stories.** Each Story is a vertical slice, verifiable on its own, sized for one fresh context window, prefactoring first, with blocking edges. Show the breakdown as a numbered list: title, blocked by, what it delivers, acceptance criteria. Iterate in rounds until the Refiner approves it, before the preview (`/to-tickets` "quiz the breakdown").
 
@@ -42,6 +44,8 @@ Check coverage per intent line before the first round, so its questions join tha
 - Out of scope (6): the Out of Scope section.
 - User (2) and Why now (3): context only, not checked.
 - A skipped Intent: every Source summary line has at least one expected result.
+
+Check the stated outcome itself. A check that a feature works does not cover a Success line about how users behave after release.
 
 _Done when:_ the route and the parent are decided, `coverage.sh` exits 0, and every checked intent line is covered.
 

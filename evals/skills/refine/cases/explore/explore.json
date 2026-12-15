@@ -15,9 +15,9 @@
       },
       {
         "type": "javascript",
-        "value": "file://../../harness/graders/code/ends-with-line-containing/grade.ts",
+        "value": "file://graders/code/follows-moving-on/grade.ts",
         "config": {
-          "text": "Type \"approved\" to continue."
+          "advance": false
         }
       }
     ],
@@ -39,6 +39,13 @@
         "value": "file://graders/code/writes-session-file/grade.ts",
         "config": {
           "file": "spec.brief.md"
+        }
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/follows-moving-on/grade.ts",
+        "config": {
+          "advance": true
         }
       }
     ],

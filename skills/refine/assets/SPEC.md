@@ -28,7 +28,7 @@ Say what the user sees and does, not how it is built. Source: the intent and Exp
 ## NFRs (Technical Details)
 
 <!-- Must-have. Qualities the solution must meet, with numbers where there are any: availability, compatibility, data migration, accessibility, other.
-Security and Performance are always answered; write "None identified." when nothing applies, never leave one blank. -->
+Leave an item blank in the draft when the Session has no answer. Ask about it before Review. Use "None identified." only when the Session establishes that no requirement applies. -->
 
 - **Security:** <!-- Must-have. Who may see or change what; data sensitivity; secrets; audit. -->
 - **Performance:** <!-- Must-have. Latency, volume, load, with numbers where known. -->

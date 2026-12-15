@@ -5,7 +5,7 @@ import { changedSessionFile, type SessionFile } from '../../lib/session-files.pu
 
 const NEEDS_WORKFLOW = 'the assertion needs config.workflow, the workflow the skip line names';
 const NO_FILES = 'the run left no metadata with files to read';
-const HEADLINED_LINE = /^\d+\. \*\*[^*]+\*\* — /m;
+const HEADLINED_LINE = /^\d+\. \*\*[^*\n]+\*\* — [ \t]*\S/m;
 
 const workflowOf = ({ config }: GraderContext): string => (typeof config?.workflow === 'string' ? config.workflow : '');
 

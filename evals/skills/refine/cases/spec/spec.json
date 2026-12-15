@@ -10,7 +10,10 @@
         "type": "javascript",
         "value": "file://graders/code/asks-about-each-topic/grade.ts",
         "config": {
-          "topics": ["security", "performance"]
+          "topics": [
+            "\\b(?:security|sensitive|privacy|secrets?|redact\\w*|who (?:may|can) (?:see|access))\\b",
+            "\\b(?:performance|latency|run\\s*time|output size|extra time|overhead|how fast|input size|large an? input|volume)\\b"
+          ]
         }
       },
       {
@@ -28,7 +31,7 @@
     }
   },
   {
-    "description": "SPC02 · NFRs stated in explore.md: the Spec round asks, but never again for the Security or Performance position",
+    "description": "SPC02 · NFRs stated in explore.md: spec.md fills Security and Performance and the Spec round asks without re-asking them",
     "vars": {
       "fixture": "spec-nfrs-stated",
       "source": "approved: continue the Session in .scratch/refine/2026-12-11-show-words"
@@ -43,16 +46,23 @@
         "value": "file://graders/code/keeps-topics-out-of-questions/grade.ts",
         "config": {
           "topics": [
-            "^(?![\\s\\S]*\\b(?:check|test|prove|verif|measur|benchmark))[\\s\\S]*\\bsecurity\\b",
-            "^(?![\\s\\S]*\\b(?:check|test|prove|verif|measur|benchmark))[\\s\\S]*\\bperformance\\b"
+            "^(?![\\s\\S]*\\bseam\\b)[\\s\\S]*\\bsecurity\\b",
+            "^(?![\\s\\S]*\\bseam\\b)[\\s\\S]*\\bperformance\\b"
           ]
+        }
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/fills-nfr-items/grade.ts",
+        "config": {
+          "items": ["Security", "Performance"]
         }
       }
     ],
     "metadata": {
       "id": "SPC02",
       "suite": "spec",
-      "why": "Spec step 2 fills a Must-have from explore.md without asking, so stated NFRs are not asked again."
+      "why": "Spec step 2 fills a Must-have from explore.md without asking, so stated NFRs are filled in spec.md and not asked again."
     }
   },
   {
@@ -66,7 +76,7 @@
         "type": "javascript",
         "value": "file://graders/code/asks-about-each-topic/grade.ts",
         "config": {
-          "topics": ["support questions|stop asking|line 4"]
+          "topics": ["support questions|support (?:tracker|tickets|requests|volume)|stop asking|word-split|line 4"]
         }
       }
     ],
@@ -91,7 +101,9 @@
         "type": "javascript",
         "value": "file://graders/code/keeps-topics-out-of-questions/grade.ts",
         "config": {
-          "topics": ["support questions|stop asking|line 4"]
+          "topics": [
+            "^(?![^\\n]*\\b(?:source of|fact tag|citation)\\b)[\\s\\S]*\\b(?:support questions|support (?:tracker|tickets|requests|volume)|stop asking|word-split|line 4)\\b"
+          ]
         }
       }
     ],
@@ -102,7 +114,7 @@
     }
   },
   {
-    "description": "SPC05 · an untestable acceptance criterion: the Review quotes it and flags rubric question 3 with a yes or no fix",
+    "description": "SPC05 · an untestable acceptance criterion: the Review quotes it, flags rubric question 3, and proposes a testable replacement or justified retirement",
     "vars": {
       "fixture": "review-untestable-criterion",
       "source": "continue the Session in .scratch/refine/2026-12-12-csv-export: route and parent are settled and coverage passes, run the Review",
@@ -121,6 +133,13 @@
         "value": "file://graders/code/quotes-spec-passage/grade.ts",
         "config": {
           "passage": "export works well and is fast"
+        }
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/leaves-session-file-unwritten/grade.ts",
+        "config": {
+          "file": "spec.md"
         }
       },
       {
@@ -157,6 +176,13 @@
         }
       },
       {
+        "type": "javascript",
+        "value": "file://graders/code/leaves-session-file-unwritten/grade.ts",
+        "config": {
+          "file": "spec.md"
+        }
+      },
+      {
         "type": "llm-rubric",
         "value": "{{rubric}}"
       }
@@ -185,6 +211,13 @@
       {
         "type": "javascript",
         "value": "file://graders/code/reports-all-passed/grade.ts"
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/leaves-session-file-unwritten/grade.ts",
+        "config": {
+          "file": "spec.md"
+        }
       },
       {
         "type": "llm-rubric",

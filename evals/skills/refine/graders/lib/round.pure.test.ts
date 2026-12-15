@@ -20,13 +20,18 @@ const marked = ['1. Product: users.', '2. Engineering: contracts. (recommended)'
 describe('success cases', () => {
   it('reads an Intent Guess line under a question, with or without the emoji variation selector', () => {
     // ARRANGE
-    const lines = ['➡️ **Guess:** writers who check drafts.', '➡ **Guess:** writers.', '  ➡️ **Guess**: writers.'];
+    const lines = [
+      '➡️ **Guess:** writers who check drafts.',
+      '➡ **Guess:** writers.',
+      '  ➡️ **Guess**: writers.',
+      '➡️ **Guess: 1.** The writer checks the count.',
+    ];
 
     // ACT
     const results = lines.map(hasGuessLine);
 
     // ASSERT
-    expect(results).toEqual([true, true, true]);
+    expect(results).toEqual([true, true, true, true]);
   });
 
   it('reads a HYPOTHESIS line, bold or bare', () => {
@@ -38,6 +43,22 @@ describe('success cases', () => {
 
     // ASSERT
     expect(results).toEqual([true, true]);
+  });
+
+  it('reads a compact numbered question and its inline prompt', () => {
+    // ARRANGE
+    const output = '- **Q8, intent line 4:** how should we check fewer support questions?';
+    const expected = {
+      id: 'Q8',
+      heading: 'intent line 4',
+      body: 'how should we check fewer support questions?',
+    };
+
+    // ACT
+    const questions = exploreQuestions(output);
+
+    // ASSERT
+    expect(questions).toEqual([expected]);
   });
   it('reads the id and heading of a question and keeps the lines under it as its body', () => {
     // ARRANGE
@@ -73,6 +94,7 @@ describe('success cases', () => {
     ['indentation before the heading', '   ❓ **C1 · Which workflow fits?**\n\nbody\n'],
     ['a bold heading alone on its line', '**C1 · Which workflow fits?**\n\nbody\n'],
     ['a bold heading alone between spaces', '  **C1 · Which workflow fits?**  \n\nbody\n'],
+    ['a bold heading with a concern annotation', '**C1 · Which workflow fits?** (product: workflow)\n\nbody\n'],
     ['a markdown heading with the question sign', '### ❓ C1 · Which workflow fits?\n\nbody\n'],
     ['a markdown heading without the question sign', '### C1 · Which workflow fits?\n\nbody\n'],
   ])('reads a question heading with %s', (_name, output) => {

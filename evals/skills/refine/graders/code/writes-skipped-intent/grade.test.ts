@@ -25,6 +25,17 @@ describe('writes-skipped-intent', () => {
   });
 
   describe('failure cases', () => {
+    it('fails when a numbered headline has no summary', () => {
+      // ARRANGE
+      const files = { [INTENT]: 'Intent skipped: Bug (C1).\n\n1. **Hyphenated words count once** —  \n\n## Notes' };
+
+      // ACT
+      const result = run(files);
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+    });
+
     it('fails when the skip line stands without a numbered, headlined summary line', () => {
       // ARRANGE
       const files = { [INTENT]: example('skip-line-without-summary.md') };
