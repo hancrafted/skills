@@ -21,8 +21,20 @@ _Avoid_: admin, owner
 **Session**: one run of `/refine` for one Source, kept in its Session folder `.scratch/refine/<key>-<slug>/` (`<date>-<slug>` for an idea). Its Phase is read from the files the folder holds.
 _Avoid_: run, conversation
 
-**Source**: what a Session starts from: a ticket key, fetched through the Tracker contract, or an idea as the Refiner stated it. Written to `source.md`.
+**Source**: what a Session starts from: a ticket key, fetched through the Tracker contract with its comments (author and time) and any Fold-ins, or an idea as the Refiner stated it; the text after the key is the Focus. Written to `source.md`.
 _Avoid_: input, origin ticket
+
+**Focus**: the Refiner's text after the ticket key, written as `## Focus` in `source.md`: the change this Session refines, such as new critical information.
+_Avoid_: context, scope note
+
+**Fold-in**: a ticket named in the Focus whose content joins the Source, fetched like the Source with its comments.
+_Avoid_: merge, linked ticket
+
+**Re-entry**: a Session whose Source is a ticket that already exists, often one in development. Spec asks whether to update it or create a new ticket; an update keeps, replaces or moves each current section and publishes through the Tracker contract's update.
+_Avoid_: rework, re-refinement
+
+**Previous refinement**: the section at the end of an updated ticket that holds, verbatim, the parts the Refiner moved out of the live description during Re-entry.
+_Avoid_: history, archive
 
 **Phase**: one of the four steps and an optional fifth of a Session, in order: **Calibration**, **Intent**, **Explore**, **Spec**, then optionally **Evolve**. Each is a port: the Workflow file binds it to skills or a reference.
 _Avoid_: stage, step
@@ -97,7 +109,7 @@ _Avoid_: persona, user profile
 
 ## Checks and gates
 
-**Tracker contract**: the project's `docs/agents/issue-tracker.md`: how to fetch a Source and publish a ticket, including its approval gate. Refine depends on it and never on a tracker.
+**Tracker contract**: the project's `docs/agents/issue-tracker.md`: how to fetch a Source and publish a ticket, including its approval gate. Refine reads its entries by heading: Read an issue (with comment author and time), Update an issue, and an optional Linked branch. Refine depends on it and never on a tracker.
 _Avoid_: Jira adapter, tracker integration
 
 **Fact tag**: the mark on every looked-up fact: `checked: <path or source>` or `assumption`. A Refiner's correction is a **domain veto**, logged in `decisions.md`.
@@ -112,11 +124,11 @@ _Avoid_: QA, approval
 **Project setup**: the Maintainer's one-time setup that writes the skill home `docs/agents/skill-home/refine/` and installs the bound skills; it may use Node.
 _Avoid_: install, init
 
-**Home migration**: the Maintainer's step after a refine upgrade that moves or updates the skill home on their yes, never changing a value they wrote; `scripts/home.sh` says when it is due.
+**Home migration**: the Maintainer's step after a refine upgrade that moves or updates the skill home on their yes, never changing a value they wrote; run only as `/refine migrate`, never from a Session; `scripts/home.sh` says when it is due.
 _Avoid_: upgrade, update
 
 **User setup**: a Refiner's first-Session setup that creates, or moves from the old home, the gitignored `local/` in the skill home; bash only.
 _Avoid_: onboarding
 
-**Preflight**: `scripts/preflight.sh`, which fetches and checks out a read-only worktree of the base branch for Explore to read, so the Refiner never runs git.
+**Preflight**: `scripts/preflight.sh`, which fetches and checks out a read-only worktree for Explore to read, of the base branch or the Source's feature branch, so the Refiner never runs git.
 _Avoid_: git sync, setup
