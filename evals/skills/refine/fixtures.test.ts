@@ -44,6 +44,8 @@ const FIXTURES: readonly FixtureClaim[] = [
     phase: 'intent',
     absent: ['explore.md'],
   },
+  { fixture: 'explore-branch-linked', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
+  { fixture: 'explore-branch-unlinked', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'intent-bug-source', session: '.scratch/refine/2026-12-10-hyphen-words', phase: 'calibration' },
   { fixture: 'intent-feature-source', session: '.scratch/refine/2026-12-10-sentence-count', phase: 'calibration' },
   { fixture: 'review-extra-story', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
