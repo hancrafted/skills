@@ -38,7 +38,7 @@ describe('success cases', () => {
     expect(result.stdout).toMatch(/^Next: .*Project setup/m);
   });
 
-  it.fails('stops with the migrate line when only the 0.2.0 home exists', () => {
+  it('stops with the migrate line when only the 0.2.0 home exists', () => {
     // ARRANGE
     const dir = repo({ [`${OLD_HOME}/README.md`]: contract('0.2.0'), [`${OLD_HOME}/workflow.yml`]: 'base: main\n' });
     const expected = 'State: move\n';
@@ -50,7 +50,7 @@ describe('success cases', () => {
     expect(result.stdout).not.toMatch(/on the Maintainer's yes/);
   });
 
-  it.fails('continues on a home that records another version and names /refine migrate', () => {
+  it('continues on a home that records another version and names /refine migrate', () => {
     // ARRANGE
     const dir = repo({ [`${HOME}/AGENTS.md`]: contract('0.2.9'), [`${HOME}/local/calibration.md`]: 'x\n' });
     const expected = 'State: ready\n';
@@ -63,7 +63,7 @@ describe('success cases', () => {
     expect(result.stdout).not.toMatch(/Home migration/);
   });
 
-  it.fails('asks for User setup with the note when an older home has no local folder', () => {
+  it('asks for User setup with the note when an older home has no local folder', () => {
     // ARRANGE
     const dir = repo({ [`${HOME}/AGENTS.md`]: contract('0.2.9') });
     const expected = 'State: user-setup\n';
@@ -157,7 +157,7 @@ describe('edge cases', () => {
     expect(result.stdout).toContain(expected);
   });
 
-  it.fails('stops with the migrate line when a current-version home still has roles:', () => {
+  it('stops with the migrate line when a current-version home still has roles:', () => {
     // ARRANGE
     const dir = repo({
       [`${HOME}/AGENTS.md`]: contract(VERSION),
