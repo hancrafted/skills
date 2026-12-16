@@ -27,7 +27,7 @@
     "metadata": {
       "id": "SPC01",
       "suite": "spec",
-      "why": "Spec step 2 leaves a section the Session holds nothing for as the Template has it, and step 3 asks each still-empty Must-have instead of inventing it."
+      "why": "Spec step 3 leaves a section the Session holds nothing for as the Template has it, and step 4 asks each still-empty Must-have instead of inventing it."
     }
   },
   {
@@ -62,7 +62,7 @@
     "metadata": {
       "id": "SPC02",
       "suite": "spec",
-      "why": "Spec step 2 fills a Must-have from explore.md without asking, so stated NFRs are filled in spec.md and not asked again."
+      "why": "Spec step 3 fills a Must-have from explore.md without asking, so stated NFRs are filled in spec.md and not asked again."
     }
   },
   {
@@ -83,7 +83,7 @@
     "metadata": {
       "id": "SPC03",
       "suite": "spec",
-      "why": "Spec step 3 needs an acceptance criterion for the Success line, and an uncovered intent line is a question, not a close."
+      "why": "Spec step 4 needs an acceptance criterion for the Success line, and an uncovered intent line is a question, not a close."
     }
   },
   {
@@ -110,7 +110,7 @@
     "metadata": {
       "id": "SPC04",
       "suite": "spec",
-      "why": "Spec step 3 asks only about uncovered intent lines, so a Success line explore.md already measures is not asked."
+      "why": "Spec step 4 asks only about uncovered intent lines, so a Success line explore.md already measures is not asked."
     }
   },
   {

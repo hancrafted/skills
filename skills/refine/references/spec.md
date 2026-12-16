@@ -14,15 +14,9 @@ The Template is the ticket type's Template path. The extra Must-haves are the wo
 
 _Done when:_ `serves.sh` exits 0 and `decisions.md` names the workflow, the ticket type and the Template.
 
-### 2. Draft from what is known
+### 2. Update or new
 
-Copy the Template to `<session>/spec.md`. Fill each section from `intent.md`, `explore.md` and `decisions.md` without asking anything. Read the glossary and decision records only when `workflow.yml` names them as Retrieval locations; use their words and respect them. Never propose or write changes to them. Tag every looked-up fact `checked: <path or source>` or `assumption`. Add the extra Must-haves and the ticket type's domain guidance per section. A finding of a concern outside the Refiner's concerns (`calibration.md` C2), such as a contract or code proposal, goes only under Open Questions as a non-blocking item marked "to be refined further", and Implementation Decisions holds no claim from it. Where the Session holds nothing, leave the section as the Template has it. On an update (step 3), fill each section from the ticket's current description in `source.md` and change only what `## Focus`, the fold-ins, the comments and the Refiner's answers change. An acceptance criterion needs an observable check that `explore.md` or `decisions.md` gives: restating an intent line covers nothing.
-
-_Done when:_ `<session>/spec.md` exists and every filled fact carries a Fact tag.
-
-### 3. Update or new
-
-Skip this step when `source.md` holds an idea and no ticket.
+Skip this step when `source.md` holds an idea and no ticket. Draft nothing before the Refiner answers it.
 
 When `source.md` holds an existing ticket, the first round opens with **update or new**: update this ticket or create a new one, recommending update, because the ticket is the documentation. A new ticket skips the rest of this step.
 
@@ -36,9 +30,15 @@ Write each choice into `decisions.md`.
 
 _Done when:_ the Refiner chose update or new, and on an update every section of the current description has a recorded keep, replace or move.
 
+### 3. Draft from what is known
+
+Copy the Template to `<session>/spec.md`. On an update, apply step 2's recorded choices to the sections they name. Fill each section from `intent.md`, `explore.md` and `decisions.md` without asking anything. Read the glossary and decision records only when `workflow.yml` names them as Retrieval locations; use their words and respect them. Never propose or write changes to them. Tag every looked-up fact `checked: <path or source>` or `assumption`. Add the extra Must-haves and the ticket type's domain guidance per section. A finding of a concern outside the Refiner's concerns (`calibration.md` C2), such as a contract or code proposal, goes only under Open Questions as a non-blocking item marked "to be refined further", and Implementation Decisions holds no claim from it. Where the Session holds nothing, leave the section as the Template has it. On an update (step 3), fill each section from the ticket's current description in `source.md` and change only what `## Focus`, the fold-ins, the comments and the Refiner's answers change. An acceptance criterion needs an observable check that `explore.md` or `decisions.md` gives: restating an intent line covers nothing.
+
+_Done when:_ `<session>/spec.md` exists and every filled fact carries a Fact tag.
+
 ### 4. Grill route, parent and the remaining Must-haves
 
-Unless step 3 settled them, the first round asks the **route** (how the ticket reaches the tracker, from the Tracker contract) and the **parent** (from the ticket type's parent rule). Then ask, in this order, until each has content:
+Unless step 2 settled them, the first round asks the **route** (how the ticket reaches the tracker, from the Tracker contract) and the **parent** (from the ticket type's parent rule). Then ask, in this order, until each has content:
 
 1. The extra Must-haves.
 2. The **test seam**, under the Template's test section: the level where a test proves the change. For a Refiner whose concerns in `concerns:` do not list seams under `ask`, decide it with the reason; otherwise ask.
