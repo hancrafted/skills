@@ -4,10 +4,24 @@ All notable changes to the refine skill are documented in this file. The format 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.6.0] - 2026-12-16
+
+Upgrade: add "Read an issue" and "Update an issue" entries to the project's `docs/agents/issue-tracker.md` (a "Linked branch" entry is optional); `paths.sh` stops every Session that lacks a required entry. A Session no longer migrates the home: only `/refine migrate` does.
+
+### Added
+
+- `paths.sh` checks the Tracker contract entries in `docs/agents/issue-tracker.md` and names each missing one; the contract gains "Update an issue" and optional "Linked branch" entries, and "Read an issue" shows comment author and time (#243).
+- Source takes a ticket key or idea, a focus and ticket keys to fold in, writes every comment with its author and time to `source.md`, and asks each contradiction in the next message, naming both values, the author, the time and a recommendation; `argument-hint` documents the call (#245).
+- Explore reads the ticket's feature branch: `preflight.sh` takes the branch as an optional third argument, Explore takes it from the "Linked branch" entry or asks `Feature branch` first, and a missing branch is reported, never searched for (#246).
+- Spec asks update or new for an existing ticket, asks keep, replace or move per section, moves text verbatim under a last `Previous refinement` section, shows Before and After, and publishes in place through "Update an issue" (#247).
+- Every answer accepts `Q3: skip` (refine decides, listed under Decided without asking) and `Q3: 1+2`; every round ends with a reply hint naming skip, a combination and own words (#248).
+- A concern outside C2 owns no claim: its contract or code proposal stays under Open Questions, marked to be refined further (#249).
+- `profile.sh` records the refine version and a hash per Calibration question; Calibration asks the questions that changed or are missing, lists the unchanged answers, and offers to save a differing answer; a profile saved before 0.6.0 names every answered question but the workflow as changed (#250).
+- An eval that a Session beside another Workflow's branch, worktree folder and `.scratch/<topic>/` changes no file outside `.scratch/refine/<session>/` and `.worktrees/refine-<session>/`; the Copilot adapter allows `shell(bash:*)` so live runs execute skill scripts (#251).
 
 ### Changed
 
+- A Session never migrates the home: `home.sh` prints one Note line naming `/refine migrate` for an older usable home and stops with the same command for a home that needs migration, writing nothing (#244).
 - Spec checks intent-line coverage before its first round and asks each uncovered line in that round, listed in the ask order before the empty sections, instead of inventing an acceptance criterion; restating an intent line covers nothing (#230).
 - Triage names each finding's rubric question by number and title in the question's body and quotes the `spec.md` passage verbatim; it triages only the Review's findings, never gaps the main thread adds or suggestions beside them; the Review reports findings or "all passed", nothing else (#231).
 
