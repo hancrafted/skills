@@ -16,13 +16,29 @@ _Done when:_ `serves.sh` exits 0 and `decisions.md` names the workflow, the tick
 
 ### 2. Draft from what is known
 
-Copy the Template to `<session>/spec.md`. Fill each section from `intent.md`, `explore.md` and `decisions.md` without asking anything. Read the glossary and decision records only when `workflow.yml` names them as Retrieval locations; use their words and respect them. Never propose or write changes to them. Tag every looked-up fact `checked: <path or source>` or `assumption`. Add the extra Must-haves and the ticket type's domain guidance per section. A finding of a concern outside the Refiner's concerns (`calibration.md` C2), such as a contract or code proposal, goes only under Open Questions as a non-blocking item marked "to be refined further", and Implementation Decisions holds no claim from it. Where the Session holds nothing, leave the section as the Template has it. An acceptance criterion needs an observable check that `explore.md` or `decisions.md` gives: restating an intent line covers nothing.
+Copy the Template to `<session>/spec.md`. Fill each section from `intent.md`, `explore.md` and `decisions.md` without asking anything. Read the glossary and decision records only when `workflow.yml` names them as Retrieval locations; use their words and respect them. Never propose or write changes to them. Tag every looked-up fact `checked: <path or source>` or `assumption`. Add the extra Must-haves and the ticket type's domain guidance per section. A finding of a concern outside the Refiner's concerns (`calibration.md` C2), such as a contract or code proposal, goes only under Open Questions as a non-blocking item marked "to be refined further", and Implementation Decisions holds no claim from it. Where the Session holds nothing, leave the section as the Template has it. On an update (step 3), fill each section from the ticket's current description in `source.md` and change only what `## Focus`, the fold-ins, the comments and the Refiner's answers change. An acceptance criterion needs an observable check that `explore.md` or `decisions.md` gives: restating an intent line covers nothing.
 
 _Done when:_ `<session>/spec.md` exists and every filled fact carries a Fact tag.
 
-### 3. Grill route, parent and the remaining Must-haves
+### 3. Update or new
 
-The first round asks the **route** (how the ticket reaches the tracker, from the Tracker contract) and the **parent** (from the ticket type's parent rule). Then ask, in this order, until each has content:
+Skip this step when `source.md` holds an idea and no ticket.
+
+When `source.md` holds an existing ticket, the first round opens with **update or new**: update this ticket or create a new one, recommending update, because the ticket is the documentation. A new ticket skips the rest of this step.
+
+An update takes its route from the ticket and its parent from the ticket as it stands, and asks neither. It asks the **section choices** in that first round: for every section of the ticket's current description, one question with exactly three options, `1. Keep`, `2. Replace`, `3. Move to Previous refinement`. A section the change does not touch is recommended keep.
+
+- A kept section stays as the ticket has it, word for word.
+- A replaced section takes the new text.
+- A moved section takes the new text, and its old text lands verbatim under `## Previous refinement`, the last section of `spec.md`, below any text already there, headed by its section title. Old text the Refiner wants to retain is a move, and it appears nowhere else in `spec.md`.
+
+Write each choice into `decisions.md`.
+
+_Done when:_ the Refiner chose update or new, and on an update every section of the current description has a recorded keep, replace or move.
+
+### 4. Grill route, parent and the remaining Must-haves
+
+Unless step 3 settled them, the first round asks the **route** (how the ticket reaches the tracker, from the Tracker contract) and the **parent** (from the ticket type's parent rule). Then ask, in this order, until each has content:
 
 1. The extra Must-haves.
 2. The **test seam**, under the Template's test section: the level where a test proves the change. For a Refiner whose concerns in `concerns:` do not list seams under `ask`, decide it with the reason; otherwise ask.
@@ -49,25 +65,29 @@ Check the stated outcome itself. A check that a feature works does not cover a S
 
 _Done when:_ the route and the parent are decided, `coverage.sh` exits 0, and every checked intent line is covered.
 
-### 4. Review
+### 5. Review
 
 Dispatch a fresh-context Review subagent on the `top` tier, naming `models.top` from `workflow.yml` in the dispatch. Give it `intent.md`, `spec.md`, the Template and both Template map entries, `references/review-rubric.md` and the project rubric `review.override` names (inline, or a home-relative path). It reports as `review-rubric.md` says.
 
 _Done when:_ the subagent's report exists, either "all passed" or findings that quote `spec.md`.
 
-### 5. Triage
+### 6. Triage
 
 Put each finding of the report to the Refiner as a question in a round, with its proposed fix: keep, fix or drop. Under its `Q<n>` heading, each question's body names the finding's rubric question by number and title (`Rubric 3 · Testable acceptance criteria`) and quotes the passage of `spec.md` verbatim, as the report quoted it. Triage only the report's findings: add none of your own, and relay nothing else from the report. On "all passed" there is nothing to triage. Apply the fixes to `spec.md`, record each verdict in `decisions.md`, then run `coverage.sh` again.
 
 _Done when:_ every finding has a verdict in `decisions.md` and `coverage.sh` exits 0.
 
-### 6. Close and publish through the Tracker contract
+### 7. Close and publish through the Tracker contract
 
-The close shows the coverage (each checked intent line with what covers it), the full approval preview the Tracker contract names, with the ticket type's issue type and parent, and `Type "approved" to continue.` Only "approved" approves: publish what the preview shows, as `docs/agents/issue-tracker.md` says, with no second preview. When anything changed since the preview, show it again with the same call to action. Refine adds no tracker command of its own.
+The close shows the coverage (each checked intent line with what covers it) and the full approval preview the Tracker contract names, with the ticket type's issue type and parent.
 
-_Done when:_ the Refiner typed "approved" on the current preview and the tracker returned a ticket key or URL.
+An update's preview names the ticket it updates and holds two blocks: **Before**, the description as the ticket stands, quoted verbatim, and **After**, the description that will replace it with each section marked kept, replaced or moved, in full.
 
-### 7. Record
+The close's last line is `Type "approved" to continue.` Only "approved" approves: publish what the preview shows, as `docs/agents/issue-tracker.md` says, with no second preview. An update goes through the Tracker contract's **Update an issue**: the comments stay and no new ticket is created. When anything changed since the preview, show it again with the same call to action. Refine adds no tracker command of its own.
+
+_Done when:_ the Refiner typed "approved" on the current preview and the tracker returned a ticket key or URL (an update returns the ticket's own key).
+
+### 8. Record
 
 Write `<session>/published.md` with the key or URL, the workflow, the ticket type, the Template, the date and the findings kept.
 
