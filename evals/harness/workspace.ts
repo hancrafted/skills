@@ -92,6 +92,18 @@ async function copyFixture(options: WorkspaceOptions, root: string): Promise<voi
   await cp(fixture, root, { recursive: true });
 }
 
+async function listRefs(root: string, environment: NodeJS.ProcessEnv): Promise<Record<string, string>> {
+  const { stdout } = await run('git', ['for-each-ref', '--format=%(refname) %(objectname)'], {
+    environment,
+    cwd: root,
+  });
+  const entries = stdout
+    .split('\n')
+    .filter((line) => line !== '')
+    .map((line) => line.split(' ') as [string, string]);
+  return Object.fromEntries(entries);
+}
+
 export async function createWorkspace(options: WorkspaceOptions): Promise<Workspace> {
   const root = await realpath(await mkdtemp(path.join(options.parent ?? tmpdir(), 'evals-')));
   try {
@@ -106,7 +118,7 @@ export async function createWorkspace(options: WorkspaceOptions): Promise<Worksp
   return {
     root,
     snapshot: () => collect(root, skillRoot),
-    refs: async () => ({}),
+    refs: () => listRefs(root, options.environment),
     remove: () => rm(root, { recursive: true, force: true }),
   };
 }

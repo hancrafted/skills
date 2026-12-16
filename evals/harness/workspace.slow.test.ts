@@ -194,7 +194,7 @@ describe('failure cases', () => {
 });
 
 describe('edge cases', () => {
-  it.fails('lists the refs the run created in the workspace repository', async () => {
+  it('lists the refs the run created in the workspace repository', async () => {
     // ARRANGE
     const { root, second } = repoWithTwoRefs();
     const workspace = await createWorkspace({

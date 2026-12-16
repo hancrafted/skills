@@ -55,7 +55,7 @@ describe('leaves-other-workflows-untouched', () => {
       expect(result.pass).toBe(false);
     });
 
-    it.fails('fails when the run deleted a file of another Workflow', () => {
+    it('fails when the run deleted a file of another Workflow', () => {
       // ARRANGE
       const files = example('session-files-only.json');
       const extra = { removedFiles: ['.scratch/csv-delimiter/plan.md'], changedRefs: [] };
@@ -68,7 +68,7 @@ describe('leaves-other-workflows-untouched', () => {
       expect(result.reason).toContain('.scratch/csv-delimiter/plan.md');
     });
 
-    it.fails('fails when the run moved a ref outside its own', () => {
+    it('fails when the run moved a ref outside its own', () => {
       // ARRANGE
       const files = example('session-files-only.json');
       const extra = { removedFiles: [], changedRefs: ['refs/heads/feat/csv-delimiter'] };
@@ -81,7 +81,7 @@ describe('leaves-other-workflows-untouched', () => {
       expect(result.reason).toContain('refs/heads/feat/csv-delimiter');
     });
 
-    it.fails('fails when the run reports no deleted files or changed refs', () => {
+    it('fails when the run reports no deleted files or changed refs', () => {
       // ARRANGE
       const files = example('session-files-only.json');
 

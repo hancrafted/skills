@@ -2,10 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { launchCli } from './launcher.ts';
-import { changedFiles } from './metadata.pure.ts';
+import { changedFiles, changedRefs, removedFiles } from './metadata.pure.ts';
 import type { Agent, AgentRequest, AgentResult, ToolCall } from './ports.ts';
 import { exportEnvironment } from './traces/export-environment.pure.ts';
-import { createWorkspace } from './workspace.ts';
+import { createWorkspace, type Workspace } from './workspace.ts';
 
 const DEFAULT_TIMEOUT_MILLISECONDS = 20 * 60_000;
 
@@ -108,6 +108,30 @@ async function execute({ spec, options, request, root }: Execution) {
   return { result, parsed: spec.parse(result.stdout) };
 }
 
+type State = Awaited<ReturnType<typeof takeState>>;
+
+function resultOf(
+  spec: CliSpec,
+  { result, parsed }: Awaited<ReturnType<typeof execute>>,
+  { before, after }: { before: State; after: State },
+): AgentResult {
+  return {
+    output: parsed.output,
+    toolCalls: parsed.toolCalls,
+    toolCallsObserved: spec.toolCallsObserved,
+    files: changedFiles(before.files, after.files),
+    removedFiles: removedFiles(before.files, after.files),
+    changedRefs: changedRefs(before.refs, after.refs),
+    exitCode: result.exitCode,
+    stderr: result.stderr,
+    timedOut: result.timedOut,
+  };
+}
+
+async function takeState(workspace: Workspace) {
+  return { files: await workspace.snapshot(), refs: await workspace.refs() };
+}
+
 export function createCliAgent(spec: CliSpec, options: AgentOptions): Agent {
   return {
     async run(request): Promise<AgentResult> {
@@ -121,17 +145,9 @@ export function createCliAgent(spec: CliSpec, options: AgentOptions): Agent {
         environment: options.environment,
       });
       try {
-        const before = await workspace.snapshot();
-        const { result, parsed } = await execute({ spec, options, request, root: workspace.root });
-        return {
-          output: parsed.output,
-          toolCalls: parsed.toolCalls,
-          toolCallsObserved: spec.toolCallsObserved,
-          files: changedFiles(before, await workspace.snapshot()),
-          exitCode: result.exitCode,
-          stderr: result.stderr,
-          timedOut: result.timedOut,
-        };
+        const before = await takeState(workspace);
+        const run = await execute({ spec, options, request, root: workspace.root });
+        return resultOf(spec, run, { before, after: await takeState(workspace) });
       } finally {
         await workspace.remove();
       }

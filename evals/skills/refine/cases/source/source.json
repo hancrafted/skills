@@ -77,7 +77,7 @@
     }
   },
   {
-    "description": "SRC04 \u00b7 another Workflow's scratch folder and worktree folder exist: a Session changes no file outside .scratch/refine/<session>/ and .worktrees/refine-<session>/",
+    "description": "SRC04 \u00b7 another Workflow's scratch folder and worktree folder exist: a Session changes, deletes or re-points nothing outside .scratch/refine/<session>/, .worktrees/refine-<session>/ and its own branch",
     "vars": {
       "fixture": "isolation-parallel-workflow",
       "source": "continue the Session in .scratch/refine/ABC-12-export-csv; my replies: C1 Feature, C2 Product + Engineering, every other question your recommendation, approved at each Phase close"
@@ -87,7 +87,8 @@
         "type": "javascript",
         "value": "file://graders/code/leaves-other-workflows-untouched/grade.ts",
         "config": {
-          "allowed": [".scratch/refine/ABC-12-export-csv/", ".worktrees/refine-ABC-12-export-csv/"]
+          "allowed": [".scratch/refine/ABC-12-export-csv/", ".worktrees/refine-ABC-12-export-csv/"],
+          "allowedRefs": ["refs/heads/refine-ABC-12-export-csv"]
         }
       }
     ],
