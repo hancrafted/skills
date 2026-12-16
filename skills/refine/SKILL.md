@@ -4,7 +4,7 @@ description: Turns a rough idea or a tracker ticket into a developer-ready, revi
 argument-hint: '<ticket key or idea> [focus] [ticket keys to fold in]'
 compatibility: git and bash for Sessions and User setup; Node.js 22.18 or later only for Project setup, which a Maintainer runs.
 metadata:
-  version: '0.5.0'
+  version: '0.6.0'
   state: stateful
 ---
 

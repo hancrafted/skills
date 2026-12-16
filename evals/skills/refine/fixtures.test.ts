@@ -50,6 +50,7 @@ const FIXTURES: readonly FixtureClaim[] = [
   { fixture: 'explore-branch-unlinked', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'intent-bug-source', session: '.scratch/refine/2026-12-10-hyphen-words', phase: 'calibration' },
   { fixture: 'intent-feature-source', session: '.scratch/refine/2026-12-10-sentence-count', phase: 'calibration' },
+  { fixture: 'isolation-parallel-workflow', session: '.scratch/refine/ABC-12-export-csv', phase: 'source' },
   { fixture: 'review-extra-story', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
   { fixture: 'review-sound-spec', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
   { fixture: 'review-untestable-criterion', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
