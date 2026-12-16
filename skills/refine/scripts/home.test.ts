@@ -85,7 +85,7 @@ describe('success cases', () => {
     expect(result.stdout).toMatch(/^Next: .*User setup/m);
   });
 
-  it.fails('reports State: migrate for a version difference', () => {
+  it('reports State: migrate for a version difference', () => {
     // ARRANGE
     const dir = repo({ [`${HOME}/AGENTS.md`]: contract('0.2.9'), [`${HOME}/local/calibration.md`]: 'x\n' });
     const expected = 'State: migrate\n';
@@ -97,7 +97,7 @@ describe('success cases', () => {
     expect(result.stdout).toMatch(/^Next: .*Home migration/m);
   });
 
-  it.fails('reports State: ready for a current home', () => {
+  it('reports State: ready for a current home', () => {
     // ARRANGE
     const dir = repo({ [`${HOME}/AGENTS.md`]: contract(VERSION), [`${HOME}/local/calibration.md`]: 'x\n' });
     const expected = 'State: ready\n';
@@ -107,7 +107,7 @@ describe('success cases', () => {
     expect(result.stdout).toContain(expected);
   });
 
-  it.fails('names /refine migrate in the Next line', () => {
+  it('names /refine migrate in the Next line', () => {
     // ARRANGE
     const dir = repo({ [`${HOME}/AGENTS.md`]: contract(VERSION), [`${OLD_HOME}/README.md`]: contract('0.2.0') });
     // ACT
@@ -229,7 +229,7 @@ describe('edge cases', () => {
     expect(result.stdout).toContain(expected);
   });
 
-  it.fails('keeps the setup, move and conflict states', () => {
+  it('keeps the setup, move and conflict states', () => {
     // ARRANGE
     const setup = repo({ 'README.md': 'x\n' });
     const move = repo({ [`${OLD_HOME}/README.md`]: contract('0.2.0') });

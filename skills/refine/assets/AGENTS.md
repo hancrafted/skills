@@ -23,4 +23,4 @@ Session state is not here: it lives in `.scratch/refine/<key>-<slug>/` (`<date>-
 
 Names: lowercase, hyphenated; one file per concern; no other files in this folder.
 
-`generated.by` is the version of refine that last ran setup here; a newer refine migrates this home when it differs.
+`generated.by` is the version of refine that last ran setup here; the Maintainer migrates this home with `/refine migrate` when it differs.

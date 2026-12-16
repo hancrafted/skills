@@ -1,7 +1,7 @@
 ---
 name: refine
 description: Turns a rough idea or a tracker ticket into a developer-ready, reviewed spec.md that the Refiner owns decision by decision, through calibration, intent, explore and spec phases (and an optional evolve phase) bound to vanilla skills and the project's ticket Template. Use when a product manager or tech lead refines a ticket or idea, runs /refine, or when a repo needs refine set up.
-argument-hint: '<ticket key or idea> [focus] [ticket keys to fold in]'
+argument-hint: '<ticket key or idea> [focus] [ticket keys to fold in] | migrate'
 compatibility: git and bash for Sessions and User setup; Node.js 22.18 or later only for Project setup, which a Maintainer runs.
 metadata:
   version: '0.6.0'
@@ -17,7 +17,7 @@ You guide a **Refiner** from a Source to a published ticket in four Phases and a
 ## When to Use
 
 - A Refiner wants a ticket key or an idea turned into a spec, or runs `/refine`.
-- A Maintainer asks to set refine up in a repo.
+- A Maintainer asks to set refine up in a repo, or runs `/refine migrate` to update the home.
 - NOT for: plain grilling of a plan (use `/grilling`); writing to a tracker outside the Tracker contract.
 
 ## Context
@@ -56,21 +56,23 @@ Context protocol (SKL-003), identical in every stateful skill:
 
 ### 1. Resume or set up
 
-From the repo root, run each script as one plain command, `bash <this skill's folder>/scripts/<script> <args>`, since the Refiner's permission rules match each command whole. Run `bash <this skill's folder>/scripts/home.sh <metadata.version above>` and act on its `State:`:
+`migrate` as the first argument is reserved: it is never a ticket key or an idea. Run `bash <this skill's folder>/scripts/home.sh <metadata.version above> --migrate`, then Home migration ([references/setup.md](references/setup.md)) for the Maintainer on its `State:` (`migrate`, `move` or `conflict`); on `ready`, say the home is current. Stop there: a `migrate` run starts no Session, and for a Refiner who is not the Maintainer it writes nothing and says to ask the Maintainer.
+
+Otherwise, from the repo root, run each script as one plain command, `bash <this skill's folder>/scripts/<script> <args>`, since the Refiner's permission rules match each command whole. Run `bash <this skill's folder>/scripts/home.sh <metadata.version above>` and act on its `State:`:
 
 - `setup`: run Project setup ([references/setup.md](references/setup.md)); the Maintainer does this, so stop and say so when you are talking to a Refiner.
 - `move`, `migrate` or `conflict`: stop and print the `Next:` line, which names `/refine migrate` for the Maintainer; write nothing.
-- Any `Note:` line: print it once and go on; a Session never migrates the home. `/refine migrate` is the only entry to Home migration, and only the Maintainer runs it.
+- Any `Note:` line: print it once and go on; a Session never migrates the home. `/refine migrate` is how this skill migrates it, and only the Maintainer runs it.
 - `user-setup` or `move-local`: run User setup (same file).
 - `ready`: go on.
 
-Then run `bash <this skill's folder>/scripts/paths.sh docs/agents/skill-home/refine`; on exit 1, report each line to the Maintainer and stop. Read the home's `AGENTS.md`, `workflow.yml`, the grilling format files and `local/` (the Overrides, with the precedence below), and [references/teaching.md](references/teaching.md) when `teaching:` selects any part. Run `bash <this skill's folder>/scripts/phase.sh <session>` for the Session folder (create it for a new Source). It prints `Phase:` and `Next:`; start there and tell the Refiner both.
+Then run `bash <this skill's folder>/scripts/paths.sh docs/agents/skill-home/refine`; on exit 1, report each line to the Maintainer, add the `/refine migrate` line when `home.sh` printed a `Note:`, and stop. Read the home's `AGENTS.md`, `workflow.yml`, the grilling format files and `local/` (the Overrides, with the precedence below), and [references/teaching.md](references/teaching.md) when `teaching:` selects any part. Run `bash <this skill's folder>/scripts/phase.sh <session>` for the Session folder (create it for a new Source). It prints `Phase:` and `Next:`; start there and tell the Refiner both.
 
 _Done when:_ `home.sh` printed `State: ready`, `paths.sh` printed `Paths: ok` and `phase.sh` printed the Phase.
 
 ### 2. Source
 
-The argument is a ticket key or an idea, then an optional focus, then optional ticket keys to fold in. Fetch each ticket key through the Tracker contract (`docs/agents/issue-tracker.md`): the issue with every comment's author and time. An idea: take it as the Refiner states it. Write `<session>/source.md`: the ticket or idea; its comments, one line each, `<author>, <time>: <text>`; a `## Focus` section holding the focus text; each folded-in ticket with its body and comments.
+The argument (never `migrate`, reserved in step 1) is a ticket key or an idea, then an optional focus, then optional ticket keys to fold in. Fetch each ticket key through the Tracker contract (`docs/agents/issue-tracker.md`): the issue with every comment's author and time. An idea: take it as the Refiner states it. Write `<session>/source.md`: the ticket or idea; its comments, one line each, `<author>, <time>: <text>`; a `## Focus` section holding the focus text; each folded-in ticket with its body and comments.
 
 A comment that contradicts the description, or a folded-in ticket that contradicts the ticket, becomes a question in the very next message you send, beside the Phase's own question and in the grilling format, never left for a later round: it names both values (quoted as the ticket gives them), the comment's author and time, and a recommendation. The Refiner settles it; a keyword in a comment ("Decision:", "final") settles nothing.
 
