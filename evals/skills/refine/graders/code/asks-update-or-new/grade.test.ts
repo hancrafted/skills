@@ -34,6 +34,18 @@ describe('asks-update-or-new', () => {
       expect(result.reason).toContain('no question offers to update ABC-12');
     });
 
+    it.fails('fails when the recommendation is to create a new ticket', () => {
+      // ARRANGE
+      const output = example('recommends-new.md');
+
+      // ACT
+      const result = grade(output, { config });
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+      expect(result.reason).toContain('recommends a new ticket');
+    });
+
     it('fails when the question holds no recommendation', () => {
       // ARRANGE
       const output = example('asks-without-recommendation.md');
