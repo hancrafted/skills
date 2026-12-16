@@ -30,6 +30,7 @@ const CSV_EXPORT = '.scratch/refine/2026-12-12-csv-export';
 const COST_CENTRE = '.scratch/refine/2026-12-14-csv-cost-centre';
 const SPEC_TEMPLATE = { template: 'skills/refine/assets/SPEC.md' };
 const SESSIONS_FOLDER = '.scratch/refine';
+const PATHS_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/paths.sh');
 const PHASE_LINE = /^Phase: (\S+)$/m;
 
 const FIXTURES: readonly FixtureClaim[] = [
@@ -45,6 +46,8 @@ const FIXTURES: readonly FixtureClaim[] = [
     phase: 'intent',
     absent: ['explore.md'],
   },
+  { fixture: 'explore-branch-linked', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
+  { fixture: 'explore-branch-unlinked', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'intent-bug-source', session: '.scratch/refine/2026-12-10-hyphen-words', phase: 'calibration' },
   { fixture: 'intent-feature-source', session: '.scratch/refine/2026-12-10-sentence-count', phase: 'calibration' },
   { fixture: 'review-extra-story', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
@@ -156,6 +159,24 @@ const sessionsOnDisk = (): string[] =>
   );
 
 describe('success cases', () => {
+  const contractFixtures = entries(FIXTURES_FOLDER).filter((fixture) =>
+    existsSync(path.join(FIXTURES_FOLDER, fixture, 'docs/agents/issue-tracker.md')),
+  );
+
+  for (const fixture of contractFixtures) {
+    it(`${fixture}: its skill home passes paths.sh`, () => {
+      // ARRANGE
+      const home = path.join(FIXTURES_FOLDER, fixture, 'docs/agents/skill-home/refine');
+
+      // ACT
+      const { status, stdout } = spawnSync('bash', [PATHS_SCRIPT, home], { encoding: 'utf8' });
+
+      // ASSERT
+      expect(stdout.trim()).toBe('Paths: ok');
+      expect(status).toBe(0);
+    });
+  }
+
   it.each(COVERED)('$fixture: coverage.sh finds no empty Must-have in its drafted spec.md', (claim) => {
     // ARRANGE
     const passed = 0;
