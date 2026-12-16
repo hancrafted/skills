@@ -194,6 +194,29 @@ describe('failure cases', () => {
 });
 
 describe('edge cases', () => {
+  it.fails('lists the refs the run created in the workspace repository', async () => {
+    // ARRANGE
+    const { root, second } = repoWithTwoRefs();
+    const workspace = await createWorkspace({
+      repoRoot: root,
+      skill: 'refine',
+      ref: second,
+      skillDir: '.claude/skills',
+      environment: baseEnvironment,
+    });
+    const before = await workspace.refs();
+    git(workspace.root, 'commit', '-q', '--allow-empty', '-m', 'x');
+    git(workspace.root, 'branch', 'feat/other', 'HEAD');
+
+    // ACT
+    const after = await workspace.refs();
+    await workspace.remove();
+
+    // ASSERT
+    expect(before).toEqual({});
+    expect(Object.keys(after)).toContain('refs/heads/feat/other');
+  });
+
   it('gives two workspaces different folders', async () => {
     // ARRANGE
     const { root, second } = repoWithTwoRefs();

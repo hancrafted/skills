@@ -25,6 +25,7 @@ export interface WorkspaceOptions {
 export interface Workspace {
   readonly root: string;
   snapshot(): Promise<Record<string, string>>;
+  refs(): Promise<Record<string, string>>;
   remove(): Promise<void>;
 }
 
@@ -105,6 +106,7 @@ export async function createWorkspace(options: WorkspaceOptions): Promise<Worksp
   return {
     root,
     snapshot: () => collect(root, skillRoot),
+    refs: async () => ({}),
     remove: () => rm(root, { recursive: true, force: true }),
   };
 }
