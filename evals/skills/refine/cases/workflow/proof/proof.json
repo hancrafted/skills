@@ -24,11 +24,11 @@
     "bad": "WF06.bad.json"
   },
   "WF07": {
-    "good": "WF07.good.md",
-    "bad": "WF07.bad.md"
+    "good": "WF07.good.json",
+    "bad": "WF07.bad.json"
   },
   "WF08": {
-    "good": "WF08.good.md",
-    "bad": "WF08.bad.md"
+    "good": "WF08.good.json",
+    "bad": "WF08.bad.json"
   }
 }

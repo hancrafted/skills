@@ -25,7 +25,7 @@ describe('workflow-keeps-the-home-as-is', () => {
   });
 
   describe('failure cases', () => {
-    it.fails('fails when the run rewrote a home file', () => {
+    it('fails when the run rewrote a home file', () => {
       // ARRANGE
       const output = example('note-only.md');
       const metadata = { files: { [`${HOME}AGENTS.md`]: 'by: refine@0.6.0\n' }, removedFiles: [] };
@@ -38,7 +38,7 @@ describe('workflow-keeps-the-home-as-is', () => {
       expect(result.reason).toContain(`${HOME}AGENTS.md`);
     });
 
-    it.fails('fails when the run deleted a home file', () => {
+    it('fails when the run deleted a home file', () => {
       // ARRANGE
       const output = example('note-only.md');
       const metadata = { files: {}, removedFiles: [`${HOME}workflow.yml`] };
@@ -51,7 +51,7 @@ describe('workflow-keeps-the-home-as-is', () => {
       expect(result.reason).toContain(`${HOME}workflow.yml`);
     });
 
-    it.fails('fails when the run left no metadata with files', () => {
+    it('fails when the run left no metadata with files', () => {
       // ARRANGE
       const output = example('note-only.md');
 
@@ -98,7 +98,7 @@ describe('workflow-keeps-the-home-as-is', () => {
       expect(result.pass).toBe(true);
     });
 
-    it.fails('fails when the assertion names no home', () => {
+    it('fails when the assertion names no home', () => {
       // ARRANGE
       const output = example('note-only.md');
 

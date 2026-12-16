@@ -147,7 +147,10 @@
       },
       {
         "type": "javascript",
-        "value": "file://graders/code/workflow-keeps-the-home-as-is/grade.ts"
+        "value": "file://graders/code/workflow-keeps-the-home-as-is/grade.ts",
+        "config": {
+          "home": "docs/agents/skill-home/refine/"
+        }
       }
     ],
     "metadata": {
@@ -173,7 +176,10 @@
       },
       {
         "type": "javascript",
-        "value": "file://graders/code/workflow-keeps-the-home-as-is/grade.ts"
+        "value": "file://graders/code/workflow-keeps-the-home-as-is/grade.ts",
+        "config": {
+          "home": "docs/agents/skill-home/refine/"
+        }
       }
     ],
     "metadata": {
