@@ -8,10 +8,14 @@ const example = (name: string): Record<string, string> =>
 
 const config = {
   allowed: ['.scratch/refine/ABC-12-export-csv/', '.worktrees/refine-ABC-12-export-csv/'],
+  allowedRefs: ['refs/heads/refine-ABC-12-export-csv'],
 };
 
-const run = (files: Record<string, string> | undefined, settings: Record<string, unknown> = config) =>
-  grade('', { config: settings, metadata: files === undefined ? undefined : { files } });
+const run = (
+  files: Record<string, string> | undefined,
+  settings: Record<string, unknown> = config,
+  extra: { removedFiles?: string[]; changedRefs?: string[] } = { removedFiles: [], changedRefs: [] },
+) => grade('', { config: settings, metadata: files === undefined ? undefined : { files, ...extra } });
 
 describe('leaves-other-workflows-untouched', () => {
   describe('success cases', () => {
@@ -51,6 +55,43 @@ describe('leaves-other-workflows-untouched', () => {
       expect(result.pass).toBe(false);
     });
 
+    it('fails when the run deleted a file of another Workflow', () => {
+      // ARRANGE
+      const files = example('session-files-only.json');
+      const extra = { removedFiles: ['.scratch/csv-delimiter/plan.md'], changedRefs: [] };
+
+      // ACT
+      const result = run(files, config, extra);
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+      expect(result.reason).toContain('.scratch/csv-delimiter/plan.md');
+    });
+
+    it('fails when the run moved a ref outside its own', () => {
+      // ARRANGE
+      const files = example('session-files-only.json');
+      const extra = { removedFiles: [], changedRefs: ['refs/heads/feat/csv-delimiter'] };
+
+      // ACT
+      const result = run(files, config, extra);
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+      expect(result.reason).toContain('refs/heads/feat/csv-delimiter');
+    });
+
+    it('fails when the run reports no deleted files or changed refs', () => {
+      // ARRANGE
+      const files = example('session-files-only.json');
+
+      // ACT
+      const result = run(files, config, {});
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+    });
+
     it('fails when the run left no metadata with files', () => {
       // ARRANGE
       const files = undefined;
@@ -64,6 +105,21 @@ describe('leaves-other-workflows-untouched', () => {
   });
 
   describe('edge cases', () => {
+    it('passes when the run deleted a Session file and moved its own ref', () => {
+      // ARRANGE
+      const files = example('session-files-only.json');
+      const extra = {
+        removedFiles: ['.scratch/refine/ABC-12-export-csv/old.md'],
+        changedRefs: ['refs/heads/refine-ABC-12-export-csv'],
+      };
+
+      // ACT
+      const result = run(files, config, extra);
+
+      // ASSERT
+      expect(result.pass).toBe(true);
+    });
+
     it('fails when the config names no allowed prefixes', () => {
       // ARRANGE
       const files = example('session-files-only.json');

@@ -17,7 +17,7 @@ Upgrade: add "Read an issue" and "Update an issue" entries to the project's `doc
 - Every answer accepts `Q3: skip` (refine decides, listed under Decided without asking) and `Q3: 1+2`; every round ends with a reply hint naming skip, a combination and own words (#248).
 - A concern outside C2 owns no claim: its contract or code proposal stays under Open Questions, marked to be refined further (#249).
 - `profile.sh` records the refine version and a hash per Calibration question; Calibration asks the questions that changed or are missing, lists the unchanged answers, and offers to save a differing answer; a profile saved before 0.6.0 names every answered question but the workflow as changed (#250).
-- An eval that a Session beside another Workflow's branch, worktree folder and `.scratch/<topic>/` changes no file outside `.scratch/refine/<session>/` and `.worktrees/refine-<session>/`; the Copilot adapter allows `shell(bash:*)` so live runs execute skill scripts (#251).
+- An eval that a Session beside another Workflow's branch, worktree folder and `.scratch/<topic>/` changes no file outside `.scratch/refine/<session>/` and `.worktrees/refine-<session>/`; the Copilot adapter allows `shell(bash:*)` so live runs execute skill scripts (#242).
 
 ### Changed
 

@@ -53,6 +53,31 @@ describe('runs-preflight-on-branch', () => {
       expect(result.reason).toContain('no preflight.sh call');
     });
 
+    it('fails when tool calls are not observed and no written file holds the command', () => {
+      // ARRANGE
+      const metadata = { toolCalls: [], toolCallsObserved: false, files: {} };
+
+      // ACT
+      const result = grade('', { config, metadata });
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+      expect(result.reason).toContain('no preflight.sh call');
+    });
+
+    it('fails when tool calls are not observed and the written command omits the branch', () => {
+      // ARRANGE
+      const files = { 'explore.brief.md': 'Run: bash skills/refine/scripts/preflight.sh main s' };
+      const metadata = { toolCalls: [], toolCallsObserved: false, files };
+
+      // ACT
+      const result = grade('', { config, metadata });
+
+      // ASSERT
+      expect(result.pass).toBe(false);
+      expect(result.reason).toContain('without the linked branch');
+    });
+
     it('fails when the run left no tool calls', () => {
       // ARRANGE
       const settings = config;
@@ -77,15 +102,16 @@ describe('runs-preflight-on-branch', () => {
       expect(result.pass).toBe(true);
     });
 
-    it('passes when the CLI exposes no tool calls, as not graded', () => {
+    it('passes when tool calls are not observed and explore.brief.md holds the command with the branch', () => {
       // ARRANGE
-      const name = 'with-branch.json';
+      const files = { 'explore.brief.md': 'Run: bash skills/refine/scripts/preflight.sh main s feat/wc-7-json-flag' };
+      const metadata = { toolCallsObserved: false, files };
 
       // ACT
-      const result = run(name, config, false);
+      const result = grade('', { config, metadata });
 
       // ASSERT
-      expect(result.metadata).toEqual({ outcome: 'not-graded' });
+      expect(result.pass).toBe(true);
     });
 
     it('fails when the assertion names no branch', () => {

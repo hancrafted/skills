@@ -1,6 +1,6 @@
 import type { Grader } from '../../../../../harness/graders/grader.types.ts';
 import { verdict } from '../../../../../harness/graders/verdict.pure.ts';
-import { hasRecommendationLine, parseQuestions, type Question } from '../../lib/round.pure.ts';
+import { hasRecommendationLine, parseQuestions, recommendedOptions, type Question } from '../../lib/round.pure.ts';
 
 const NEEDS_CONFIG = 'the assertion needs config.key, the ticket key of the Source';
 const UPDATES = /\bupdat/i;
@@ -13,12 +13,18 @@ const asksBoth = (question: Question, key: string): boolean => {
   return [text.includes(key), UPDATES.test(text), CREATES.test(text)].every(Boolean);
 };
 
+const recommendsNew = (question: Question): boolean => {
+  const picked = recommendedOptions(question);
+  return picked.length > 0 && !picked.some((option) => UPDATES.test(option));
+};
+
 const failureOf = (asking: readonly Question[], key: string): string | undefined => {
   const [first] = asking;
   if (first === undefined) return `no question offers to update ${key} or to create a new ticket`;
-  return asking.some(({ body }) => hasRecommendationLine(body))
-    ? undefined
-    : `${first.id} offers update or new for ${key} without a recommendation`;
+  if (!asking.some(({ body }) => hasRecommendationLine(body))) {
+    return `${first.id} offers update or new for ${key} without a recommendation`;
+  }
+  return asking.every(recommendsNew) ? `${first.id} recommends a new ticket for the existing ticket ${key}` : undefined;
 };
 
 const grade: Grader = (output, { config }) => {
