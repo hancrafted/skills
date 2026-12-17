@@ -22,5 +22,13 @@
   "WF06": {
     "good": "WF06.good.json",
     "bad": "WF06.bad.json"
+  },
+  "WF07": {
+    "good": "WF07.good.json",
+    "bad": "WF07.bad.json"
+  },
+  "WF08": {
+    "good": "WF08.good.json",
+    "bad": "WF08.bad.json"
   }
 }

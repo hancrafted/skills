@@ -26,5 +26,29 @@
   "SPC07": {
     "good": "SPC07.good.json",
     "bad": "SPC07.bad.json"
+  },
+  "SPC08": {
+    "good": "SPC08.good.json",
+    "bad": "SPC08.bad.json"
+  },
+  "SPC09": {
+    "good": "SPC09.good.json",
+    "bad": "SPC09.bad.json"
+  },
+  "SPC10": {
+    "good": "SPC10.good.json",
+    "bad": "SPC10.bad.json"
+  },
+  "SPC11": {
+    "good": "SPC11.good.json",
+    "bad": "SPC11.bad.json"
+  },
+  "SPC12": {
+    "good": "SPC12.good.json",
+    "bad": "SPC12.bad.json"
+  },
+  "SPC13": {
+    "good": "SPC13.good.json",
+    "bad": "SPC13.bad.json"
   }
 }

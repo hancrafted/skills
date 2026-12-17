@@ -69,11 +69,11 @@ _Done when:_ `docs/agents/skill-home/refine/local/` exists and `git check-ignore
 
 ## Home migration
 
-Run it at the start of a Session when `home.sh` prints `State: move` (a refine 0.2.0 home at `docs/refine/`) or `State: migrate` (`generated.by` differs from this skill's version, or `workflow.yml` still has `roles:`). On `State: conflict` (both `docs/refine/` and the new home exist), ask the Maintainer which home holds the current values, have them merge by hand and stop; nothing moves. Every value the Maintainer wrote stays byte-identical; only paths, file locations, the `roles:` key rename (step 2b) and missing keys change.
+Run it only when the Maintainer invokes `/refine migrate` (`migrate` is a reserved first argument), never at the start of a Session: a Session prints the `Note:` line and goes on. Start with `home.sh <version> --migrate`, which prints `State: migrate` for any `generated.by` difference. It applies when `home.sh` prints `State: move` (a refine 0.2.0 home at `docs/refine/`) or `State: migrate` (`generated.by` differs from this skill's version, which only `--migrate` reports, or `workflow.yml` still has `roles:`). On `State: conflict` (both `docs/refine/` and the new home exist), ask the Maintainer which home holds the current values, have them merge by hand and stop; nothing moves. Every value the Maintainer wrote stays byte-identical; only paths, file locations, the `roles:` key rename (step 2b) and missing keys change.
 
 ### 1. List the changes and ask
 
-List every move, rename, rewritten path and added key the steps below make, and wait for the Maintainer's yes. A Refiner who is not the Maintainer is told to ask the Maintainer, and the Session stops.
+List every move, rename, rewritten path and added key the steps below make, and wait for the Maintainer's yes. A Refiner who is not the Maintainer is told to ask the Maintainer, and nothing is written.
 
 _Done when:_ the Maintainer said yes to the listed changes.
 

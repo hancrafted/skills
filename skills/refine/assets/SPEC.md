@@ -58,3 +58,7 @@ No file paths or code snippets: they go stale. Tag each fact checked or assumpti
 <!-- Must-have. Numbered questions someone can answer, each marked blocking or non-blocking, and the behaviour it affects.
 1. **Blocking**: <question>
 "None identified." when there are none (no numbered items). -->
+
+## Previous refinement
+
+<!-- Optional, the last section. Only an update fills it: the verbatim text of each section the Refiner moved out of the ticket's description, each under its own `###` section title. Remove the section when nothing moved. A project's Template may render it collapsed. -->

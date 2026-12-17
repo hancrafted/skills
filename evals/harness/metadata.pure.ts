@@ -5,6 +5,8 @@ export interface RunMetadata {
   readonly toolCalls: readonly ToolCall[];
   readonly toolCallsObserved: boolean;
   readonly files: Readonly<Record<string, string>>;
+  readonly removedFiles?: readonly string[];
+  readonly changedRefs?: readonly string[];
   readonly exitCode: number;
   readonly stderr: string;
   readonly timedOut: boolean;
@@ -19,6 +21,8 @@ export const runMetadata = ({
   toolCalls,
   toolCallsObserved,
   files,
+  removedFiles,
+  changedRefs,
   exitCode,
   stderr,
   timedOut,
@@ -26,6 +30,8 @@ export const runMetadata = ({
   toolCalls,
   toolCallsObserved,
   files,
+  removedFiles,
+  changedRefs,
   exitCode,
   stderr,
   timedOut,
@@ -36,6 +42,24 @@ export function changedFiles(
   after: Readonly<Record<string, string>>,
 ): Record<string, string> {
   return Object.fromEntries(Object.entries(after).filter(([name, content]) => before[name] !== content));
+}
+
+export function removedFiles(
+  before: Readonly<Record<string, string>>,
+  after: Readonly<Record<string, string>>,
+): string[] {
+  return Object.keys(before)
+    .filter((name) => !(name in after))
+    .sort();
+}
+
+export function changedRefs(
+  before: Readonly<Record<string, string>>,
+  after: Readonly<Record<string, string>>,
+): string[] {
+  return [...new Set([...Object.keys(before), ...Object.keys(after)])]
+    .filter((name) => before[name] !== after[name])
+    .sort();
 }
 
 export function runFailure({ timedOut, exitCode, output }: AgentResult): string | undefined {

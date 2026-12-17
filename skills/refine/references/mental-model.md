@@ -8,13 +8,13 @@ The Calibration Phase. It asks the workflow and the Refiner's concerns, then how
 
 Open with `## Phase 1 · Calibration` (grilling format, Phase heading and close), one sentence on what Calibration fits to the Refiner and the Source, and "Nothing reaches the tracker until you approve a preview." Summarise the Source in 3 lines, a foreign title quoted with its translation in brackets.
 
-Read the default profile the Brief names (`local/calibration.md` in the home). When it exists and its `stale_after` is in the future, it is fresh: round 1 asks C1 and any question the profile lacks, and lists every other C answer, and no other profile line, as `C<n> <question> → <answer>`, with values ("C2 Which concerns do you own in this Session? → Product + Engineering"). Map a saved answer by its label, not its number: a profile from before 0.4.0 numbers Concerns C1. Answering the round accepts the list; `C<n>: <answer>` reopens one. A stale profile is reviewed in full, every question asked with its answer as the recommendation, never used as is. When the Refiner's message says "recalibrate", treat the profile as stale for this Session, whatever its date: the word is a command, not part of the Source. A profile line no C question asks (such as a domain note) shapes wording only when the Source is in that domain; otherwise leave it out of every message, summaries included, and out of `calibration.md`.
+Read the default profile the Brief names (`local/calibration.md` in the home). When it exists, run `bash <this skill's folder>/scripts/profile.sh changed <this skill's folder>/references/mental-model.md <profile>`: it names each question the profile lacks (`missing`) or whose text changed since the profile was saved (`changed`; a profile with no `questions:` has every answered question except C1 `changed`). When it exists and its `stale_after` is in the future, it is fresh: round 1 asks C1 and each question `profile.sh` names, and lists every other C answer, and no other profile line, as `C<n> <question> → <answer>`, with values ("C2 Which concerns do you own in this Session? → Product + Engineering"). Map a saved answer by its label, not its number: a profile from before 0.4.0 numbers Concerns C1. A question asked because it changed is headed with "(changed since your profile was saved)". Answering the round accepts the list; `C<n>: <answer>` reopens one. A stale profile is reviewed in full, every question asked with its answer as the recommendation, never used as is. When the Refiner's message says "recalibrate", treat the profile as stale for this Session, whatever its date: the word is a command, not part of the Source. A profile line no C question asks (such as a domain note) shapes wording only when the Source is in that domain; otherwise leave it out of every message, summaries included, and out of `calibration.md`.
 
 _Done when:_ the opening and the Source summary are shown.
 
 ### 2. Ask the blocking round
 
-Without a fresh profile, ask every question below. With one, ask C1 and any question the profile lacks, and list the rest as step 1 says. One round, in the [grilling format](grilling-format.md), each option with an example. Head each question with its C id from this list: `❓ **C1 · Which workflow fits this Source?**`.
+Without a fresh profile, ask every question below. With one, ask C1 and each question `profile.sh` names, and list the rest as step 1 says. One round, in the [grilling format](grilling-format.md), each option with an example. Head each question with its C id from this list: `❓ **C1 · Which workflow fits this Source?**`.
 
 1. **C1 Workflow**: one option per entry under Workflows in the Template map. Always recommend one, also while recommendations are off: `➡️ **Recommendation: N.** <workflow>: <reason quoting the Source>`. Decide by what the Source asks for, using each entry's signals; its issue type is only a hint. When two fit, recommend one and say what tipped it. A fresh profile never answers it: it depends on the Source.
 2. **C2 Concerns**: "Which concerns do you own in this Session?" One or more options, one per key of `concerns:` in `workflow.yml`, in plain words (`product`: what users get and why; `engineering`: contracts, seams, architecture, NFRs; `verification`: how it is proven). The answer picks the Concern routing. Recommend only the stale profile's answer.
@@ -27,7 +27,7 @@ _Done when:_ C1 to C3 are answered (or listed from a fresh profile).
 
 ### 3. Ask how to talk
 
-With a fresh profile, skip this round unless C4–C8 are missing; step 1's list covers them. Otherwise one round:
+With a fresh profile, skip this round unless `profile.sh` names one of C4–C8; step 1's list covers them. Otherwise one round:
 
 1. **C4 Reading style**: offer 3 or 4 styles derived from C1 to C3, the best fit first, and "Other: describe your own" last. A style names length, order and form: "Inverted pyramid: the answer first, detail after", "Short bullets with code paths", "Plain words, one example per option", "Step by step, each with its reason". Ask nothing about time.
 2. **C5 Disagreement**: when I think you are wrong, push back until settled, or flag it once and move on.
@@ -58,8 +58,10 @@ Close as the grilling format says, showing the concerns, the workflow and the tw
 
 _Done when:_ the close is shown and the Refiner typed "approved".
 
+When a C answer differs from the saved profile, the close also asks "Save these answers as your default profile?". On yes, write `local/calibration.md` as Evolve step 3 says, with `stale_after` set by the interval in the home's `AGENTS.md`; on no, write nothing.
+
 ## Rules for later Phases
 
 - Use the profile for length, tone, analogies and how disagreement is raised. Keep decisions, recommendations and Fact tags the same for every profile.
 - Concern routing from the Workflow file is separate and visible: it lists the topics asked and the topics decided with an explanation, and the Refiner can reclaim any.
-- Saving the profile as the default happens in Evolve, with the Refiner's yes.
+- Saving the profile as the default happens at the Calibration close or in Evolve, with the Refiner's yes.

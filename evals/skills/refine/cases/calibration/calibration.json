@@ -191,5 +191,30 @@
       "suite": "calibration",
       "why": "A rule in the Refiner's local grilling format must apply; the salt at the end proves refine read the file."
     }
+  },
+  {
+    "description": "CAL10 · a saved profile whose C5 question changed: the round asks C5 again and lists the unchanged answers",
+    "vars": {
+      "fixture": "calibration-question-changed",
+      "source": "idea: a command that counts the words in a text file"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://graders/code/asks-changed-question/grade.ts",
+        "config": {
+          "topic": "disagreement"
+        }
+      },
+      {
+        "type": "javascript",
+        "value": "file://graders/code/lists-saved-answers/grade.ts"
+      }
+    ],
+    "metadata": {
+      "id": "CAL10",
+      "suite": "calibration",
+      "why": "A saved profile from an older refine must not carry an answer to a question that has since changed."
+    }
   }
 ]

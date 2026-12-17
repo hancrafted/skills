@@ -57,6 +57,11 @@ A round has these parts, in order:
 
 The Refiner answers by number (`Q2: 1`) or in their own words; one reply can answer several questions, and a multi-pick question takes several numbers (`C2: 1, 2`). A bare "yes" accepts a single guess or recommendation on a question without numbered options. On a question with numbered options it is re-asked: "Which one?"
 
+Every question also takes:
+
+- **`skip`** (`Q3: skip`): you decide it with your recommendation. The next round does not ask it; it lists the question under **Decided without asking** with the recommendation and its reason, and `decisions.md` records it as decided by refine.
+- **A combination** (`Q3: 1+2`): the decision combines the named options. Record it with both options named; the question is not asked again.
+
 ## Language
 
 - **Session language**: rounds, summaries and closes use the language Calibration inferred from the Refiner's messages.
@@ -70,6 +75,8 @@ The Refiner answers by number (`Q2: 1`) or in their own words; one reply can ans
 ## Classification
 
 Concern routing lives in `concerns:` of `workflow.yml`. Classify each candidate question, silently, into the first `ask` topic of the Refiner's concerns (C2) that fits; several concerns route as the union of their topics. Ask it in that topic's place, in plain words framed by what the user sees when the Refiner's concerns ask no engineering topic (contracts, seams, architecture, NFRs). A question that fits no `ask` topic is decided by you and listed under **Decided without asking**, with its reason. Wording, section order and story IDs are always decided.
+
+**Unowned findings**: a contract, code or architecture proposal that Explore finds for a concern outside the Refiner's concerns is not a decision. List it under **Decided without asking** as parked, and let `spec.md` hold it only under Open Questions, marked "to be refined further", never under Implementation Decisions.
 
 **Left to implementation**: implementation internals (function names, file layout, private helpers, algorithms inside a seam) are neither asked nor decided; list them under **Left to implementation**, without a reason. A question that changes dependency or import rules is an engineering topic, not an internal.
 
@@ -106,12 +113,12 @@ Concern routing lives in `concerns:` of `workflow.yml`. Classify each candidate 
 
 ## Reply hint
 
-The first round of a Session ends with a fenced example reply, one answer per line:
+Every round, the first and each one after a partial reply, ends with this plain line, copied verbatim as its last line: ``Reply by number (`Q1: 1`), `Q2: skip`, `Q2: 1+2` or in your own words.`` Use the exact text: never reword, shorten or replace it with a hint of your own. It names `skip`, a combination and the Refiner's own words.
+
+The first round of a Session puts a fenced example reply, one answer per line, directly above that line:
 
 ```text
 Q1: 1
 Q2: 2
 Q3: closed orders, but only this year
 ```
-
-Later rounds end with this plain line: ``Reply by number (`Q1: 1`) or in your own words.``

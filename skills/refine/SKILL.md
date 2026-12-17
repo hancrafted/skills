@@ -1,9 +1,10 @@
 ---
 name: refine
 description: Turns a rough idea or a tracker ticket into a developer-ready, reviewed spec.md that the Refiner owns decision by decision, through calibration, intent, explore and spec phases (and an optional evolve phase) bound to vanilla skills and the project's ticket Template. Use when a product manager or tech lead refines a ticket or idea, runs /refine, or when a repo needs refine set up.
+argument-hint: '<ticket key or idea> [focus] [ticket keys to fold in] | migrate'
 compatibility: git and bash for Sessions and User setup; Node.js 22.18 or later only for Project setup, which a Maintainer runs.
 metadata:
-  version: '0.5.0'
+  version: '0.6.0'
   state: stateful
 ---
 
@@ -16,7 +17,7 @@ You guide a **Refiner** from a Source to a published ticket in four Phases and a
 ## When to Use
 
 - A Refiner wants a ticket key or an idea turned into a spec, or runs `/refine`.
-- A Maintainer asks to set refine up in a repo.
+- A Maintainer asks to set refine up in a repo, or runs `/refine migrate` to update the home.
 - NOT for: plain grilling of a plan (use `/grilling`); writing to a tracker outside the Tracker contract.
 
 ## Context
@@ -55,22 +56,27 @@ Context protocol (SKL-003), identical in every stateful skill:
 
 ### 1. Resume or set up
 
-From the repo root, run each script as one plain command, `bash <this skill's folder>/scripts/<script> <args>`, since the Refiner's permission rules match each command whole. Run `bash <this skill's folder>/scripts/home.sh <metadata.version above>` and act on its `State:`:
+`migrate` as the first argument is reserved: it is never a ticket key or an idea. Run `bash <this skill's folder>/scripts/home.sh <metadata.version above> --migrate`, then Home migration ([references/setup.md](references/setup.md)) for the Maintainer on its `State:` (`migrate`, `move` or `conflict`); on `ready`, say the home is current. Stop there: a `migrate` run starts no Session, and for a Refiner who is not the Maintainer it writes nothing and says to ask the Maintainer.
+
+Otherwise, from the repo root, run each script as one plain command, `bash <this skill's folder>/scripts/<script> <args>`, since the Refiner's permission rules match each command whole. Run `bash <this skill's folder>/scripts/home.sh <metadata.version above>` and act on its `State:`:
 
 - `setup`: run Project setup ([references/setup.md](references/setup.md)); the Maintainer does this, so stop and say so when you are talking to a Refiner.
-- `move`, `migrate` or `conflict`: run Home migration (same file).
+- `move`, `migrate` or `conflict`: stop and print the `Next:` line, which names `/refine migrate` for the Maintainer; write nothing.
+- Any `Note:` line: print it verbatim, once, and go on. The Session says nothing more about the migration: it never names Home migration, never offers one and never asks about one. Only the Maintainer runs `/refine migrate`.
 - `user-setup` or `move-local`: run User setup (same file).
 - `ready`: go on.
 
-Then run `bash <this skill's folder>/scripts/paths.sh docs/agents/skill-home/refine`; on exit 1, report each line to the Maintainer and stop. Read the home's `AGENTS.md`, `workflow.yml`, the grilling format files and `local/` (the Overrides, with the precedence below), and [references/teaching.md](references/teaching.md) when `teaching:` selects any part. Run `bash <this skill's folder>/scripts/phase.sh <session>` for the Session folder (create it for a new Source). It prints `Phase:` and `Next:`; start there and tell the Refiner both.
+Then run `bash <this skill's folder>/scripts/paths.sh docs/agents/skill-home/refine`; on exit 1, report each line to the Maintainer, add the `/refine migrate` line when `home.sh` printed a `Note:`, and stop. Read the home's `AGENTS.md`, `workflow.yml`, the grilling format files and `local/` (the Overrides, with the precedence below), and [references/teaching.md](references/teaching.md) when `teaching:` selects any part. Run `bash <this skill's folder>/scripts/phase.sh <session>` for the Session folder (create it for a new Source). It prints `Phase:` and `Next:`; start there and tell the Refiner both.
 
 _Done when:_ `home.sh` printed `State: ready`, `paths.sh` printed `Paths: ok` and `phase.sh` printed the Phase.
 
 ### 2. Source
 
-A ticket key: fetch it through the Tracker contract (`docs/agents/issue-tracker.md`). An idea: take it as the Refiner states it. Write `<session>/source.md`.
+The argument (never `migrate`, reserved in step 1) is a ticket key or an idea, then an optional focus, then optional ticket keys to fold in. Fetch each ticket key through the Tracker contract (`docs/agents/issue-tracker.md`): the issue with every comment's author and time. An idea: take it as the Refiner states it. Write `<session>/source.md`: the ticket or idea; its comments, one line each, `<author>, <time>: <text>`; a `## Focus` section holding the focus text; each folded-in ticket with its body and comments.
 
-_Done when:_ `<session>/source.md` exists.
+A comment that contradicts the description, or a folded-in ticket that contradicts the ticket, becomes a question in the very next message you send, beside the Phase's own question and in the grilling format, never left for a later round: it names both values (quoted as the ticket gives them), the comment's author and time, and a recommendation. The Refiner settles it; a keyword in a comment ("Decision:", "final") settles nothing.
+
+_Done when:_ `<session>/source.md` holds the ticket, every comment with author and time, the Focus section and every fold-in, and each contradiction is asked in the next message.
 
 ## Phases
 
@@ -90,7 +96,7 @@ _Done when:_ the Refiner approved the intent and `intent.md` holds it.
 
 ### 5. Explore
 
-Write `<session>/explore.brief.md`, naming the Retrieval locations. Run `bash <this skill's folder>/scripts/preflight.sh <base> <session-name>` (the Session folder's name) for a read-only checkout of the base branch (`base:` in `workflow.yml`); exploration subagents read from there. Open with `## Phase 3 · Explore` and the intent lines, numbered, headlines included. Run the bound skills (default `/grilling`) within the intent, not bound to any Template, in rounds. Every question carries a `Relevant Intent:` line under its heading, naming each intent line it serves by number and headline (grilling format, Question shape); a candidate that serves none is put as "Outside the intent: add it to the intent, or leave it out of scope?". Route by Concern routing (grilling format, Classification). Read the glossary and decision records only when `workflow.yml` names them as Retrieval locations, and never propose or write changes to them. Cite an ADR or decision record with its status and title, only for what it decides. An unreachable Retrieval location is reported, never guessed. Write `<session>/explore.md`: decisions by Q number, facts with their paths, open items.
+Write `<session>/explore.brief.md`, naming the Retrieval locations. For an existing ticket (one the tracker returns with a status or comments), name its feature branch first: run the Tracker contract's Linked branch entry. When it yields a branch, use it. When the contract has no such entry or the ticket links no branch, the first question of the first round is `Feature branch`: ask which branch holds the ticket's work, with `none` (read the base branch only) as an option, and run Preflight after the answer. Run `bash <this skill's folder>/scripts/preflight.sh <base> <session-name> [<branch>]` (the Session folder's name) for a read-only checkout of the branch when one is known, else of the base branch (`base:` in `workflow.yml`; omit `<branch>`); exploration subagents read from there. A branch that is not on origin is reported to the Refiner, never searched for. Open with `## Phase 3 · Explore` and the intent lines, numbered, headlines included. Run the bound skills (default `/grilling`) within the intent, not bound to any Template, in rounds. Every question carries a `Relevant Intent:` line under its heading, naming each intent line it serves by number and headline (grilling format, Question shape); a candidate that serves none is put as "Outside the intent: add it to the intent, or leave it out of scope?". Route by Concern routing (grilling format, Classification). Read the glossary and decision records only when `workflow.yml` names them as Retrieval locations, and never propose or write changes to them. Cite an ADR or decision record with its status and title, only for what it decides. An unreachable Retrieval location is reported, never guessed. Write `<session>/explore.md`: decisions by Q number, facts with their paths, open items.
 
 _Done when:_ `explore.md` holds the decisions, the open questions and the Fact-tagged findings, and the Refiner typed "approved" on the close, agreeing nothing important is open.
 

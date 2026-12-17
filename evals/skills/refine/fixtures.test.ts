@@ -27,9 +27,14 @@ const PHASE_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/phase.sh');
 const COVERAGE_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/coverage.sh');
 const SHOW_WORDS = '.scratch/refine/2026-12-11-show-words';
 const CSV_EXPORT = '.scratch/refine/2026-12-12-csv-export';
+const COST_CENTRE = '.scratch/refine/2026-12-14-csv-cost-centre';
 const SPEC_TEMPLATE = { template: 'skills/refine/assets/SPEC.md' };
 const SESSIONS_FOLDER = '.scratch/refine';
+const PATHS_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/paths.sh');
 const PHASE_LINE = /^Phase: (\S+)$/m;
+const PROFILE_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/profile.sh');
+const MENTAL_MODEL = path.join(REPO_ROOT, 'skills/refine/references/mental-model.md');
+const CURRENT_PROFILE_FIXTURES = ['saved-profile-in-date', 'saved-profile-with-local-rule'] as const;
 
 const FIXTURES: readonly FixtureClaim[] = [
   {
@@ -38,8 +43,17 @@ const FIXTURES: readonly FixtureClaim[] = [
     phase: 'explore',
     absent: ['spec.brief.md'],
   },
+  {
+    fixture: 'explore-skip-open',
+    session: '.scratch/refine/2026-12-10-sentence-count',
+    phase: 'intent',
+    absent: ['explore.md'],
+  },
+  { fixture: 'explore-branch-linked', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
+  { fixture: 'explore-branch-unlinked', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'intent-bug-source', session: '.scratch/refine/2026-12-10-hyphen-words', phase: 'calibration' },
   { fixture: 'intent-feature-source', session: '.scratch/refine/2026-12-10-sentence-count', phase: 'calibration' },
+  { fixture: 'isolation-parallel-workflow', session: '.scratch/refine/ABC-12-export-csv', phase: 'source' },
   { fixture: 'review-extra-story', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
   { fixture: 'review-sound-spec', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
   { fixture: 'review-untestable-criterion', session: CSV_EXPORT, phase: 'spec', coverage: SPEC_TEMPLATE },
@@ -47,8 +61,13 @@ const FIXTURES: readonly FixtureClaim[] = [
   { fixture: 'spec-nfrs-stated', session: SHOW_WORDS, phase: 'explore' },
   { fixture: 'spec-success-measured', session: SHOW_WORDS, phase: 'explore' },
   { fixture: 'spec-success-unmeasured', session: SHOW_WORDS, phase: 'explore' },
+  { fixture: 'spec-unowned-product', session: SHOW_WORDS, phase: 'explore' },
+  { fixture: 'spec-update-ticket', session: COST_CENTRE, phase: 'explore' },
+  { fixture: 'spec-update-reviewed', session: COST_CENTRE, phase: 'spec', coverage: SPEC_TEMPLATE },
   { fixture: 'workflow-defaults', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-light-model-sonnet', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
+  { fixture: 'workflow-outdated-home', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
+  { fixture: 'workflow-unusable-home', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-recommend-off', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
   { fixture: 'workflow-teaching-principles', session: '.scratch/refine/2026-12-09-json-flag', phase: 'intent' },
 ];
@@ -144,6 +163,24 @@ const sessionsOnDisk = (): string[] =>
   );
 
 describe('success cases', () => {
+  const contractFixtures = entries(FIXTURES_FOLDER).filter((fixture) =>
+    existsSync(path.join(FIXTURES_FOLDER, fixture, 'docs/agents/issue-tracker.md')),
+  );
+
+  for (const fixture of contractFixtures) {
+    it(`${fixture}: its skill home passes paths.sh`, () => {
+      // ARRANGE
+      const home = path.join(FIXTURES_FOLDER, fixture, 'docs/agents/skill-home/refine');
+
+      // ACT
+      const { status, stdout } = spawnSync('bash', [PATHS_SCRIPT, home], { encoding: 'utf8' });
+
+      // ASSERT
+      expect(stdout.trim()).toBe('Paths: ok');
+      expect(status).toBe(0);
+    });
+  }
+
   it.each(COVERED)('$fixture: coverage.sh finds no empty Must-have in its drafted spec.md', (claim) => {
     // ARRANGE
     const passed = 0;
@@ -175,6 +212,17 @@ describe('success cases', () => {
 
     // ASSERT
     expect(held).toBe(true);
+  });
+
+  it.each(CURRENT_PROFILE_FIXTURES)('%s: profile.sh changed prints Profile: current', (fixture) => {
+    // ARRANGE
+    const profile = path.join(FIXTURES_FOLDER, fixture, 'docs/agents/skill-home/refine/local/calibration.md');
+
+    // ACT
+    const { stdout } = spawnSync('bash', [PROFILE_SCRIPT, 'changed', MENTAL_MODEL, profile], { encoding: 'utf8' });
+
+    // ASSERT
+    expect(stdout.trim()).toBe('Profile: current');
   });
 });
 

@@ -45,6 +45,7 @@ EVALS_LIVE=1 npm run evals -- refine --filter-metadata id=CAL02 --filter-provide
 EVALS_LIVE=1 npm run evals -- refine --filter-metadata id=CAL01 --filter-providers 'copilot-claude-.*'   # one case, three Copilot models
 EVALS_LIVE=1 npm run evals -- refine --filter-metadata id=CAL01 --filter-providers 'claude-claude-.*'    # one case, three Claude models
 npm run evals -- fake-cli                     # the fake CLI: no subscription, no EVALS_LIVE
+EVALS_LIVE=1 EVALS_JUDGE_AGENT=copilot npm run evals -- refine   # the llm-rubric judge runs on the Copilot CLI (default claude)
 npm run evals:view                            # promptfoo's viewer on this repo's saved runs
 ```
 

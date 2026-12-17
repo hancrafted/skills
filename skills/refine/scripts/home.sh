@@ -1,14 +1,23 @@
 #!/usr/bin/env bash
 set -eu
 
-[ $# -eq 1 ] || { echo "Usage: bash scripts/home.sh <refine-version>  (run from the repo root)" >&2; exit 2; }
+usage="Usage: bash scripts/home.sh <refine-version> [--migrate]  (run from the repo root)"
+[ $# -ge 1 ] && [ $# -le 2 ] || { echo "$usage" >&2; exit 2; }
 version=$1
+migrate_mode=0
+if [ $# -eq 2 ]; then
+  [ "$2" = "--migrate" ] || { echo "$usage" >&2; exit 2; }
+  migrate_mode=1
+fi
 home=docs/agents/skill-home/refine
 old_home=docs/refine
+
+note=
 
 report() {
   echo "State: $1"
   echo "Next: $2"
+  [ -z "$note" ] || echo "Note: $note"
 }
 
 recorded_version() {
@@ -20,22 +29,27 @@ has_roles_key() {
 }
 
 if [ -d "$home" ] && [ -f "$old_home/README.md" ]; then
-  report conflict "Both $old_home/ and $home/ exist: ask the Maintainer which holds the current values, merge them by hand, then rerun"
+  report conflict "Both $old_home/ and $home/ exist: ask the Maintainer which holds the current values, merge them by hand, then rerun /refine migrate"
   exit 1
 elif [ ! -f "$home/AGENTS.md" ]; then
   if [ -f "$old_home/README.md" ]; then
-    report move "Run Home migration: move $old_home/ to $home/ on the Maintainer's yes"
+    report move "Stop: $old_home/ is an older home; ask the Maintainer to run /refine migrate, and write nothing"
   else
     report setup "Run Project setup; the Maintainer does this"
   fi
 elif has_roles_key "$home/workflow.yml"; then
-  report migrate "Run Home migration: rename roles: to concerns: in $home/workflow.yml on the Maintainer's yes (keys and lists unchanged)"
-elif [ "$(recorded_version "$home/AGENTS.md")" != "$version" ]; then
-  report migrate "Run Home migration: bring $home/ to refine@$version on the Maintainer's yes"
-elif [ ! -d "$home/local" ] && [ -d "$old_home/local" ]; then
-  report move-local "Run User setup: mv $old_home/local $home/local"
-elif [ ! -d "$home/local" ]; then
-  report user-setup "Run User setup: create $home/local/"
+  report migrate "Stop: $home/workflow.yml still has roles:; ask the Maintainer to run /refine migrate, and write nothing"
 else
-  report ready "Read $home/AGENTS.md and start the Session"
+  recorded=$(recorded_version "$home/AGENTS.md")
+  [ "$recorded" = "$version" ] || note="the home is on refine@$recorded and this skill is refine@$version; the Maintainer runs /refine migrate to update it"
+  if [ "$migrate_mode" -eq 1 ] && [ "$recorded" != "$version" ]; then
+    note=
+    report migrate "Run Home migration (references/setup.md): $home/AGENTS.md records refine@$recorded and this skill is refine@$version"
+  elif [ ! -d "$home/local" ] && [ -d "$old_home/local" ]; then
+    report move-local "Run User setup: mv $old_home/local $home/local"
+  elif [ ! -d "$home/local" ]; then
+    report user-setup "Run User setup: create $home/local/"
+  else
+    report ready "Read $home/AGENTS.md and start the Session"
+  fi
 fi
