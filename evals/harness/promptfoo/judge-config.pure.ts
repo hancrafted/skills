@@ -14,7 +14,18 @@ export function parseJudgeConfig(value: unknown): JudgeConfig {
 
 export type JudgeAgentName = 'claude' | 'copilot';
 
-export const judgeAgentFrom = (environment: NodeJS.ProcessEnv): JudgeAgentName =>
-  environment.EVALS_JUDGE_AGENT === undefined ? 'claude' : 'claude';
+const COPILOT_MODELS: Readonly<Record<string, string>> = {
+  sonnet: 'claude-sonnet-5.5',
+  opus: 'claude-opus-5.5',
+  haiku: 'claude-haiku-5.5',
+};
 
-export const copilotModelFor = (model: string | undefined): string | undefined => model;
+export function judgeAgentFrom(environment: NodeJS.ProcessEnv): JudgeAgentName {
+  const name = environment.EVALS_JUDGE_AGENT;
+  if (name === undefined || name === '' || name === 'claude') return 'claude';
+  if (name === 'copilot') return 'copilot';
+  throw new Error(`EVALS_JUDGE_AGENT takes claude or copilot, got ${name}`);
+}
+
+export const copilotModelFor = (model: string | undefined): string | undefined =>
+  model === undefined ? undefined : (COPILOT_MODELS[model] ?? model);

@@ -24,7 +24,7 @@ describe('success cases', () => {
     expect(agent).toBe(expected);
   });
 
-  it.fails('selects copilot from EVALS_JUDGE_AGENT', () => {
+  it('selects copilot from EVALS_JUDGE_AGENT', () => {
     // ARRANGE
     const expected = 'copilot';
 
@@ -35,7 +35,7 @@ describe('success cases', () => {
     expect(agent).toBe(expected);
   });
 
-  it.fails.each([
+  it.each([
     ['sonnet', 'claude-sonnet-5.5'],
     ['opus', 'claude-opus-5.5'],
     ['haiku', 'claude-haiku-5.5'],
@@ -63,7 +63,7 @@ describe('failure cases', () => {
     expect(parse).toThrow(refusal);
   });
 
-  it.fails('refuses an unknown judge agent', () => {
+  it('refuses an unknown judge agent', () => {
     // ARRANGE
     const refusal = /EVALS_JUDGE_AGENT/;
 

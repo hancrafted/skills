@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { copilotJudgeArgs } from './copilot-judge.ts';
 
 describe('success cases', () => {
-  it.fails('asks for one silent, non-interactive reply', () => {
+  it('asks for one silent, non-interactive reply', () => {
     // ARRANGE
     const expected = ['-p', 'grade this', '--silent', '--no-ask-user'];
 
@@ -13,7 +13,7 @@ describe('success cases', () => {
     expect(args).toEqual(expected);
   });
 
-  it.fails('adds the Copilot model for a judge model name', () => {
+  it('adds the Copilot model for a judge model name', () => {
     // ARRANGE
     const expected = ['--model', 'claude-sonnet-5.5'];
 
@@ -26,7 +26,7 @@ describe('success cases', () => {
 });
 
 describe('failure cases', () => {
-  it.fails('never grants the judge a tool', () => {
+  it('never grants the judge a tool', () => {
     // ARRANGE
     const flags = ['--allow-tool', '--allow-all-tools', '--allow-all', '--yolo'];
 
@@ -40,7 +40,7 @@ describe('failure cases', () => {
 });
 
 describe('edge cases', () => {
-  it.fails('leaves --model out when none is named', () => {
+  it('leaves --model out when none is named', () => {
     // ARRANGE
     const flag = '--model';
 

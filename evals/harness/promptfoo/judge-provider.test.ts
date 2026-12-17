@@ -15,7 +15,7 @@ describe('success cases', () => {
     expect(id).toBe(expected);
   });
 
-  it.fails('reports copilot as the judge when EVALS_JUDGE_AGENT names it', () => {
+  it('reports copilot as the judge when EVALS_JUDGE_AGENT names it', () => {
     // ARRANGE
     const expected = 'agent:copilot-judge';
 
