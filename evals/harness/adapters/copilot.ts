@@ -12,6 +12,7 @@ import type { Agent } from '../ports.ts';
 const WRITABLE_FOLDERS = ['.scratch', 'docs'];
 
 const scopedTools = (): string[] => [
+  // tech-debt: https://github.com/hancrafted/skills/issues/255
   'shell(bash:*)',
   ...READ_ONLY_GIT.map((subcommand) => `shell(git ${subcommand})`),
   'shell(ls:*)',
