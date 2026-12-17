@@ -214,7 +214,7 @@ describe('success cases', () => {
     expect(held).toBe(true);
   });
 
-  it.fails.each(CURRENT_PROFILE_FIXTURES)('%s: profile.sh changed prints Profile: current', (fixture) => {
+  it.each(CURRENT_PROFILE_FIXTURES)('%s: profile.sh changed prints Profile: current', (fixture) => {
     // ARRANGE
     const profile = path.join(FIXTURES_FOLDER, fixture, 'docs/agents/skill-home/refine/local/calibration.md');
 
