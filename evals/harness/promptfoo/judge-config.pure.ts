@@ -11,3 +11,10 @@ export function parseJudgeConfig(value: unknown): JudgeConfig {
   }
   throw new Error('judge config takes an optional model, a string');
 }
+
+export type JudgeAgentName = 'claude' | 'copilot';
+
+export const judgeAgentFrom = (environment: NodeJS.ProcessEnv): JudgeAgentName =>
+  environment.EVALS_JUDGE_AGENT === undefined ? 'claude' : 'claude';
+
+export const copilotModelFor = (model: string | undefined): string | undefined => model;
