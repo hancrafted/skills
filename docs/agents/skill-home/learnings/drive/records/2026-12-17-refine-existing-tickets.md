@@ -2,7 +2,8 @@
 type: record
 workflow: refine-existing-tickets
 date: 2026-12-17
-fortify: pending
+fortify: skipped
+skip-reason: 'skip'
 ---
 
 # refine-existing-tickets
