@@ -113,7 +113,7 @@ Concern routing lives in `concerns:` of `workflow.yml`. Classify each candidate 
 
 ## Reply hint
 
-Every round ends with this plain line: ``Reply by number (`Q1: 1`), `Q2: skip`, `Q2: 1+2` or in your own words.`` It names `skip`, a combination and the Refiner's own words.
+Every round, the first and each one after a partial reply, ends with this plain line, copied verbatim as its last line: ``Reply by number (`Q1: 1`), `Q2: skip`, `Q2: 1+2` or in your own words.`` Use the exact text: never reword, shorten or replace it with a hint of your own. It names `skip`, a combination and the Refiner's own words.
 
 The first round of a Session puts a fenced example reply, one answer per line, directly above that line:
 

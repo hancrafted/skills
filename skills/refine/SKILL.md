@@ -62,7 +62,7 @@ Otherwise, from the repo root, run each script as one plain command, `bash <this
 
 - `setup`: run Project setup ([references/setup.md](references/setup.md)); the Maintainer does this, so stop and say so when you are talking to a Refiner.
 - `move`, `migrate` or `conflict`: stop and print the `Next:` line, which names `/refine migrate` for the Maintainer; write nothing.
-- Any `Note:` line: print it once and go on; a Session never migrates the home. `/refine migrate` is how this skill migrates it, and only the Maintainer runs it.
+- Any `Note:` line: print it verbatim, once, and go on. The Session says nothing more about the migration: it never names Home migration, never offers one and never asks about one. Only the Maintainer runs `/refine migrate`.
 - `user-setup` or `move-local`: run User setup (same file).
 - `ready`: go on.
 
