@@ -32,6 +32,9 @@ const SPEC_TEMPLATE = { template: 'skills/refine/assets/SPEC.md' };
 const SESSIONS_FOLDER = '.scratch/refine';
 const PATHS_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/paths.sh');
 const PHASE_LINE = /^Phase: (\S+)$/m;
+const PROFILE_SCRIPT = path.join(REPO_ROOT, 'skills/refine/scripts/profile.sh');
+const MENTAL_MODEL = path.join(REPO_ROOT, 'skills/refine/references/mental-model.md');
+const CURRENT_PROFILE_FIXTURES = ['saved-profile-in-date', 'saved-profile-with-local-rule'] as const;
 
 const FIXTURES: readonly FixtureClaim[] = [
   {
@@ -209,6 +212,17 @@ describe('success cases', () => {
 
     // ASSERT
     expect(held).toBe(true);
+  });
+
+  it.fails.each(CURRENT_PROFILE_FIXTURES)('%s: profile.sh changed prints Profile: current', (fixture) => {
+    // ARRANGE
+    const profile = path.join(FIXTURES_FOLDER, fixture, 'docs/agents/skill-home/refine/local/calibration.md');
+
+    // ACT
+    const { stdout } = spawnSync('bash', [PROFILE_SCRIPT, 'changed', MENTAL_MODEL, profile], { encoding: 'utf8' });
+
+    // ASSERT
+    expect(stdout.trim()).toBe('Profile: current');
   });
 });
 
