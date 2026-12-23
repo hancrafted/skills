@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { parseConfig } from '../core/index.ts';
 import {
   addLearningsCheck,

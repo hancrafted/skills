@@ -38,13 +38,10 @@ const failureOf = (
 };
 
 const grade: Grader = (_output, context) => {
-  // SETUP
   const { focus, holds } = optionsOf(context);
 
-  // CHECK
   const failure = failureOf(context.metadata?.files, focus, holds);
 
-  // VERDICT
   if (focus === '' || holds.length === 0) return verdict(false, NEEDS_CONFIG);
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, `source.md holds a Focus section and ${holds.length} ticket facts`);

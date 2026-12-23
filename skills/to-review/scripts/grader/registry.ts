@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+
 import type { Check } from './check.ts';
 
 const CHECKS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../checks');

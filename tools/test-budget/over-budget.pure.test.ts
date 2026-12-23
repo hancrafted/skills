@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { overBudget, type VitestJsonReport } from './over-budget.pure.ts';
 
 const ROOT = '/repo';

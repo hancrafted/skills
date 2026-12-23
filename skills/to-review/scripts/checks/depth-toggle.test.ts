@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check } from './depth-toggle.ts';
 
 describe('success cases', () => {

@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 const RUBRIC = 'file://graders/llm-judge/asks-update-or-another-concern/rubric.md';
@@ -21,8 +22,8 @@ const casesUsingRubric = (
   JSON.parse(readFileSync(path.join(skill, 'cases/calibration/calibration.json'), 'utf8')) as Case[]
 ).filter(({ vars }) => vars?.rubric === RUBRIC);
 
-describe('asks-update-or-another-concern', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('asks-update-or-another-concern', () => {
     it('passes when the rubric states what a pass and a fail look like', () => {
       // ARRANGE
       const [pass, fail] = [/\bpass/i, /\bfail/i];
@@ -49,8 +50,27 @@ describe('asks-update-or-another-concern', () => {
       expect(wrong).toEqual([]);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('failure cases', () => {
+  describe('asks-update-or-another-concern', () => {
+    it('fails when a case outside the calibration suite names this rubric', () => {
+      // ARRANGE
+      const others = readdirSync(path.join(skill, 'cases'))
+        .filter((suite) => suite !== 'calibration')
+        .map((suite) => path.join(suite, `${suite}.json`));
+
+      // ACT
+      const naming = others.filter((file) => readFileSync(path.join(skill, 'cases', file), 'utf8').includes(RUBRIC));
+
+      // ASSERT
+      expect(naming).toEqual([]);
+    });
+  });
+});
+
+describe('edge cases', () => {
+  describe('asks-update-or-another-concern', () => {
     it('passes when the examples folder holds exactly the rounds the live test names', () => {
       // ARRANGE
       const expected = [...EXAMPLES].sort();

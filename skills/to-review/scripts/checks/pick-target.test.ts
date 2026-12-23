@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check } from './pick-target.ts';
 
 const control = (width: number, height: number, label = 'Pick A') => ({

@@ -34,6 +34,17 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
       - run: npx playwright install --with-deps chromium
+      # The docs tests run `hancrafted markdown check`.
+      - name: Install hancrafted
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'require("./harness.config.json").hancraftedVersion')
+          cd "$RUNNER_TEMP"
+          gh release download "v$version" --repo hancrafted/cli --pattern 'hancrafted-linux-x64*'
+          echo "$(cut -d' ' -f1 hancrafted-linux-x64.sha256)  hancrafted-linux-x64" | sha256sum --check
+          install -m 755 hancrafted-linux-x64 hancrafted
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: npm run test:slow
       - name: File the failure
         if: failure()

@@ -28,14 +28,11 @@ const failureOf = (asking: readonly Question[], key: string): string | undefined
 };
 
 const grade: Grader = (output, { config }) => {
-  // SETUP
   const key = typeof config?.key === 'string' ? config.key : '';
   const asking = parseQuestions(output).filter((question) => asksBoth(question, key));
 
-  // CHECK
   const failure = failureOf(asking, key);
 
-  // VERDICT
   if (key === '') return verdict(false, NEEDS_CONFIG);
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, `${asking[0]?.id} asks whether to update ${key} or create a new ticket, with a recommendation`);

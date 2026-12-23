@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { intentStateOf, modeOf, STATUS_USAGE } from './intent.pure.ts';
 
 const CONFIRMED_MARKER = '(confirmed)';

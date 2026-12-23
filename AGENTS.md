@@ -12,7 +12,9 @@ This repository contains agent skills.
 
 - Read applicable `.archgate/adrs/` before coding; ADR violations block completion.
 - Use TDD at agreed public seams: prove red, implement, prove green.
-- Run `npm run verify` frequently and before completing work.
+- Run `npm run verify` frequently and before completing work. It calls the `hancrafted` CLI, whose version `harness.config.json` pins; install that release first.
+- `hancrafted init` and `hancrafted update` own the `EVL`, `HADR`, `HCODE`, `HDEP` and `HTEST` ADRs. Never edit them; repo decisions use `ARCH`, `GEN` and `SKL`.
+- `hancrafted update` always stops on the `check:docs` script in `package.json`, which this repo changed because `skills/learnings/markdown-harness.config.yaml` is a template that governs no file in its own folder. Run `hancrafted update --force=package.json`, then restore that one line.
 - Browser graders and tests taking seconds belong in `*.slow.test.ts`; await page conditions, not sleeps.
 - Run `npm run test:slow` before pushing; list disk-read inputs in the slow config's rerun triggers.
 

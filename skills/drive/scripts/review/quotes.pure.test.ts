@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { CONTRADICTIONS_HEADING, quoteProblems, type CommitSource } from './quotes.pure.ts';
 
 const FILES: Record<string, string> = {

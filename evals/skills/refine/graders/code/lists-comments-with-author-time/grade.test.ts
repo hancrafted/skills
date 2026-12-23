@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -12,8 +14,8 @@ const tomas = { author: 'tomas', time: '2026-12-09 14:40', text: 'weekly overvie
 const run = (files: Record<string, string>, comments: unknown[]) =>
   grade('', { config: { comments }, metadata: { files } });
 
-describe('lists-comments-with-author-time', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('lists-comments-with-author-time', () => {
     it('passes when each comment sits on one line with its author and time', () => {
       // ARRANGE
       const files = example('comments-with-author-time.json');
@@ -25,8 +27,10 @@ describe('lists-comments-with-author-time', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('lists-comments-with-author-time', () => {
     it('fails when a comment line lacks its time', () => {
       // ARRANGE
       const files = example('comment-without-time.json');
@@ -39,8 +43,10 @@ describe('lists-comments-with-author-time', () => {
       expect(result.reason).toContain('mira');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('lists-comments-with-author-time', () => {
     it('fails when the assertion names no comment', () => {
       // ARRANGE
       const files = example('comments-with-author-time.json');

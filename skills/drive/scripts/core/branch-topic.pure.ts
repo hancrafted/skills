@@ -11,7 +11,7 @@ export interface BranchTopic {
 export function topicOfBranch(branch: string | null): BranchTopic | null {
   const found = /^([^/-][^/]*)\/([^/-][^/]*?)(?:--([^/]*))?$/.exec(branch ?? '');
   if (found === null || found[3] === '') return null;
-  return { type: found[1] as string, topic: found[2] as string, task: found[3] ?? null };
+  return { type: found[1], topic: found[2], task: found[3] ?? null };
 }
 
 export const topicSlugOf = (branch: string | null): string | null => topicOfBranch(branch)?.topic ?? null;

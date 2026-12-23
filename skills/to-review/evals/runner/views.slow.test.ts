@@ -1,8 +1,10 @@
-import type { Browser } from '@playwright/test';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
+import type { Browser } from '@playwright/test';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+
 import { launch } from '../../scripts/grader/run.ts';
 import { CASES, referenceOf } from './cases.ts';
 import { captureViews } from './views.ts';

@@ -1,0 +1,679 @@
+{
+  "parts": {
+    "block:.husky/pre-commit#checks": {
+      "comment": "hash",
+      "digest": "sha256:a4bf9bb41b5c2cf092ab2cd6edb5fc120decfbba47b9ca9ad08139409cfd1daa",
+      "policy": "tool"
+    },
+    "block:.husky/pre-push#checks": {
+      "comment": "hash",
+      "digest": "sha256:008f190f31b22fbab8a107f95a6f5a132e0468ad759635782f9498caf5383e20",
+      "policy": "tool"
+    },
+    "block:.npmrc#": {
+      "comment": "hash",
+      "digest": "sha256:3df9726f8e04ce20b845607e3f73a6c6151757f3eb5cb81617efc68585dfb9ac",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-001-skill-eval-layout.md": {
+      "digest": "sha256:29ad89a94ab8cccee1844217b17fc5fec93aa23ff951cc2047d816858dc1b61d",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-001-skill-eval-layout.rules.test.ts": {
+      "digest": "sha256:9277cc045afcea6c85cbf095ab8ddccc5f6ad901a97cbca2fc319083d3e264b4",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-001-skill-eval-layout.rules.ts": {
+      "digest": "sha256:45ee1b7d1d95e6d0312c0c28c95ff3718ac68b0d50ab3aeda5ac3960d755642f",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-002-case-identity-and-scoring.md": {
+      "digest": "sha256:132bf00371a3170b0bbb316d29b9212ec3287505c2f11592aa9ece643ef546d4",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-002-case-identity-and-scoring.rules.test.ts": {
+      "digest": "sha256:fe16c5288ca093dd854d295b8cbffae0b2e623d470db6cbb7c8aa59971a05534",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-002-case-identity-and-scoring.rules.ts": {
+      "digest": "sha256:4deec7512530d9d2d1943620908a62bb396e389e6fc55e520f1739f77a859f6f",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-003-fixture-claims.md": {
+      "digest": "sha256:a4076ce1f39e26638f978f324237dcfd30fc73906a571c25dba28d260a1e7c8a",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-003-fixture-claims.rules.test.ts": {
+      "digest": "sha256:172d27327219ef6f5a8139db0e718e986e1eb984d6ba10713c43321e51cb34dc",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-003-fixture-claims.rules.ts": {
+      "digest": "sha256:e18c6b3d5e989cc25267fbfbadcf51904401e2bb98af05eb244cbacd0fd7018d",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-004-grader-contracts.md": {
+      "digest": "sha256:3e5213465b94999421571d1d12c5cb681e4c45db401a6c4c288e68e11d883805",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-004-grader-contracts.rules.test.ts": {
+      "digest": "sha256:90e535de11f6739c2732789da7dbc84e7d09b5bb3381ea67ce82a75d804bda63",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/EVL-004-grader-contracts.rules.ts": {
+      "digest": "sha256:3d798ffebd604fba3ef511eae4c145d3c0830de0d2398f8556ad5678f5715d3d",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-001-adr-content.md": {
+      "digest": "sha256:f38f76dc40f40952c79463f82699cf744bfb69937b3d94470422a3c859887b2b",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-001-adr-content.rules.test.ts": {
+      "digest": "sha256:309735a390cb23155d9b37b631cde1cf02634d18000622e9a7f976441e059e5d",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-001-adr-content.rules.ts": {
+      "digest": "sha256:3ad86361162aea3abe3fb6441cc6f34322add3eba264287f20aecb1d2c3f10e7",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-002-adr-layout-and-frontmatter.md": {
+      "digest": "sha256:01a6fff4ecb376e4cd8be4249f72571a83f65efa3bff1d0f09d43acfee4a5296",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-002-adr-layout-and-frontmatter.rules.test.ts": {
+      "digest": "sha256:5e1ddafda38e41a92dbf7cf19f489c6f9156de66eac105d76239e7bab82ab41b",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-002-adr-layout-and-frontmatter.rules.ts": {
+      "digest": "sha256:1a83cc66a3391d4182652f873914a90ae576221be4f804f17dca666116f2bce9",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-003-adr-body-shape.md": {
+      "digest": "sha256:fe92f641724bacf40572c9dc9fe4e995cd67c768d14285733359452a578752f4",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-003-adr-body-shape.rules.test.ts": {
+      "digest": "sha256:ced5588e9ee90f9445507e8c59eed537aa51034309dc81234843d092ad8773d5",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-003-adr-body-shape.rules.ts": {
+      "digest": "sha256:b6e7a94ad642898be148cfd08ce4bc2951b9bd42665d3e2326f3c7750f0bb47c",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-004-adr-rules-files.md": {
+      "digest": "sha256:96279e65cd9e5fdb2ba1c6f35d44be038db626e815a420b78eecc6c6074fc02e",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-004-adr-rules-files.rules.test.ts": {
+      "digest": "sha256:20beb3722c34aee6de016b13a34861eca77c31fb43f3ce0f62a4550d28cfa670",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-004-adr-rules-files.rules.ts": {
+      "digest": "sha256:af14e540ab4433c4445b0039e0138140d37d119619cf1dd49fdf8162ba5f49a9",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-005-adr-symlink-claude-rules.md": {
+      "digest": "sha256:e72ecbf1d496f86b37ad6eedf32755bc705171500a6f41fc5b2da181a5249cd4",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-005-adr-symlink-claude-rules.rules.test.ts": {
+      "digest": "sha256:d09be95419b5a7cb3dc24d6fac3b5318efe97ef8715509b2e8aaebb029766900",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-005-adr-symlink-claude-rules.rules.ts": {
+      "digest": "sha256:b292e704a4c85b2d015715f96dcc4a6ecc875954152299b64ecbd1abf0855f61",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-006-adr-rule-markers.md": {
+      "digest": "sha256:74c09b7e45d251342c98898a459fea4a807b3b9599cdddd856fa2b84ccfdc91e",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-006-adr-rule-markers.rules.test.ts": {
+      "digest": "sha256:f42c7685eac626de91e0b539ab3e285c6858fa4cba2c993d48133093bea788e4",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HADR-006-adr-rule-markers.rules.ts": {
+      "digest": "sha256:405a2483939b0cd2725c4cd9a94a45025aa005e0c8bfd5b4b99f998835ee7921",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-001-lint-and-format-toolchain.md": {
+      "digest": "sha256:428cfc524ea7dd5f4aa537fdc2ee93e9769b602201c01a2ee59491a132fd4ae0",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-002-no-suppression-directives.md": {
+      "digest": "sha256:789accf03a4444ee016c3629373c920ce0a8fde62e99c101ada588653981b13c",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-002-no-suppression-directives.rules.test.ts": {
+      "digest": "sha256:84c78e39e3c29f5303589764bfc32947f4f74a7a88e7964e394a386dd5139955",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-002-no-suppression-directives.rules.ts": {
+      "digest": "sha256:33aceb4d474f209d4aeb91e74ea710344d88be448655f837c4143fbf2ecabb12",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-003-comments.md": {
+      "digest": "sha256:452bc7ea81c2e89cee6d304a3d77e0a4ba294e8b56c46184e6b6d0733dca6179",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-003-comments.rules.test.ts": {
+      "digest": "sha256:31d011041cb19780ea9c80db7fbe80b153c7c7a0d6e147a33ebd787b73fafffe",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-003-comments.rules.ts": {
+      "digest": "sha256:d281060c9e08f3c86310eb3598861f502dc6874e6fb4ced9cfe1862abef09314",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-004-pointer-markers.md": {
+      "digest": "sha256:8f0fb39a435aa7034cdd9dcb97b403a7429699eb1585a35dd40854ea90ccf8d5",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-004-pointer-markers.rules.test.ts": {
+      "digest": "sha256:f03f249a098483af42fa0ba34099ff8e9cb3360010977fd21028d9666e711b9c",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-004-pointer-markers.rules.ts": {
+      "digest": "sha256:af1e414f830a0d72ced53d12275cef6d74479bc89ccbc021a967dee6fb40148f",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-005-naming.md": {
+      "digest": "sha256:e727477857b63ad05edbc708bed40c30aa0eab6eed38d1c01541749ce3e75863",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-005-naming.rules.test.ts": {
+      "digest": "sha256:d4b447c3fd2b521af1234b8479ef41c48658d28710815987d646c48e6eff7072",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HCODE-005-naming.rules.ts": {
+      "digest": "sha256:e677848af35fa8a3a647e844656d6825c37ff02711092fe0f35d40bf245d5692",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HDEP-001-dependency-admission-bar.md": {
+      "digest": "sha256:500a9c5eb50066b4a07838f1d2369312cf84c0aaa2bf67e786846b8633f8a4b2",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HDEP-002-version-ranges.md": {
+      "digest": "sha256:aea50ca1f0e3fd2f2c18f04da620f6bb1e595a3034d11f9bc9c62ea259ddbc06",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HDEP-002-version-ranges.rules.test.ts": {
+      "digest": "sha256:a2e8969bdabd324c81d7d8bc6fbbbdeb6109200e6bd2b51a2f5b9fcbee8299e7",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HDEP-002-version-ranges.rules.ts": {
+      "digest": "sha256:144c0840f410823d39397a0a0cae5921fe263233a688f4728f70bed914ae8ef9",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HDEP-003-dependency-graph-base.md": {
+      "digest": "sha256:9b618e30c563fcb4ffb573be3e40f3d43a3b4780b5819e4b5371db5a940cc21a",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HTEST-001-test-determinism.md": {
+      "digest": "sha256:28ed7ce46c85bb2fbb92a5a466710bb01c7862ae458f405d9e346b619359befd",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HTEST-001-test-determinism.rules.test.ts": {
+      "digest": "sha256:ace07ae3a076d0645ce237623b5bb41dc52922b0179fa5ded1179febc3625c93",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HTEST-001-test-determinism.rules.ts": {
+      "digest": "sha256:1b0c55d62303b8cd604c93eb02c1b7a9ab8328cad6b36e778c161700c08eff93",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HTEST-002-test-shape.md": {
+      "digest": "sha256:1fd42a217531f84d3de09c2fa1a40663a312c977ff4e37a2029271c834253fb3",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HTEST-002-test-shape.rules.test.ts": {
+      "digest": "sha256:a6bb3f10720d0bfc40e8f92474969d5a2b4f51c1f99dd322bdd7f288c70812a1",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HTEST-002-test-shape.rules.ts": {
+      "digest": "sha256:8200c28d85fca47a08aab555d66791a19bcd734643ce35a521ee4a7fee1abddf",
+      "policy": "tool"
+    },
+    "file:.archgate/adrs/HTEST-003-test-lanes.md": {
+      "digest": "sha256:56d7de3ed8f2f43ded1b669847523452da4e9163f11f122dd2036caa937d285d",
+      "policy": "tool"
+    },
+    "file:.archgate/markdown-harness.config.yaml": {
+      "digest": "sha256:c2284f72a407bdc6e7cb28ae9c9f043c08877d426c5d8acc39fc89d4a8c6bf4f",
+      "policy": "seed"
+    },
+    "file:.archgate/rule-context.testing.ts": {
+      "digest": "sha256:fa0f2fc3dd6dabda88be27996097188db87d506fc22249f312ed5436e5d5c589",
+      "policy": "tool"
+    },
+    "file:.archgate/rules.d.ts": {
+      "digest": "sha256:f5249e549af442297ed12ea281c004ad1cf54cad8ced3f2ace28f52917649a15",
+      "policy": "seed"
+    },
+    "file:.fallowrc.json": {
+      "policy": "kept"
+    },
+    "file:.github/workflows/ci.yml": {
+      "digest": "sha256:a6e50e52eec2cda17fa7efc54f9e89b845f3b3b41eb7f30f2a0c6fa5172e7ffd",
+      "policy": "tool"
+    },
+    "file:.github/workflows/nightly.yml": {
+      "policy": "kept"
+    },
+    "file:.github/workflows/security.yml": {
+      "digest": "sha256:92829715a8eafb7e52773c1ee363934d32b093779ca5ac8456d3ee860d246f28",
+      "policy": "tool"
+    },
+    "file:.lintstagedrc.json": {
+      "digest": "sha256:6927ec04f95b3585894f7049c5a1c67fee73523190be57d1c41132fe00736717",
+      "policy": "tool"
+    },
+    "file:.nvmrc": {
+      "digest": "sha256:68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53",
+      "policy": "seed"
+    },
+    "file:.oxfmtrc.json": {
+      "policy": "kept"
+    },
+    "file:.oxlintrc.json": {
+      "policy": "kept"
+    },
+    "file:evals/harness/README.md": {
+      "digest": "sha256:c4c6d57c1b0513df39b7d57d9ea7b4393a5c34ab9993da501135724540ca68b5",
+      "policy": "tool"
+    },
+    "file:evals/harness/graders/code/ends-with-line-containing/examples/marks-an-earlier-line.md": {
+      "digest": "sha256:67cf108789689ba821a726b84710d9d519d8a0c670571ea14e62e398b78aaa38",
+      "policy": "tool"
+    },
+    "file:evals/harness/graders/code/ends-with-line-containing/examples/marks-the-last-line.md": {
+      "digest": "sha256:7d314e12ffa6f613cd0ec5e77373a79f7eed5caf85cb949ba7383f8ff4f20cec",
+      "policy": "tool"
+    },
+    "file:evals/harness/graders/code/ends-with-line-containing/grade.test.ts": {
+      "digest": "sha256:40392d39fec64108f1b4013fe693072d5726a09cb29370cb80c066f79ae24a32",
+      "policy": "tool"
+    },
+    "file:evals/harness/graders/code/ends-with-line-containing/grade.ts": {
+      "digest": "sha256:50d05d8172f94716769d4b67af5ad8caeea31376cfcfd1d48a9bbde328281032",
+      "policy": "tool"
+    },
+    "file:evals/harness/graders/grader.types.ts": {
+      "digest": "sha256:c06c1c7440324c3117961e52c574d910b86ade99a320ecd55b32c72f1849b0ff",
+      "policy": "tool"
+    },
+    "file:evals/harness/graders/verdict.pure.ts": {
+      "digest": "sha256:24aca1269a5e53773e8817f45db9fbc74529a0d535c0aada39b96ee907767f94",
+      "policy": "tool"
+    },
+    "file:evals/harness/guards.pure.ts": {
+      "digest": "sha256:3e971f6da3269ca805c949accb5c33c1559b57ffdbbaafb73e4e393b90bfbbde",
+      "policy": "tool"
+    },
+    "file:evals/harness/human-rating.md": {
+      "digest": "sha256:3f1f253ffc4ab78baaf51052df06439ef09079adf74f77d659932455d8084913",
+      "policy": "tool"
+    },
+    "file:evals/harness/metadata.pure.ts": {
+      "digest": "sha256:ef2839530f08b224d6200389fb0560ded5f18d49a0889eee6180aeec4f18e3b9",
+      "policy": "tool"
+    },
+    "file:evals/harness/tool-call.types.ts": {
+      "digest": "sha256:ee6d8aaa2eed3392cc62ad5b7ef5f65ee0e9df71e4d7d2bbb1ce06ed73e8e310",
+      "policy": "tool"
+    },
+    "file:evals/skills/example/cases/example/example.json": {
+      "digest": "sha256:d86fd579dd042a2dc368a24f30a9def42f78369d20ded77eb9d826a3b974306c",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/cases/example/proof/EX01.bad.md": {
+      "digest": "sha256:802dc0cf208d345e470b414c6cc73f006714044d909260fcdbc208c7dc5a64ae",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/cases/example/proof/EX01.good.md": {
+      "digest": "sha256:111a00eb01e3808f1751b85dcc39d216f4beaf936d41231c8ec250508160131b",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/cases/example/proof/proof.json": {
+      "digest": "sha256:6def5f3c55014762e9041d4ba043c8d6972f37b9a7f158c3ed1b9c3884282810",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/graders/code/echoes-the-message/examples/says-something-else.md": {
+      "digest": "sha256:249fcbce33fc6214f7ef11554fb77f271667b334c0b94350b8718d5bece7ab0a",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/graders/code/echoes-the-message/examples/says-the-message-in-capitals.md": {
+      "digest": "sha256:77dbd5504fe9885c502ce5cb64e68a56dd0e8185706d699b494f9420b53125cd",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/graders/code/echoes-the-message/examples/says-the-message.md": {
+      "digest": "sha256:111a00eb01e3808f1751b85dcc39d216f4beaf936d41231c8ec250508160131b",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/graders/code/echoes-the-message/grade.test.ts": {
+      "digest": "sha256:804de6da24e72c3f7b06f5798228f4f78f37d59e98f463ea9db311a67e3c651c",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/graders/code/echoes-the-message/grade.ts": {
+      "digest": "sha256:1c50d035afed91834e1e08de9b50530a5936488c9d2c8c2d083805396375a355",
+      "policy": "seed"
+    },
+    "file:evals/skills/example/promptfooconfig.yaml": {
+      "digest": "sha256:39cddd60456c7f30ee0a0a9437dffbb01b02607043052b681db2820193a40709",
+      "policy": "seed"
+    },
+    "file:harness.config.json": {
+      "digest": "sha256:009681a6d32791751f4004cc2a5bb76494e6997fe7a3cbb6f3322c4d7b011b7c",
+      "policy": "seed"
+    },
+    "file:knip.json": {
+      "policy": "kept"
+    },
+    "file:markdown-harness.config.yaml": {
+      "digest": "sha256:60c777c216dbfb8a7d29e360327c65df43dea02568d372d8a432112a86a838d4",
+      "policy": "seed"
+    },
+    "file:skills/example/SKILL.md": {
+      "digest": "sha256:b49a22438b2e134cc821ff99d74e595fe9d1c7b741b8af0a6e61eca919d018b4",
+      "policy": "seed"
+    },
+    "file:vitest.build.config.ts": {
+      "digest": "sha256:4aa90e61265ac979b4b5f193698b623c966fe1b19380b1611f656075a17fd7a1",
+      "policy": "tool"
+    },
+    "file:vitest.config.ts": {
+      "digest": "sha256:e2a622356fc4534343848be06d86d09572726c2ee4dcff963793c142477e8591",
+      "policy": "tool"
+    },
+    "file:vitest.live.config.ts": {
+      "digest": "sha256:d2bd6c20599e3128a8a1a265fffa1238c6e234a0276639e6ca84c4741eb781cf",
+      "policy": "tool"
+    },
+    "file:vitest.live.setup.ts": {
+      "digest": "sha256:9786e830c40340f4eafa58b96ccdfc988c660bab5426a9dcf1508f6f9cec4ad3",
+      "policy": "tool"
+    },
+    "file:vitest.setup.ts": {
+      "digest": "sha256:922cf5a347141b26cbdf7c1e2bce574441f3b1b88b275e4791dd17dae4a97e08",
+      "policy": "tool"
+    },
+    "file:vitest.slow.config.ts": {
+      "policy": "kept"
+    },
+    "file:vitest.timeout-scale.ts": {
+      "digest": "sha256:838dac5fdf6204ef2fdf1badf219b0961f5ed8332a2b8a63d7c9792a963e26f0",
+      "policy": "tool"
+    },
+    "json:.archgate/config.json#/baseBranch": {
+      "digest": "sha256:cdf98792602b3509a217f1cf664cd79d5ad9958863560e3e864ef3930017c884",
+      "policy": "tool"
+    },
+    "json:.archgate/config.json#/domains/harness-adr": {
+      "digest": "sha256:3b2b13372ed38214fcd7ed00dba54d73d8270de28d6a1723ca38ebce56f30946",
+      "policy": "tool"
+    },
+    "json:.archgate/config.json#/domains/harness-code": {
+      "digest": "sha256:4ca82020e17f9bb9cacfaf9e4f350b1ca25c82f82a11ccd9a7d69589037422d1",
+      "policy": "tool"
+    },
+    "json:.archgate/config.json#/domains/harness-dep": {
+      "digest": "sha256:044c73fe145ac18ee4206162f299a95bfbd4dd2a7f078463772ef0459c1d8008",
+      "policy": "tool"
+    },
+    "json:.archgate/config.json#/domains/harness-eval": {
+      "digest": "sha256:ed5b1de140ac9ecd695d56fe9a0ec93cc220498c4d281c74b1693257405cef24",
+      "policy": "tool"
+    },
+    "json:.archgate/config.json#/domains/harness-test": {
+      "digest": "sha256:4bf9d1520f1f97b7d4190f0effc36f7fac99a67d762bd7e7e2d5582554b16b7b",
+      "policy": "tool"
+    },
+    "json:harness.config.json#/hancraftedVersion": {
+      "digest": "sha256:beb7795768ce14d3408406b11381cb9cea141cbd1f9c49b5ef99b4747fb0d5f9",
+      "policy": "tool"
+    },
+    "json:harness.config.json#/huskyHooks": {
+      "digest": "sha256:38d1f4f9461f4f280bdc9372f91b26be93e045a999bf343b3a4139694d78ca65",
+      "policy": "union"
+    },
+    "json:harness.config.json#/integrations": {
+      "digest": "sha256:560fafbb69fc16cf1b36b4c8dfd80f79ed272e12629dce4ef793704108e92cbf",
+      "policy": "union"
+    },
+    "json:harness.config.json#/oxlintRules": {
+      "digest": "sha256:2e7b5d9a1cc05591535a21f598722f3125d5fc630830ca847a67457d026eae4d",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/@vitest~1coverage-v8": {
+      "digest": "sha256:c0fe3b2e5b9173dc2ec9e5d588c007bcbefce386aa805eaca5c53749383a25f7",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/archgate": {
+      "digest": "sha256:7fec9ff82a0aa5c8369e0738dd7ba16400218b8b7495c72cb7c6246e5dd28e49",
+      "policy": "tool"
+    },
+    "json:package.json#/devDependencies/fallow": {
+      "digest": "sha256:388f59617a3594b63e72f5ef028a0ce5aa6ba0891dc56f0f467e02cd681d305e",
+      "policy": "tool"
+    },
+    "json:package.json#/devDependencies/husky": {
+      "digest": "sha256:eb0f1f245cda8f6d333fb49929aa30c457409b9c1dd95505db3355634f4de409",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/knip": {
+      "digest": "sha256:eb0f1f245cda8f6d333fb49929aa30c457409b9c1dd95505db3355634f4de409",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/lint-staged": {
+      "digest": "sha256:eb0f1f245cda8f6d333fb49929aa30c457409b9c1dd95505db3355634f4de409",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/oxfmt": {
+      "digest": "sha256:eb0f1f245cda8f6d333fb49929aa30c457409b9c1dd95505db3355634f4de409",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/oxlint": {
+      "digest": "sha256:eb0f1f245cda8f6d333fb49929aa30c457409b9c1dd95505db3355634f4de409",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/oxlint-tsgolint": {
+      "digest": "sha256:eb0f1f245cda8f6d333fb49929aa30c457409b9c1dd95505db3355634f4de409",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/promptfoo": {
+      "digest": "sha256:2bda498892a104df5e8831ec16f7999b74b0aa8c89a22d376adb408394778170",
+      "policy": "tool"
+    },
+    "json:package.json#/devDependencies/typescript": {
+      "digest": "sha256:266aa5886067fbbc1a3a39fe432fc5bbf561abc90e4b8a322215ac17df6ce012",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/vite": {
+      "digest": "sha256:119ecd3d0e3c50801b7d58320ad8d1e62591595bc46ab11ae95cc09d70ca84ca",
+      "policy": "union"
+    },
+    "json:package.json#/devDependencies/vitest": {
+      "digest": "sha256:c0fe3b2e5b9173dc2ec9e5d588c007bcbefce386aa805eaca5c53749383a25f7",
+      "policy": "union"
+    },
+    "json:package.json#/engines/node": {
+      "digest": "sha256:b6fdafedb7deef78e4d38ef0e05d2ec18842a8497da1cf2264e4de9bc764c746",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/boundaries": {
+      "digest": "sha256:375f64ec7198c1f19330560255cf0863f19985a75f40f1d772c503ef2963bb1e",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/check:docs": {
+      "digest": "sha256:48c1b81f7e0dac9965ac5537dfb082bc5c90697dacb2d6f419066bd6d92e1db5",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/eval": {
+      "digest": "sha256:9245ba0a5cbbb558440e047711b6c72745096020a3169003e7180dbf2e17919a",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/format": {
+      "digest": "sha256:2112bdc14b6cb1f8d03e7f7ae1a60610f7f5f3cc2bb83a055b5a83b70933235c",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/format:check": {
+      "digest": "sha256:2e8b695ff77db26db756f84b3ed1d0fab0655e012d64eeda77056c2452fa613a",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/knip": {
+      "digest": "sha256:3d71d14ec7b1b22e2be4896baaa1ceace91aea943bdc20c66e85d28ab78d9032",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/lint": {
+      "digest": "sha256:ebf6f286841ed609477d5ae4907bab56ce1302cfb073e93657535eafed9cb43a",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/prepare": {
+      "digest": "sha256:17da948e3a8718b4cefcb881e405195a66cfa5a9709d3ce19e464143668563cf",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/test": {
+      "digest": "sha256:8f1036543a0bc25aeefae4f8576b947b19a79dd5135d30e692a51bb3d20f6345",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/test:live": {
+      "digest": "sha256:7d57cd53ebe83b60bc5c97f950c87b2e7d9e898d072d6bca94b94d8847c7d231",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/test:watch": {
+      "digest": "sha256:d1cab20387eafbc6f735274650198cdd96a3af30f55ab6dd6a0bbf784189078f",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/verify": {
+      "digest": "sha256:466a414f953eaf90b8dd522deeb402befa80d2a759bc3d23b9a682b896a5c749",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/verify:commit": {
+      "digest": "sha256:b85684c1ac18b83ca2156ab46a5e119249b2f327f309a1898189f14c61cccfe0",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/verify:push": {
+      "digest": "sha256:4d1d74d234b019362be3b7571ca772faf0eea83f9b5bc7ed34fe3dc12537aed0",
+      "policy": "tool"
+    },
+    "json:package.json#/scripts/verify:quick": {
+      "digest": "sha256:1b67f5b20b835a9efea0d0ab22f0e83f899808b66237a42ae0f800e8000215e9",
+      "policy": "tool"
+    },
+    "json:package.json#/type": {
+      "digest": "sha256:51b03279c071bc2e55a377745fdd442c9eedc700152b19366572fa8f76d76017",
+      "policy": "tool"
+    },
+    "line:.gitattributes#.husky/* text eol%3Dlf": {
+      "digest": "sha256:e628fc95db3878f599ba258f68e048803c4661075a8b6b3d92ed7c27c2cc7acd",
+      "policy": "union"
+    },
+    "line:.gitignore#.env": {
+      "digest": "sha256:e9cbb0224c4a3d23a6019ba557e0cd568c1ad5e1582ff1e335fb7d99b7a1055d",
+      "policy": "union"
+    },
+    "line:.gitignore#.fallow/": {
+      "digest": "sha256:b2bb2aea44e753a941c05bf40840320f57d99e373633fd10639d7939f32a774b",
+      "policy": "union"
+    },
+    "line:.gitignore#coverage/": {
+      "digest": "sha256:2d0c89bb5edc8cf44b9a2ade5194d123353fcf2cabb86d7504e2d4258bac9efd",
+      "policy": "union"
+    },
+    "line:.gitignore#evals/.promptfoo/": {
+      "digest": "sha256:82e188fac49efd3d0d9e6f7b5a7731a72e83eaca294ada8a95d40e26a27c1574",
+      "policy": "union"
+    },
+    "line:.gitignore#evals/skills/*/results/": {
+      "digest": "sha256:160ffe84f022bcd59d3e2101e49fbcf464d041ee4978e0468f58dbae61d2acbb",
+      "policy": "union"
+    },
+    "line:.gitignore#node_modules/": {
+      "digest": "sha256:f1a9a09b226cf8e98a4286200c5d9ebd5c28924707ac3317947f8ecf06ab167b",
+      "policy": "union"
+    },
+    "link:.claude/rules/evl-001-skill-eval-layout.md": {
+      "digest": "sha256:3a000ea6a2c41054a7ae4cd11299791edf732ad9a6d9fcdd260df087133e2659",
+      "policy": "tool"
+    },
+    "link:.claude/rules/evl-002-case-identity-and-scoring.md": {
+      "digest": "sha256:1a395ae4030f74537be387951bc8906519982f4dad02bc10fb5c633ed8faae5d",
+      "policy": "tool"
+    },
+    "link:.claude/rules/evl-003-fixture-claims.md": {
+      "digest": "sha256:79d04a74d7fd35cd4b032e3635344d593e85710b54db94a001969caf7982c960",
+      "policy": "tool"
+    },
+    "link:.claude/rules/evl-004-grader-contracts.md": {
+      "digest": "sha256:d479df32247d8a373d68b61eda4aa2b908de63c4cf0295ba18d2fa73ddbaa4df",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hadr-001-adr-content.md": {
+      "digest": "sha256:ad5b5569dd6aa039ed6b15feb044456f6fb136cb97ee66e5c8401b19bdebce43",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hadr-002-adr-layout-and-frontmatter.md": {
+      "digest": "sha256:6afd04e463082e36b0840642bed3904a1a66218f0c21197c23b62834017a4d32",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hadr-003-adr-body-shape.md": {
+      "digest": "sha256:4893acafcb126e00d412b85e964552d949d0f8cfb7eb4b964c6ce36256eb8bdb",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hadr-004-adr-rules-files.md": {
+      "digest": "sha256:9b3b0e938b12c9ac14513b4527211fa648cd058066ea6ce2e986cf21e865af3c",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hadr-005-adr-symlink-claude-rules.md": {
+      "digest": "sha256:989f6bedadb854b0f000c8f0a99ba527cb8448bba8bbe0a4cc0bef7fcde3787f",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hadr-006-adr-rule-markers.md": {
+      "digest": "sha256:330e6cb1407c4f40d0bbe47116cdad488292519605fdc88a8ecce06a2d06e5a5",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hcode-001-lint-and-format-toolchain.md": {
+      "digest": "sha256:1edd7a15808d1cc42bf34679cc105a50eaf06979f725a54903fabf1ad3a47dfe",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hcode-002-no-suppression-directives.md": {
+      "digest": "sha256:1a640949b03b7b60e9cf3661e877f4e547fabbd3cdbccd797030924cd7c6b992",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hcode-003-comments.md": {
+      "digest": "sha256:ab7587299d8c270b4724ad215bd595feeb1f3b0a33b503d53720815542ef5019",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hcode-004-pointer-markers.md": {
+      "digest": "sha256:573d507d5087b639b48c9baeafa7680d07566c731dbbf00d71845bca71904d89",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hcode-005-naming.md": {
+      "digest": "sha256:08bc3db6088af11b71d46279ab73481168897db6927c29b7a2dfdbc3eb4dbec4",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hdep-001-dependency-admission-bar.md": {
+      "digest": "sha256:84409c9ab533f8b43ad988240b95b35df162c4776d3ad4f32434c65bb040d113",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hdep-002-version-ranges.md": {
+      "digest": "sha256:32e3fc39a19a0f1d1f388cc5ab908ee95e1a889f7f22e591c40fdc566f35a718",
+      "policy": "tool"
+    },
+    "link:.claude/rules/hdep-003-dependency-graph-base.md": {
+      "digest": "sha256:21e7412a7c9846df503e1e42643162406072574fcd0c48ca3c7c549550726734",
+      "policy": "tool"
+    },
+    "link:.claude/rules/htest-001-test-determinism.md": {
+      "digest": "sha256:b673268958a55832ba5990108732ed4fe0b90956f2bd5bb6388baa9ee8eb37ac",
+      "policy": "tool"
+    },
+    "link:.claude/rules/htest-002-test-shape.md": {
+      "digest": "sha256:52c3aa9e49d90fceca36483a77f938be0b2339b54a3d200ceaee1103e7403128",
+      "policy": "tool"
+    },
+    "link:.claude/rules/htest-003-test-lanes.md": {
+      "digest": "sha256:58665d87effb5e8f46e57c0b75f176329e4044fbcdf78f90e309ae5996810c0b",
+      "policy": "tool"
+    }
+  },
+  "schema": 1,
+  "writer": "0.3.1"
+}

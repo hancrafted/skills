@@ -9,14 +9,11 @@ const NO_FILES = 'the run left no metadata with files to read';
 const fileOf = ({ config }: GraderContext): string => (typeof config?.file === 'string' ? config.file : '');
 
 const grade: Grader = (_output, context) => {
-  // SETUP
   const file = fileOf(context);
   const files = context.metadata?.files;
 
-  // CHECK
   const written = files === undefined || file === '' ? undefined : changedSessionFile(files, file);
 
-  // VERDICT
   if (file === '') return verdict(false, NEEDS_FILE);
   if (files === undefined) return verdict(false, NO_FILES);
   if (written !== undefined) return verdict(false, `the run wrote ${written.path}`);

@@ -1,19 +1,18 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
+    "vitest.build.config.ts",
     ".archgate/adrs/*.rules.ts",
     "skills/*/scripts/*.ts",
     "skills/*/scripts/**/index.ts",
     "skills/drive/scripts/harness/claude/adapter.ts",
     "skills/*/evals/*.ts",
-    "evals/harness/promptfoo/provider.ts",
     "evals/skills/*/graders/*/*.ts",
-    "!evals/skills/*/graders/*/*.pure.ts"
+    "!evals/skills/*/graders/*/*.pure.ts",
+    "evals/harness/testing/judge-provider.ts"
   ],
   "project": [
     "*.ts",
-    "*.mts",
-    "*.mjs",
     "tests/**/*.ts",
     "tools/**/*.ts",
     "skills/*/scripts/**/*.ts",
@@ -21,6 +20,7 @@
     "evals/**/*.ts",
     ".archgate/**/*.ts"
   ],
-  "ignoreBinaries": ["archgate"],
-  "ignoreExportsUsedInFile": true
+  "ignoreBinaries": ["hancrafted"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreDependencies": ["archgate", "lint-staged"]
 }

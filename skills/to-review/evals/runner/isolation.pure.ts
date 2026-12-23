@@ -3,6 +3,7 @@
 // read back only what it wrote there. It reads the paths file tools name and the path-like tokens in shell
 // commands. Shell parsing is a token heuristic, so every problem names the token for a person to judge.
 import path from 'node:path';
+
 import type { ToolCall } from './transcript.pure.ts';
 
 /** Devices any command may read or write. */
@@ -138,7 +139,9 @@ function writtenText({ name, input }: ToolCall): string {
   if (name === 'Write') return typeof input.content === 'string' ? input.content : '';
   if (name === 'Edit') return typeof input.new_string === 'string' ? input.new_string : '';
   if (name === 'MultiEdit' && Array.isArray(input.edits))
-    return (input.edits as { new_string?: unknown }[]).map((edit) => String(edit.new_string ?? '')).join('\n');
+    return (input.edits as { new_string?: unknown }[])
+      .map(({ new_string: text }) => (typeof text === 'string' ? text : ''))
+      .join('\n');
   return '';
 }
 

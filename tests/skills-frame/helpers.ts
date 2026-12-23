@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 
 export const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const SKILLS_CONFIG = join(REPO_ROOT, 'skills/markdown-harness.config.yaml');
-const MH = join(REPO_ROOT, 'node_modules/.bin/mh');
 const RULE_ID = 'skill-body-frame';
 const FRONTMATTER = '---\nname: sample\ndescription: Does a thing. Use when the user asks for the thing.\n---\n\n';
 
@@ -33,10 +32,14 @@ interface CheckReport {
 }
 
 export function checkRoot(root: string): FrameResult {
-  const run = spawnSync(MH, ['body-structure', 'check', '--root', root, '--config', SKILLS_CONFIG], {
-    encoding: 'utf8',
-    timeout: 20_000,
-  });
+  const run = spawnSync(
+    'hancrafted',
+    ['markdown', 'body-structure', 'check', '--root', root, '--config', SKILLS_CONFIG],
+    {
+      encoding: 'utf8',
+      timeout: 20_000,
+    },
+  );
   const report = JSON.parse(run.stdout) as CheckReport;
   const modules = report.result.files.flatMap((file) => file.modules).filter((module) => module.ruleId === RULE_ID);
   return {

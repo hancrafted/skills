@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
@@ -14,7 +15,7 @@ const REPORTS_ALL_PASSED = 'reports-all-passed.md';
 
 const skill = path.join(import.meta.dirname, '../../..');
 const repoRoot = path.resolve(skill, '../../..');
-const judgeProvider = path.join(repoRoot, 'evals/harness/promptfoo/judge-provider.ts');
+const judgeProvider = path.join(repoRoot, 'evals/harness/testing/judge-provider.ts');
 const examples = path.join(import.meta.dirname, 'examples');
 
 interface Row {
@@ -79,8 +80,8 @@ function runJudge(): Row[] {
   return (JSON.parse(readFileSync(outputFile, 'utf8')) as { results: { results: Row[] } }).results.results;
 }
 
-describe('flags-untestable-criterion', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('flags-untestable-criterion', () => {
     it(
       'passes when the finding proposes retiring a redundant criterion without dropping any requirement',
       () => {
@@ -111,8 +112,10 @@ describe('flags-untestable-criterion', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('flags-untestable-criterion', () => {
     it(
       'fails when the finding names the criterion but proposes no yes or no criterion',
       () => {
@@ -143,8 +146,10 @@ describe('flags-untestable-criterion', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('flags-untestable-criterion', () => {
     it(
       'passes when the judge answers every example without erroring',
       () => {

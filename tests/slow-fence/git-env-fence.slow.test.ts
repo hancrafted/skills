@@ -2,9 +2,12 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
-describe('slow lane git fence', () => {
+import stripGitEnv from './strip-git-env.setup';
+
+describe('success cases', () => {
   it('leaves no GIT_* variable in the test environment', () => {
     // ARRANGE
     const leaked = Object.keys(process.env).filter((key) => key.startsWith('GIT_'));
@@ -13,7 +16,9 @@ describe('slow lane git fence', () => {
     // ASSERT
     expect(found).toEqual([]);
   });
+});
 
+describe('failure cases', () => {
   it('does not let an inherited GIT_DIR redirect a temp git init into another repo', () => {
     // ARRANGE
     const other = mkdtempSync(join(tmpdir(), 'fence-other-'));
@@ -28,6 +33,23 @@ describe('slow lane git fence', () => {
     } finally {
       rmSync(other, { recursive: true, force: true });
       rmSync(temp, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('edge cases', () => {
+  it('strips a GIT_ variable set after setup and keeps every other variable', () => {
+    // ARRANGE
+    process.env.GIT_DIR = '/nonexistent/.git';
+    process.env.FENCE_PROBE = 'kept';
+    try {
+      // ACT
+      stripGitEnv();
+      // ASSERT
+      expect(process.env.GIT_DIR).toBeUndefined();
+      expect(process.env.FENCE_PROBE).toBe('kept');
+    } finally {
+      delete process.env.FENCE_PROBE;
     }
   });
 });

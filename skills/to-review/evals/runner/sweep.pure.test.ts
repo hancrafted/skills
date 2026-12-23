@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { sweepMarkdown, sweepReport, type SweepRun } from './sweep.pure.ts';
 
 const expectation = (text: string, passed: boolean) => ({ text, passed });

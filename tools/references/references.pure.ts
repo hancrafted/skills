@@ -1,4 +1,5 @@
 import path from 'node:path';
+
 import { parse, parseDocument } from 'yaml';
 
 export interface RepoPin {

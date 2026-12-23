@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { questionsPerTopic, topicsOf } from './topics.pure.ts';
 
 const NBSP_INDENT = ' '.repeat(9);

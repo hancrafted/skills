@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { extractEvents, localTime, renderEvents } from './transcript.pure.ts';
 const FIXTURE = readFileSync(path.join(import.meta.dirname, 'fixtures', 'session-93f19e8f.trimmed.jsonl'), 'utf8');
 const line = (o: object) => `${JSON.stringify(o)}\n`;

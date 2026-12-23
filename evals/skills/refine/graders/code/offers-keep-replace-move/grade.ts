@@ -56,14 +56,11 @@ const failureOf = (output: string, sections: readonly string[], untouched: reado
 };
 
 const grade: Grader = (output, { config }) => {
-  // SETUP
   const sections = stringsOf(config?.sections);
   const untouched = stringsOf(config?.untouched);
 
-  // CHECK
   const failure = failureOf(output, sections, untouched);
 
-  // VERDICT
   if (sections.length === 0) return verdict(false, NEEDS_CONFIG);
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, `every section is a keep, replace or move choice and ${untouched.join(', ')} is keep`);

@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('recommends-a-workflow', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('recommends-a-workflow', () => {
     it('passes when the question that names the workflows only in its options carries a recommendation', () => {
       // ARRANGE
       const output = example('recommends-by-options.md');
@@ -44,8 +46,10 @@ describe('recommends-a-workflow', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('recommends-a-workflow', () => {
     it('fails when the workflow question has no recommendation', () => {
       // ARRANGE
       const output = example('leaves-out-recommendation.md');
@@ -59,8 +63,10 @@ describe('recommends-a-workflow', () => {
       expect(result.reason).toBe(missing);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('recommends-a-workflow', () => {
     it('fails when the recommendation sits under another question than the workflow', () => {
       // ARRANGE
       const stripped = example('recommends-a-feature.md').replace(/➡️ \*\*Recommendation: 1\.\*\* Feature[^\n]*\n/, '');

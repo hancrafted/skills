@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import {
   DECISIONS_PREFIX,
   DRIVE_FOLDER,
@@ -63,9 +64,7 @@ function mergeSubjects(branch: string, cwd: string): string[] {
 function readLog(topic: string, cwd: string): { t?: string; cmd?: string }[] {
   const root = mainRootOf(cwd);
   const logFile = root === null ? null : path.join(root, logPath(topic));
-  return logFile !== null && existsSync(logFile)
-    ? (parseLog(readFileSync(logFile, 'utf8')) as { t?: string; cmd?: string }[])
-    : [];
+  return logFile !== null && existsSync(logFile) ? parseLog(readFileSync(logFile, 'utf8')) : [];
 }
 
 function fortifyOf(topic: string, ref: string, cwd: string) {

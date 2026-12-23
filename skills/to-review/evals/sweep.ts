@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+
 import { asFidelityRung, FIDELITY_RUNGS, type FidelityRung } from '../scripts/grader/check.ts';
 import { atFidelity, loadCase } from './runner/cases.ts';
 import type { RunRecord } from './runner/grade-run.ts';

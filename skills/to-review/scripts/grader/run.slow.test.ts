@@ -1,8 +1,10 @@
-import type { Browser } from '@playwright/test';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
+import type { Browser } from '@playwright/test';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+
 import type { Check } from './check.ts';
 import { FIXTURE_ASKED, fixturePage } from './fixtures.ts';
 import { loadChecks } from './registry.ts';

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -9,8 +11,8 @@ const example = (name: string): Record<string, string> =>
 const run = (files: Record<string, string>, config: Record<string, unknown> = { file: 'spec.brief.md' }) =>
   grade('', { config, metadata: { files } });
 
-describe('writes-session-file', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('writes-session-file', () => {
     it('passes when the run wrote the named Session file, and names its path', () => {
       // ARRANGE
       const files = example('writes-spec-brief.json');
@@ -24,8 +26,10 @@ describe('writes-session-file', () => {
       expect(result.reason).toContain(written);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('writes-session-file', () => {
     it('fails when the run changed other Session files but not the named one', () => {
       // ARRANGE
       const files = example('writes-only-decisions.json');
@@ -48,8 +52,10 @@ describe('writes-session-file', () => {
       expect(result.pass).toBe(false);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('writes-session-file', () => {
     it('fails when the run left no metadata with files to read', () => {
       // ARRANGE
       const reason = 'metadata';

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check } from './offline.ts';
 
 const PINNED = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';

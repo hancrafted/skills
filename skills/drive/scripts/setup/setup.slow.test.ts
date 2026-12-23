@@ -2,7 +2,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { CATALOG, harnessCapFrom, parseConfig, PHASE_TIERS, readBinding } from '../core/index.ts';
 import { checkBinding, detectSkills, setup } from './setup.ts';
 function dropGitVariablesACommitHookExports(): void {

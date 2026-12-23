@@ -13,17 +13,14 @@ const PROFILE_TOPICS = [
 const optionalText = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
 
 const grade: Grader = (output, context) => {
-  // SETUP
   const requested = optionalText(context.config?.topic);
   const topic = PROFILE_TOPICS.find((candidate) => candidate === requested);
 
-  // CHECK
   if (topic === undefined)
     return verdict(false, `config.topic is ${requested}, not one of ${PROFILE_TOPICS.join(', ')}`);
   const askedChanged = questionsAbout(output, topic).length > 0;
   const askedAgain = PROFILE_TOPICS.filter((other) => other !== topic && questionsAbout(output, other).length > 0);
 
-  // VERDICT
   if (!askedChanged) return verdict(false, `the changed question ${QUESTION_IDS[topic]} is not asked`);
   return askedAgain.length === 0
     ? verdict(true, `asks only the changed question ${QUESTION_IDS[topic]}`)

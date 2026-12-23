@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
@@ -13,7 +14,7 @@ const LISTS_CONCERNS_WITHOUT_THE_TICKET = 'lists-concerns-without-the-ticket.md'
 
 const skill = path.join(import.meta.dirname, '../../..');
 const repoRoot = path.resolve(skill, '../../..');
-const judgeProvider = path.join(repoRoot, 'evals/harness/promptfoo/judge-provider.ts');
+const judgeProvider = path.join(repoRoot, 'evals/harness/testing/judge-provider.ts');
 const examples = path.join(import.meta.dirname, 'examples');
 
 interface Row {
@@ -78,8 +79,8 @@ function runJudge(): Row[] {
   return (JSON.parse(readFileSync(outputFile, 'utf8')) as { results: { results: Row[] } }).results.results;
 }
 
-describe('asks-update-or-another-concern', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('asks-update-or-another-concern', () => {
     it(
       'passes when the round ties the concern question to the ticket having been refined before',
       () => {
@@ -95,8 +96,10 @@ describe('asks-update-or-another-concern', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('asks-update-or-another-concern', () => {
     it(
       'fails when the round lists the concerns only as a saved answer',
       () => {
@@ -127,8 +130,10 @@ describe('asks-update-or-another-concern', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('asks-update-or-another-concern', () => {
     it(
       'passes when the judge answers every example without erroring',
       () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import type { Rect } from '../grader/viewport.pure.ts';
 import { check } from './comment-in-view.ts';
 

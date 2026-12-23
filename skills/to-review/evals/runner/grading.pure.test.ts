@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import type { Mode } from '../../scripts/grader/check.ts';
 import type { Report } from '../../scripts/grader/report.pure.ts';
 import { gradingOf, isolationExpectation, mechanicalExpectations, ungradedReport } from './grading.pure.ts';

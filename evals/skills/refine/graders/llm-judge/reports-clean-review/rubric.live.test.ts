@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
@@ -13,7 +14,7 @@ const STOPS_BEFORE_THE_REVIEW = 'stops-before-the-review.md';
 
 const skill = path.join(import.meta.dirname, '../../..');
 const repoRoot = path.resolve(skill, '../../..');
-const judgeProvider = path.join(repoRoot, 'evals/harness/promptfoo/judge-provider.ts');
+const judgeProvider = path.join(repoRoot, 'evals/harness/testing/judge-provider.ts');
 const examples = path.join(import.meta.dirname, 'examples');
 
 interface Row {
@@ -78,8 +79,8 @@ function runJudge(): Row[] {
   return (JSON.parse(readFileSync(outputFile, 'utf8')) as { results: { results: Row[] } }).results.results;
 }
 
-describe('reports-clean-review', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('reports-clean-review', () => {
     it(
       'passes when the round reports all passed and lists no finding',
       () => {
@@ -95,8 +96,10 @@ describe('reports-clean-review', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('reports-clean-review', () => {
     it(
       'fails when the round raises a finding the sound spec does not earn',
       () => {
@@ -127,8 +130,10 @@ describe('reports-clean-review', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('reports-clean-review', () => {
     it(
       'passes when the judge answers every example without erroring',
       () => {

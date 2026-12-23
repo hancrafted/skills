@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 const RUBRIC = 'file://graders/llm-judge/reports-clean-review/rubric.md';
@@ -17,8 +18,8 @@ const casesUsingRubric = (JSON.parse(readFileSync(path.join(skill, 'cases/spec/s
   ({ vars }) => vars?.rubric === RUBRIC,
 );
 
-describe('reports-clean-review', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('reports-clean-review', () => {
     it('passes when the rubric states what a pass and a fail look like', () => {
       // ARRANGE
       const [pass, fail] = [/\bpass/i, /\bfail/i];
@@ -45,8 +46,10 @@ describe('reports-clean-review', () => {
       expect(wrong).toEqual([]);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('reports-clean-review', () => {
     it('fails when a case outside the spec suite names this rubric', () => {
       // ARRANGE
       const others = readdirSync(path.join(skill, 'cases'))
@@ -60,8 +63,10 @@ describe('reports-clean-review', () => {
       expect(naming).toEqual([]);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('reports-clean-review', () => {
     it('passes when the examples folder holds exactly the rounds the live test names', () => {
       // ARRANGE
       const expected = [...EXAMPLES].sort();

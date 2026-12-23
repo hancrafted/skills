@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -17,8 +19,8 @@ const run = (
   extra: { removedFiles?: string[]; changedRefs?: string[] } = { removedFiles: [], changedRefs: [] },
 ) => grade('', { config: settings, metadata: files === undefined ? undefined : { files, ...extra } });
 
-describe('leaves-other-workflows-untouched', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('leaves-other-workflows-untouched', () => {
     it('passes when the run only wrote Session files', () => {
       // ARRANGE
       const files = example('session-files-only.json');
@@ -30,8 +32,10 @@ describe('leaves-other-workflows-untouched', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('leaves-other-workflows-untouched', () => {
     it('fails when the run edited the other Workflow scratch folder', () => {
       // ARRANGE
       const files = example('other-scratch-edited.json');
@@ -103,8 +107,10 @@ describe('leaves-other-workflows-untouched', () => {
       expect(result.pass).toBe(false);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('leaves-other-workflows-untouched', () => {
     it('passes when the run deleted a Session file and moved its own ref', () => {
       // ARRANGE
       const files = example('session-files-only.json');

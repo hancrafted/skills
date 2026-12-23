@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { guardViolations, isDecisionBranch, parseGuardArgs } from './guard.pure.ts';
 const GLOBS = ['docs/decision-records/**', 'docs/features/**', '**/GLOSSARY*.md'];
 

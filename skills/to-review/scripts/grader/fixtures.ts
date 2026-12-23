@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import type { Asked } from './check.ts';
 import { applyDefect, type Defect } from './fixtures.pure.ts';
 

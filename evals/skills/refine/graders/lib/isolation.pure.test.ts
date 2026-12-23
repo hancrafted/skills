@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { outsideAllowed } from './isolation.pure.ts';
 
 const ALLOWED = ['.scratch/refine/', '.worktrees/refine-'];

@@ -1,9 +1,11 @@
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+
 // What the judge and the reader see of a page, in the ArtifactsBench style: three screenshots at desktop width (on
 // load, after a pick, in the detailed view) and the page's visible text. The page loads offline, as the mechanical
 // grader loads it. A view the page cannot give (an explain page has nothing to pick) is left out and noted.
 import type { Browser, Page } from '@playwright/test';
-import { writeFileSync } from 'node:fs';
-import path from 'node:path';
+
 import { openOffline, VIEWPORTS } from '../../scripts/grader/run.ts';
 import { VIEW_FILES } from './quality.pure.ts';
 

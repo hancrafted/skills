@@ -1,4 +1,5 @@
 import { type Document, isMap, isSeq, parseDocument, type YAMLMap, type YAMLSeq } from 'yaml';
+
 import catalogData from '../../assets/catalog.json' with { type: 'json' };
 import {
   ADAPTER_KEY,
@@ -159,7 +160,7 @@ function readPhase(phase: Phase, value: unknown): PhaseBinding | { error: string
     return { error: `${PHASES_KEY}.${phase}.${SKILLS_KEY} must be a list of skill names` };
   return {
     model,
-    skills: skills as string[],
+    skills,
     inline: skills.length === 0,
   };
 }
@@ -194,11 +195,15 @@ function readRoot(root: Record<string, unknown>): Binding | { error: string } {
 const isNotifyAdapter = (value: unknown): value is NotifyAdapter =>
   (NOTIFY_ADAPTERS as readonly unknown[]).includes(value);
 
+const shownValue = (value: unknown): string => (typeof value === 'string' ? value : JSON.stringify(value));
+
 function readNotify(section: unknown): Binding['notify'] | { error: string } {
   const adapter = isRecord(section) ? (section[ADAPTER_KEY] ?? DEFAULT_NOTIFY_ADAPTER) : DEFAULT_NOTIFY_ADAPTER;
   if (section !== undefined && section !== null && !isRecord(section))
     return { error: `${NOTIFY_KEY} must be a mapping` };
   return isNotifyAdapter(adapter)
     ? { adapter }
-    : { error: `${NOTIFY_KEY}.${ADAPTER_KEY} '${String(adapter)}' is unknown; expected ${NOTIFY_ADAPTERS.join(', ')}` };
+    : {
+        error: `${NOTIFY_KEY}.${ADAPTER_KEY} '${shownValue(adapter)}' is unknown; expected ${NOTIFY_ADAPTERS.join(', ')}`,
+      };
 }

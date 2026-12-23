@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { judgePrompt } from './judge.pure.ts';
 import { pairwiseItems, pairwisePrompt } from './pairwise.pure.ts';
 import { probePrompt, type ProbeQuestion } from './probe.pure.ts';

@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+
 import { CATALOG, harnessCapFrom, run } from '../core/index.ts';
 import {
   decisionDocGlobs,

@@ -1,10 +1,12 @@
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 // The reference grader: a run's page against its case's frozen reference page. The reference's views are rendered
 // once per grading pass and shared by every run of the case; the judge then sees both pages' views twice, in
 // swapped order, so a leaning towards the first page cancels (pairwise.pure.ts).
 import type { Browser } from '@playwright/test';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
+
 import { CASES, referenceOf } from './cases.ts';
 import type { Expectation } from './grading.pure.ts';
 import type { CaseItem } from './judge.pure.ts';

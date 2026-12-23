@@ -1,0 +1,1 @@
+../../.archgate/adrs/ARCH-004-script-module-boundaries.md

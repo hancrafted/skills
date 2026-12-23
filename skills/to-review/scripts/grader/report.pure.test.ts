@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { combine, proofOf, toReport, type CheckResult } from './report.pure.ts';
 
 const CHECK = { id: 'offline', summary: 'Loads offline.' };

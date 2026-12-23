@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+
 import { fail, run } from '../core/index.ts';
 import { quoteProblems, type CommitSource } from './quotes.pure.ts';
 

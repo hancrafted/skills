@@ -1,4 +1,5 @@
 import path from 'node:path';
+
 import { DECISIONS_PREFIX } from '../core/index.ts';
 
 export const isDecisionBranch = (branch: string): boolean =>

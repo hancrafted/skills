@@ -1,8 +1,10 @@
-import type { Browser } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import type { Browser } from '@playwright/test';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
 import type { Check } from './check.ts';
 import { FIXTURE_ASKED } from './fixtures.ts';
 import { emulateColorScheme } from './layout.ts';

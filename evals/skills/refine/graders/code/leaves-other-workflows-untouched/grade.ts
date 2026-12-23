@@ -42,13 +42,10 @@ const failureOf = (context: GraderContext): string | undefined => {
 };
 
 const grade: Grader = (_output, context) => {
-  // SETUP
   const allowed = stringsOf(context.config?.allowed);
 
-  // CHECK
   const failure = failureOf(context);
 
-  // VERDICT
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, `the run changed no file or ref outside ${allowed.join(', ')}`);
 };

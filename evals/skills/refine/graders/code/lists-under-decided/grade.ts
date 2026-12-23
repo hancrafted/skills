@@ -8,14 +8,11 @@ const NEEDS_QUESTION = 'the assertion needs config.question, the id of the quest
 const questionOf = ({ config }: GraderContext): string => (typeof config?.question === 'string' ? config.question : '');
 
 const grade: Grader = (output, context) => {
-  // SETUP
   const question = questionOf(context);
   const items = question === '' ? [] : decidedItems(output, question);
 
-  // CHECK
   const withRecommendation = items.some(namesRecommendation);
 
-  // VERDICT
   if (question === '') return verdict(false, NEEDS_QUESTION);
   if (items.length === 0) return verdict(false, `${question} is not listed under Decided without asking`);
   if (!withRecommendation) return verdict(false, `${question} is listed without naming the recommendation`);

@@ -1,4 +1,5 @@
 import { load } from 'cheerio';
+
 import { FIDELITY_RUNGS, type Check, type FidelityRung } from '../grader/check.ts';
 
 interface Observation {

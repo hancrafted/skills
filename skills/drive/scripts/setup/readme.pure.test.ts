@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { LEARNINGS_INSTALL, readRecordedVersion, renderHomeReadme } from './readme.pure.ts';
 
 const DATE = '2026-11-20';

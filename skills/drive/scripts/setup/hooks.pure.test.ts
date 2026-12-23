@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { addAdapterHooks } from './hooks.pure.ts';
 const ENTRY = 'skills/drive/scripts/drive.ts';
 const existing = JSON.stringify(

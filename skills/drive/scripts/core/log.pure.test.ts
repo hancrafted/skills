@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { commandEntry, isSubagentEntry, logPath, parseLog, serializeEntry, topicOfCommand } from './log.pure.ts';
 const task = 'chore/sweep--1-a';
 const now = new Date('2026-11-19T10:00:00Z');
@@ -79,7 +80,7 @@ describe('failure cases', () => {
       const parsed = parseLog(`${serializeEntry(entry)}not json\n\n`);
       // ASSERT
       expect(parsed).toEqual([entry]);
-      expect(isSubagentEntry(parsed[0]!)).toBe(true);
+      expect(isSubagentEntry(parsed[0])).toBe(true);
     });
   });
 });

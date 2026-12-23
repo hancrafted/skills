@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+
 import type { Check } from '../grader/check.ts';
 import { shownShare, type Rect, type Viewport } from '../grader/viewport.pure.ts';
 

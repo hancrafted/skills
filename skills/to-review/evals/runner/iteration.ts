@@ -2,6 +2,7 @@
 // every run in one browser, then hands the folder to skill-creator's aggregation and viewer.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { loadChecks } from '../../scripts/grader/registry.ts';
 import { launch } from '../../scripts/grader/run.ts';
 import { gradeRun, type RunRecord } from './grade-run.ts';

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
@@ -10,8 +12,8 @@ const config = {
   after: 'the hours and, as the last column, the cost centre',
 };
 
-describe('previews-before-and-after', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('previews-before-and-after', () => {
     it('passes when the preview shows old text, then new text, and asks for approved', () => {
       // ARRANGE
       const output = example('shows-before-and-after.md');
@@ -23,8 +25,10 @@ describe('previews-before-and-after', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('previews-before-and-after', () => {
     it('fails when the preview shows only the new text', () => {
       // ARRANGE
       const output = example('shows-only-after.md');
@@ -62,8 +66,10 @@ describe('previews-before-and-after', () => {
       expect(result.reason).toContain('already changed');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('previews-before-and-after', () => {
     it('fails when the assertion names no texts', () => {
       // ARRANGE
       const output = example('shows-before-and-after.md');

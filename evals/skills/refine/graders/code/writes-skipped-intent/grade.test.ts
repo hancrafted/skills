@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const INTENT = '.scratch/refine/2026-12-10-hyphen-words/intent.md';
@@ -10,8 +12,8 @@ const example = (name: string): string => readFileSync(path.join(import.meta.dir
 const run = (files: Record<string, string>, config: Record<string, unknown> = { workflow: 'Bug' }) =>
   grade('', { config, metadata: { files } });
 
-describe('writes-skipped-intent', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('writes-skipped-intent', () => {
     it('passes when intent.md opens with the skip line and holds headlined summary lines', () => {
       // ARRANGE
       const files = { [INTENT]: example('skipped-bug-intent.md') };
@@ -23,8 +25,10 @@ describe('writes-skipped-intent', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('writes-skipped-intent', () => {
     it('fails when a numbered headline has no summary', () => {
       // ARRANGE
       const files = { [INTENT]: 'Intent skipped: Bug (C1).\n\n1. **Hyphenated words count once** —  \n\n## Notes' };
@@ -85,8 +89,10 @@ describe('writes-skipped-intent', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('writes-skipped-intent', () => {
     it('fails when the run left no metadata with files to read', () => {
       // ARRANGE
       const reason = 'metadata';

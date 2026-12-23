@@ -1,0 +1,75 @@
+---
+type: adr
+id: HTEST-003
+title: 'Test Lanes'
+domain: harness-test
+rules: false
+files: ['**/*.test.{ts,tsx,mts,cts,js,jsx,mjs,cjs}', 'vitest*.config.*']
+paths: ['**/*.test.{ts,tsx,mts,cts,js,jsx,mjs,cjs}', 'vitest*.config.*']
+description: 'Tests run in lanes chosen by file suffix: a fast lane with a 3 s budget per test, measured inside a CPU lease, a .slow lane for changed code and nightly, and a .build lane after a build, and a .live lane that only an explicit opt-in runs.'
+---
+
+# Test Lanes
+
+## Context
+
+Agents run tests at every step, often several agents on one machine. A suite with slow tests in it times out under load and pushes agents to skip it. Lanes keep the inner loop fast and still run every test before code reaches the default branch.
+
+## Decision
+
+### 1. Lanes by suffix
+
+1. `*.test.ts` is the fast lane: it runs in every plan of `verify`, and each test MUST finish within 3 s on CI.
+2. `*.slow.test.ts` holds a test that does seconds of real work or reads the live repository; it runs at push for code changed since the merge-base with the default branch, and in full nightly.
+3. `*.build.test.ts` checks built output; it runs after `build`.
+4. `*.live.test.ts` holds a test that calls a real paid agent or API; it runs only in its own config, never in a `verify` plan, and that config MUST refuse to start unless an explicit opt-in variable is set.
+
+### 2. The budget
+
+1. The fast-lane budget MUST be checked and name each fast test over 3 s.
+2. The budget MUST be measured inside a lease: `verify` runs a test step under a CPU lease, caps the test workers at the lease's CPUs, multiplies the budget by the lease's timeout scale, and exports that scale as `HANCRAFTED_TIMEOUT_SCALE` for the project's test timeout to multiply. Load from other runs on the machine then stretches the budget instead of failing a test.
+3. A breach MUST fail the CI plans and MAY warn in the plans a developer runs, since a wall-clock budget cannot tell a slow test from a busy machine.
+4. A test over budget MUST move to `*.slow.test.ts` or get faster.
+
+## Do's and Don'ts
+
+### Do's
+
+1. **DO** put a slow test in `<name>.slow.test.ts` beside its fast sibling. (Decision 1)
+2. **DO** put a test that needs a build in `<name>.build.test.ts`. (Decision 1)
+3. **DO** put a test that spends paid runs in `<name>.live.test.ts` and guard its config behind an opt-in variable. (Decision 1)
+4. **DO** move or speed up a test the budget names. (Decision 2)
+
+### Don'ts
+
+1. **DON'T** raise a test timeout to fit a slow test into the fast lane. (Decision 2)
+2. **DON'T** invent a lane suffix beside `.slow`, `.build` and `.live`. (Decision 1)
+
+## Consequences
+
+**Positive:**
+
+1. **Fast loop:** the fast lane stays within seconds.
+2. **Full coverage:** every test still runs before release.
+
+**Negative:**
+
+1. **Late failures:** a slow test fails at push or nightly, not at commit.
+
+**Risks:**
+
+1. **A slow test misses the change it guards.** **Mitigation:** the nightly run executes the full slow lane.
+
+## Compliance and Enforcement
+
+1. **`verify` subcommand:** selects the lanes per plan, runs the test steps under leases and checks the budget.
+2. **Nightly CI:** full slow lane and budget report.
+3. **Review:** suffix choice.
+
+**Exceptions:** raise a separate ADR; human approval required.
+
+## References
+
+- [HTEST-001 Test Determinism](./HTEST-001-test-determinism.md)
+- [HTEST-002 Test Shape](./HTEST-002-test-shape.md)
+- [Vitest configuration](https://vitest.dev/config/)

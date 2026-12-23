@@ -40,14 +40,11 @@ const filesVerdict = (files: Readonly<Record<string, string>>, expected: Expecte
 };
 
 const grade: Grader = (_output, { config, metadata }) => {
-  // SETUP
   const expected = optionsOf(config);
   const files = metadata?.files;
 
-  // CHECK
   const configured = expected.key !== '' && expected.holds.length > 0;
 
-  // VERDICT
   if (!configured) return verdict(false, NEEDS_CONFIG);
   if (files === undefined) return verdict(false, NO_FILES);
   return filesVerdict(files, expected);

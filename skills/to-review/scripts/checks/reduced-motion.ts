@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+
 import type { Check } from '../grader/check.ts';
 import { describeElement, type ElementFacts } from '../grader/element.pure.ts';
 import { inPage, type Kit } from '../grader/in-page.ts';

@@ -1,4 +1,5 @@
 import { load, type CheerioAPI } from 'cheerio';
+
 import { DEPTHS, FIDELITY_RUNGS, MODES, type Check } from '../grader/check.ts';
 
 type Selection = ReturnType<CheerioAPI>;

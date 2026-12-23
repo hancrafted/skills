@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { sectionOf, specPathOf } from './spec-sections.pure.ts';
 
 describe('success cases', () => {

@@ -86,7 +86,7 @@ Scope: authored skills under `skills/`; vendored skills in `.agents/skills/` are
 
 ## Compliance and Enforcement
 
-1. **Frontmatter:** `skills/markdown-harness.config.yaml` checks Decision 1 (except name equals folder) with `mh check`, in `npm run verify` and the pre-commit gate (`verify:commit`).
+1. **Frontmatter:** `skills/markdown-harness.config.yaml` checks Decision 1 (except name equals folder) with `hancrafted markdown check`, in `npm run verify` and the pre-commit gate (`verify:commit`).
 2. **Rules** (`SKL-001-skill-package.rules.ts`, error): Decisions 1.2, 2.1 (lines and tokens), 2.3, 2.4 and 3.1 over `skills/*/`, run by `archgate check`.
 3. **Description opening:** the frontmatter config's rule `agentskills-spec` fails a description that starts with `Use when` (Decision 1.4, field `description`, its `pattern`); a config check, not an archgate rule, so it carries no 📜 marker.
 

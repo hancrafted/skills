@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { mergedPrOfTip, parseMergedPrs } from './branch.pure.ts';
 
 describe('success cases', () => {

@@ -14,3 +14,5 @@ docs/agents/skill-home/refine/local/
 .venv/
 evals/.promptfoo/
 evals/skills/*/results/
+evals/harness/smoke/results/
+.fallow/

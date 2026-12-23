@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { FIXTURE_ASKED, fixturePage } from '../grader/fixtures.ts';
 import { check } from './fidelity-match.ts';
 

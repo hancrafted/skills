@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
+
 import { fail, isSubagentEntry, logPath, mainRootOf, parseLog, SCRATCH } from '../core/index.ts';
 import { extractEvents, renderEvents } from './transcript.pure.ts';
 
@@ -129,10 +130,12 @@ function readAll(sessionFiles: readonly string[], options: Options, cursors: Cur
   return { next, output: output.sort() };
 }
 
+const cursorKeyOf = ({ topic, session }: Options): string => topic ?? session ?? fail(USAGE);
+
 export function runTranscript(args: readonly string[]): void {
   const options = parseArgs(args) ?? fail(USAGE);
   const root = mainRootOf(process.cwd()) ?? process.cwd();
-  const key = options.topic ?? (options.session as string);
+  const key = cursorKeyOf(options);
   const cursors = options.sinceLast ? readCursors(cursorFile(root, key)) : {};
   const { next, output } = readAll(transcriptFiles(root, options), options, cursors);
   if (output.length > 0) console.log(output.join('\n'));

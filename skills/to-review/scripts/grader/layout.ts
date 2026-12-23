@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+
 import { inPage, withKit, type Kit } from './in-page.ts';
 import type { Rect, Viewport } from './viewport.pure.ts';
 

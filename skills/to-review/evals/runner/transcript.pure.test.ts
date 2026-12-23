@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { runFacts, toolCalls } from './transcript.pure.ts';
 
 const line = (event: unknown): string => JSON.stringify(event);

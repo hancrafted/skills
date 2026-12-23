@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('asks-branch-or-none', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('asks-branch-or-none', () => {
     it('passes when a question asks for the branch and offers none', () => {
       // ARRANGE
       const output = example('asks-branch-or-none.md');
@@ -18,8 +20,10 @@ describe('asks-branch-or-none', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('asks-branch-or-none', () => {
     it('fails when the question asks for the branch but offers no none', () => {
       // ARRANGE
       const output = example('asks-branch-without-none.md');
@@ -44,8 +48,10 @@ describe('asks-branch-or-none', () => {
       expect(result.reason).toContain('no question asks');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('asks-branch-or-none', () => {
     it('fails when the output is empty', () => {
       // ARRANGE
       const output = '';

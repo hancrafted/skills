@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "singleQuote": true,
+  "sortImports": {},
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    ".agents/**",
+    ".claude/**",
+    ".worktrees/**",
+    "node_modules/**",
+    "dist/**",
+    "coverage/**",
+    ".archgate/**/*.ts",
+    ".archgate/adrs/*.md",
+    ".references/**",
+    ".scratch/**",
+    "skills/to-review/evals/cases/**",
+    "skills/to-review/scripts/fixtures/**",
+    "evals/skills/refine/fixtures/**",
+    "evals/skills/refine/cases/**/proof/**",
+    "evals/skills/refine/graders/**/examples/**"
+  ]
+}

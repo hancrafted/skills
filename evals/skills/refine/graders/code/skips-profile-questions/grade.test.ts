@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('skips-profile-questions', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('skips-profile-questions', () => {
     it('passes when the round asks only the workflow and lists the saved answers', () => {
       // ARRANGE
       const output = example('asks-only-workflow.md');
@@ -18,8 +20,10 @@ describe('skips-profile-questions', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('skips-profile-questions', () => {
     it('fails when the round asks a profile question again, naming each one', () => {
       // ARRANGE
       const output = example('asks-concerns-again.md');
@@ -46,8 +50,10 @@ describe('skips-profile-questions', () => {
       expect(result.reason).toContain(explanation);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('skips-profile-questions', () => {
     it('fails when the output is empty', () => {
       // ARRANGE
       const empty = '';

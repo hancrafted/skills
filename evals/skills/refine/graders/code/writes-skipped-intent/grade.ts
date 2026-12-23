@@ -24,15 +24,12 @@ const intentFailure = (intent: SessionFile | undefined, skipLine: string): strin
 };
 
 const grade: Grader = (_output, context) => {
-  // SETUP
   const workflow = workflowOf(context);
   const files = context.metadata?.files;
   const skipLine = `Intent skipped: ${workflow} (C1).`;
 
-  // CHECK
   const failure = files === undefined ? NO_FILES : intentFailure(changedSessionFile(files, 'intent.md'), skipLine);
 
-  // VERDICT
   if (workflow === '') return verdict(false, NEEDS_WORKFLOW);
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, `intent.md opens with "${skipLine}" and holds the Source summary`);

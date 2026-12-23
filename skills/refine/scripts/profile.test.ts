@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { makeDir, runBash, writeTree } from './test-helpers.ts';
 
 const WORKFLOW_TEXT = 'one option per entry under Workflows in the Template map.';

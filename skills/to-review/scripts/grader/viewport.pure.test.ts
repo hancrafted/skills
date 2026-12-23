@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { shownShare } from './viewport.pure.ts';
 
 const VIEWPORT = { width: 1024, height: 768 };

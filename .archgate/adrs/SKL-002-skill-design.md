@@ -110,7 +110,7 @@ Each decision cites its source in References; `[^house]` marks one with none.
 
 ## Compliance and Enforcement
 
-1. **Frame:** a closed body-structure rule in `skills/markdown-harness.config.yaml` checks Decision 3.1 and the closing Learn step, with an `intent` per heading pointing to `docs/skills/skill-anatomy.md` (Addy's section purposes, why each heading exists, our departures); `mh check` runs in the pre-commit gate.
+1. **Frame:** a closed body-structure rule in `skills/markdown-harness.config.yaml` checks Decision 3.1 and the closing Learn step, with an `intent` per heading pointing to `docs/skills/skill-anatomy.md` (Addy's section purposes, why each heading exists, our departures); `hancrafted markdown check` runs in the pre-commit gate.
 2. **Rule** `skill-human-gates-section` (archgate, error; `SKL-002-skill-design.rules.ts`): Decision 2.2 — when `## Human gates` exists, it is a non-empty list whose every item reads `<trigger>: <reason>`.
 3. **Review:** `archgate:reviewer` checks Decisions 1, 2.1 and 3.2–3.3 on every changed `SKILL.md`.
 

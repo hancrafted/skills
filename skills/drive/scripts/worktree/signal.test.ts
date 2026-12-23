@@ -1,5 +1,7 @@
 import { spawn } from 'node:child_process';
+
 import { describe, expect, it, onTestFinished } from 'vitest';
+
 import { signalProcess } from './signal.ts';
 
 const PID_ABOVE_EVERY_PLATFORM_MAXIMUM = 4_194_305;

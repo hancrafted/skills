@@ -3,6 +3,7 @@
 // tool, confined to that folder; Gemini gets the files attached with its `@file` syntax.
 import { execFile, spawnSync } from 'node:child_process';
 import { promisify } from 'node:util';
+
 import { chooseModelCli, parseReply, type CliChoice, type Reply } from './model-cli.pure.ts';
 
 const run = promisify(execFile);

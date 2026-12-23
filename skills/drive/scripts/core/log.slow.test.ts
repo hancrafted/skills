@@ -2,7 +2,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { projectSlug } from '../transcript/index.ts';
 import { parseLog } from './log.pure.ts';
 for (const name of Object.keys(process.env)) if (name.startsWith('GIT_')) delete process.env[name];
