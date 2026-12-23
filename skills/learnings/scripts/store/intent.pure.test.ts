@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { intentProblems, splitIntent } from './intent.pure.ts';
 
 const RECORD_PATH = 'records/2026-11-19-demo.md';

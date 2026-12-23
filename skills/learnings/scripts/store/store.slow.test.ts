@@ -2,12 +2,12 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { USAGE } from './args.pure.ts';
 import { learningsReport } from './learnings.ts';
 import type { Outcome } from './process.ts';
-const REPO_ROOT = path.resolve(import.meta.dirname, '../../../..');
-const MARKDOWN_HARNESS = path.join(REPO_ROOT, 'node_modules/.bin/mh');
 const CONFIG = path.join(import.meta.dirname, '..', '..', 'markdown-harness.config.yaml');
 const FIXED = 'push-exits-zero';
 const FAILURE_MODE = [
@@ -108,7 +108,9 @@ function checkStore(record: string): { exit: number | null; report: CheckReport 
   mkdirSync(path.join(store, 'records'));
   writeFileSync(path.join(store, 'failure-modes', `${FIXED}.md`), FAILURE_MODE);
   writeFileSync(path.join(store, 'records', '2026-11-19-sweep.md'), record);
-  const result = spawnSync(MARKDOWN_HARNESS, ['check', '--root', store, '--config', CONFIG], { encoding: 'utf8' });
+  const result = spawnSync('hancrafted', ['markdown', 'check', '--root', store, '--config', CONFIG], {
+    encoding: 'utf8',
+  });
   return { exit: result.status, report: JSON.parse(result.stdout) as CheckReport };
 }
 const violationsOf = (report: CheckReport): string[] =>
@@ -201,7 +203,7 @@ describe('success cases', () => {
       runLearnings(root, flags);
       const migrated = readFileSync(path.join(root, 'docs/agents/skill-home/learnings/AGENTS.md'), 'utf8');
       // ASSERT
-      expect(migrated).toBe(old.replace('learnings@0.0.1', 'learnings@0.4.0').replace('2026-01-02', TODAY));
+      expect(migrated).toBe(old.replace('learnings@0.0.1', 'learnings@0.4.1').replace('2026-01-02', TODAY));
     });
   });
 
@@ -234,7 +236,7 @@ describe('success cases', () => {
       runLearnings(root, flags);
       const agents = readFileSync(path.join(root, 'docs/agents/skill-home/learnings/AGENTS.md'), 'utf8');
       // ASSERT
-      expect(agents).toBe(old.replace('learnings@0.3.0', 'learnings@0.4.0').replace('2026-01-02', TODAY));
+      expect(agents).toBe(old.replace('learnings@0.3.0', 'learnings@0.4.1').replace('2026-01-02', TODAY));
       expect(existsSync(path.join(root, 'docs/learnings'))).toBe(false);
       expect(existsSync(path.join(root, `${STORE}/failure-modes/${FIXED}.md`))).toBe(true);
       expect(existsSync(path.join(root, `${STORE}/failure-modes/new-mode.md`))).toBe(true);
@@ -323,7 +325,7 @@ describe('failure cases', () => {
       const legacyContract = '---\ntype: readme\ngenerated:\n  by: learnings@0.3.0\n---\n\n# Learnings\n';
       const root = repo({
         'docs/learnings/README.md': legacyContract,
-        'docs/agents/skill-home/learnings/AGENTS.md': legacyContract.replace('0.3.0', '0.4.0'),
+        'docs/agents/skill-home/learnings/AGENTS.md': legacyContract.replace('0.3.0', '0.4.1'),
       });
       const flags = ['record', '--skill', SKILL, '--topic', 'sweep', '--failure', 'new-mode', '--title', 'New mode'];
       const expected = {
@@ -445,7 +447,7 @@ describe('edge cases', () => {
         '---',
         'type: readme',
         'generated:',
-        '  by: learnings@0.4.0',
+        '  by: learnings@0.4.1',
         `  at: ${TODAY}`,
         '---',
       ]);

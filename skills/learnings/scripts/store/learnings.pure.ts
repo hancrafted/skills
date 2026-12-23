@@ -1,4 +1,5 @@
 import { parse } from 'yaml';
+
 import { type IntentSection, intentProblems, splitIntent } from './intent.pure.ts';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -235,12 +236,9 @@ function recordProblems(record: LearningsRecord, bySlug: ReadonlyMap<string, Fai
 }
 
 export function storeProblems({ skill, modes, records, legacyFileExists }: Store): string[] {
-  const legacy =
-    legacyFileExists && modes.length > 0
-      ? [
-          `${legacyLearningsFileOf(skill)} exists beside the learnings store: move its entries into ${RECORDS_FOLDER}/ and ${FAILURE_MODES_FOLDER}/, then delete it`,
-        ]
-      : [];
+  const move = `move its entries into ${RECORDS_FOLDER}/ and ${FAILURE_MODES_FOLDER}/, then delete it`;
+  const problem = `${legacyLearningsFileOf(skill)} exists beside the learnings store: ${move}`;
+  const legacy = legacyFileExists && modes.length > 0 ? [problem] : [];
   const bySlug = new Map(modes.map((mode) => [mode.slug, mode]));
   return [
     ...legacy,

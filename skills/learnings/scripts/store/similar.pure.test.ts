@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import type { FailureMode } from './learnings.pure.ts';
 import { renderSimilar, similarTitles } from './similar.pure.ts';
 const PUSH = 'push-exits-zero';
