@@ -30,4 +30,4 @@ The Operator approved this on 2026-11-20, in the reference-repos grill. Three pu
 
 - Grills and drive's Define and Reason phases gain checkable evidence for one `AGENTS.md` line of context load.
 - A bump is a reviewable diff: pins and map move together.
-- Enforcement: `npm run refs -- --check` (every index path exists at its pin) runs at bump and in pre-push when the index changes; the `refs` script's slow test runs on a local bare-repo fixture, since `ARCH-003-testing` forbids remote network in tests. Whether the pointer fires is checked by a dogfood grill, not mechanically.
+- Enforcement: `npm run refs -- --check` (every index path exists at its pin) runs at bump and in pre-push when the index changes; the `refs` script's slow test runs on a local bare-repo fixture, since `HTEST-001` forbids remote network in tests. Whether the pointer fires is checked by a dogfood grill, not mechanically.

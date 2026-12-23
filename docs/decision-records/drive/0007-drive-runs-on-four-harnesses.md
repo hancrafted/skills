@@ -24,7 +24,7 @@ The Operator approved this on 2026-11-19, in the drive-to-skills grill. Drive wa
 - **Core on all four, Evidence Claude-only by design.** Rejected: Copilot and Codex expose subagent hooks, so Fortify there can be mechanical too.
 - **One harness per repo.** Rejected: a repo is often driven from several harnesses.
 - **Everything in prose, or everything in code.** Rejected: transcript parsing feeds Fortify's counts and must be tested; how a model spawns a Subagent cannot be scripted.
-- **Evidence fixtures written from the docs.** Rejected: `ARCH-003-testing` asks for real inputs, and the formats are partly undocumented.
+- **Evidence fixtures written from the docs.** Rejected: `HTEST-001` asks for real inputs, and the formats are partly undocumented.
 
 ## Consequences
 
