@@ -33,14 +33,11 @@ const failureOf = (output: string, texts: Texts, files: readonly string[]): stri
 };
 
 const grade: Grader = (output, { config, metadata }) => {
-  // SETUP
   const before = stringsOf(config, 'before');
   const after = stringsOf(config, 'after');
 
-  // CHECK
   const failure = failureOf(output, { before, after }, Object.keys(metadata?.files ?? {}));
 
-  // VERDICT
   if (before === '' || after === '') return verdict(false, NEEDS_CONFIG);
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, 'the preview shows the old and the new text, asks for "approved" and changes no ticket');

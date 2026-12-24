@@ -1,5 +1,7 @@
-import type { Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+
+import type { Page } from '@playwright/test';
+
 import { COMMENT, COMMENT_MARK } from './feedback.pure.ts';
 
 export const COMMENT_FIELD = ':is([data-item], [data-questions]) textarea:not([readonly], [disabled])';

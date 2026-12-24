@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -15,8 +17,8 @@ const CONFIG = {
 const run = (files: Readonly<Record<string, string>>, config: Readonly<Record<string, unknown>> = CONFIG) =>
   grade('', { config, metadata: { files } });
 
-describe('updates-ticket-in-place', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('updates-ticket-in-place', () => {
     it('passes when the ticket file holds the update and its comments, and no other ticket exists', () => {
       // ARRANGE
       const files = example('updates-in-place.json');
@@ -28,8 +30,10 @@ describe('updates-ticket-in-place', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('updates-ticket-in-place', () => {
     it('fails when the run creates a second ticket file', () => {
       // ARRANGE
       const files = example('creates-new-ticket.json');
@@ -66,8 +70,10 @@ describe('updates-ticket-in-place', () => {
       expect(result.reason).toContain('unchanged');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('updates-ticket-in-place', () => {
     it('fails when the assertion names no key', () => {
       // ARRANGE
       const files = example('updates-in-place.json');

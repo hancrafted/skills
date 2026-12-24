@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+
 import { CONFIG_PATH, type DriveConfig, parseConfig, type WorktreeConfig } from './config.pure.ts';
 import { capture } from './git.ts';
 import { noLock, type WithLock } from './lock.ts';

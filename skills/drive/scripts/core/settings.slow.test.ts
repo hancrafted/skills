@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { settingMentions, unknownSettings } from './settings.pure.ts';
 
 const SKILL = path.resolve(import.meta.dirname, '../..');

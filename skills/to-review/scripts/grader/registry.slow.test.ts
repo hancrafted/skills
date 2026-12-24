@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { checkOfFixture } from './fixtures.pure.ts';
 import { fixtureNames, fixturePage } from './fixtures.ts';
 import { checkFiles, loadChecks } from './registry.ts';

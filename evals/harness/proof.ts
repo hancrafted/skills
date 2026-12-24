@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+
 import type { Grader } from './graders/grader.types.ts';
+import { NOT_GRADED_OUTCOME } from './graders/verdict.pure.ts';
 import type { GraderContext } from './metadata.pure.ts';
 import {
   type CaseProof,
@@ -16,7 +18,8 @@ import {
 const FILE_PREFIX = 'file://';
 const CODE_ASSERTION = 'javascript';
 
-export interface Assertion {
+interface Assertion {
+  readonly assert?: readonly Assertion[];
   readonly type?: string;
   readonly value?: unknown;
   readonly config?: unknown;
@@ -40,17 +43,19 @@ interface FileGrader {
 
 const graderPath = (skillFolder: string, assertion: Assertion): string | undefined =>
   typeof assertion.value === 'string' && assertion.value.startsWith(FILE_PREFIX)
-    ? path.resolve(skillFolder, assertion.value.slice(FILE_PREFIX.length))
+    ? path.join(skillFolder, assertion.value.slice(FILE_PREFIX.length))
     : undefined;
 
-export const fileGraders = (skillFolder: string, testCase: ProvableCase): FileGrader[] =>
-  (testCase.assert ?? []).flatMap((assertion) => {
-    const file = graderPath(skillFolder, assertion);
-    return file === undefined ? [] : [{ assertion, file }];
-  });
+const assertionsOf = (assertions: readonly Assertion[] = []): Assertion[] =>
+  assertions.flatMap((assertion) => [assertion, ...assertionsOf(assertion.assert)]);
 
 const codeGraders = (skillFolder: string, testCase: ProvableCase): FileGrader[] =>
-  fileGraders(skillFolder, testCase).filter(({ assertion }) => assertion.type === CODE_ASSERTION);
+  assertionsOf(testCase.assert)
+    .filter(({ type }) => type === CODE_ASSERTION)
+    .flatMap((assertion) => {
+      const file = graderPath(skillFolder, assertion);
+      return file === undefined ? [] : [{ assertion, file }];
+    });
 
 export function proofStore(skillFolder: string, suite: string): ProofStore {
   const folder = path.join(skillFolder, 'cases', suite, PROOF_FOLDER);
@@ -67,13 +72,15 @@ const loadGrader = async (file: string): Promise<Grader> =>
 
 const verdictsOn = (skillFolder: string, testCase: ProvableCase, round: Round) =>
   Promise.all(
-    codeGraders(skillFolder, testCase).map(async ({ assertion, file }) => ({
-      label: path.relative(skillFolder, file),
-      pass: (await loadGrader(file))(round.output, {
+    codeGraders(skillFolder, testCase).map(async ({ assertion, file }) => {
+      const grade = await loadGrader(file);
+      const verdict = grade(round.output, {
         config: assertion.config as GraderContext['config'],
         metadata: round.metadata,
-      }).pass,
-    })),
+      });
+      const outcome = verdict.metadata?.outcome ?? (verdict.pass ? 'pass' : 'fail');
+      return { label: path.relative(skillFolder, file), outcome };
+    }),
   );
 
 async function caseProofFailures(
@@ -86,8 +93,13 @@ async function caseProofFailures(
     verdictsOn(skillFolder, testCase, store.read(entry.bad)),
   ]);
   return [
-    ...good.filter(({ pass }) => !pass).map(({ label }) => `${label} fails the known-good round ${entry.good}`),
-    ...(bad.some(({ pass }) => !pass) ? [] : [`no code grader fails the known-bad round ${entry.bad}`]),
+    ...good
+      .filter(({ outcome }) => outcome !== 'pass')
+      .map(({ label, outcome }) => {
+        const problem = outcome === NOT_GRADED_OUTCOME ? 'did not grade' : 'fails';
+        return `${label} ${problem} the known-good round ${entry.good}`;
+      }),
+    ...(bad.some(({ outcome }) => outcome === 'fail') ? [] : [`no code grader fails the known-bad round ${entry.bad}`]),
   ].map((failure) => `${testCase.metadata?.id}: ${failure}`);
 }
 

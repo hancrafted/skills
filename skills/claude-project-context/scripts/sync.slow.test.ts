@@ -2,7 +2,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { CONFIG_PATH, CONTRACT_PATH, DEFAULT_CANDIDATES, GITIGNORE_LINE, parseConfig } from './plan.pure.ts';
 
 const CLI = path.join(import.meta.dirname, 'sync.ts');

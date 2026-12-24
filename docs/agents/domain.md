@@ -13,7 +13,7 @@ This repo records decisions in two places. Keep them apart.
 
 | Name                | Lives in                                                                             | Written by                                                     | Records                                                                                         |
 | ------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **ADR**             | `.archgate/adrs/`                                                                    | Archgate (`archgate:adr-author`, `archgate:lessons-learned`)   | Universal coding Disciplines, enforced by `archgate check`. Governed by GEN-001.                |
+| **ADR**             | `.archgate/adrs/`                                                                    | Archgate (`archgate:adr-author`, `archgate:lessons-learned`)   | Universal coding Disciplines, enforced by `archgate check`. Governed by the HADR ADRs.          |
 | **Decision record** | `docs/decision-records/<skill>/`, or `docs/decision-records/` when it spans the repo | Engineering skills (`/domain-modeling`, `/grill-with-docs`, …) | Feature-, contract- and architecture-shaped decisions that a later feature could make obsolete. |
 
 Whenever an engineering skill says "ADR" (offer an ADR, record an ADR, ADR-FORMAT.md, `docs/adr/`), it means a **Decision record** in `docs/decision-records/<skill>/` for the skill it concerns, or in `docs/decision-records/` when it spans the repo. Never write into `.archgate/adrs/` from an engineering skill.
@@ -34,7 +34,7 @@ status: accepted
 {1-3 sentences: context, decision, why.}
 ```
 
-`status` is `proposed | accepted | deprecated`. A record that replaces another takes its number and path: fold what still holds into it, delete the old record, and update every link; no record is kept as superseded. Numbers repeat per folder, so cite a Decision record by its path from the repo root, `docs/decision-records/drive/0004-drive-is-distributed-from-the-skills-repo.md`, never by its number alone. In a code comment that is the `decision:` pointer of GEN-006.
+`status` is `proposed | accepted | deprecated`. A record that replaces another takes its number and path: fold what still holds into it, delete the old record, and update every link; no record is kept as superseded. Numbers repeat per folder, so cite a Decision record by its path from the repo root, `docs/decision-records/drive/0004-drive-is-distributed-from-the-skills-repo.md`, never by its number alone. In a code comment that is the `decision:` pointer of HCODE-004.
 
 ## Before exploring, read
 

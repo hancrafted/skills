@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check } from './item-nav.ts';
 
 const VIEWPORT = { width: 1440, height: 900 };

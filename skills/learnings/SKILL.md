@@ -1,9 +1,9 @@
 ---
 name: learnings
 description: Keeps one append-only store of failure modes per skill, counts how often each recurs from its records and files a repeated one upstream. Use when a skill's last step asks "Record learnings from this run?", when recording what went wrong in a run of any skill, when listing the failure modes a skill keeps hitting, or when a repeated failure should be filed upstream.
-compatibility: git, gh for `file-upstream`, and Node.js 22.18 or later for the learnings CLI in scripts/ (it runs TypeScript directly). The consuming repo provides the `yaml` npm package (and `@hancrafted/markdown-harness` for `check:docs`); the scripts import it at runtime.
+compatibility: git, gh for `file-upstream`, and Node.js 22.18 or later for the learnings CLI in scripts/ (it runs TypeScript directly). The consuming repo provides the `yaml` npm package; the scripts import it at runtime, and the docs check calls the `hancrafted` CLI.
 metadata:
-  version: '0.4.0'
+  version: '0.4.1'
   state: stateful
 ---
 
@@ -57,13 +57,13 @@ _Done when:_ the command prints `recorded <path>`.
 
 ### 3. Check the store
 
-Run `learnings check`: it validates every skill's store, and it runs in the repo's docs check beside `mh check --root docs/agents/skill-home/learnings/<skill> --config skills/learnings/markdown-harness.config.yaml`.
+Run `learnings check`: it validates every skill's store, and it runs in the repo's docs check beside `hancrafted markdown check --root docs/agents/skill-home/learnings/<skill> --config skills/learnings/markdown-harness.config.yaml`.
 
 _Done when:_ it prints a line per store and no `✖`.
 
 ## The Intent section
 
-A record may carry one `## Intent` section, first after the title and before any failure mode: the Workflow's Intent block, written by the skill that ran the Workflow (drive). It holds labelled bullets: `**Turns:**` (how many turns the Intent step took), `**Moved:**` (how far the pitch moved first to last), `**Outcome:**` (confirmed or gave up), `**Drift:**` (drift found later and whether it was real, or none) and, optionally, `**Bets:**` (each scope change the Operator placed against the intent, and whether it paid off). It is not a failure mode, so it cites no file and counts toward nothing. `learnings check` and `mh check` fail a second one, a misplaced one or an unlabelled bullet; a record without one passes.
+A record may carry one `## Intent` section, first after the title and before any failure mode: the Workflow's Intent block, written by the skill that ran the Workflow (drive). It holds labelled bullets: `**Turns:**` (how many turns the Intent step took), `**Moved:**` (how far the pitch moved first to last), `**Outcome:**` (confirmed or gave up), `**Drift:**` (drift found later and whether it was real, or none) and, optionally, `**Bets:**` (each scope change the Operator placed against the intent, and whether it paid off). It is not a failure mode, so it cites no file and counts toward nothing. `learnings check` and `hancrafted markdown check` fail a second one, a misplaced one or an unlabelled bullet; a record without one passes.
 
 ## Commands
 
@@ -109,7 +109,7 @@ A record is an append-only log and carries `type` only. A failure mode carries `
 
 - [ ] `learnings record` printed `recorded <path>`.
 - [ ] `learnings check` printed a line per store and no `✖`.
-- [ ] `mh check --root docs/agents/skill-home/learnings/<skill> --config skills/learnings/markdown-harness.config.yaml` exits 0.
+- [ ] `hancrafted markdown check --root docs/agents/skill-home/learnings/<skill> --config skills/learnings/markdown-harness.config.yaml` exits 0.
 - [ ] After a filed upstream ticket, `learnings list --skill <name>` shows the failure mode as `ticket`.
 
 ### 5. Learn

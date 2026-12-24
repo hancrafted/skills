@@ -37,14 +37,11 @@ function filesVerdict(files: Readonly<Record<string, string>>, config: Config): 
 }
 
 const grade: Grader = (_output, { config, metadata }) => {
-  // SETUP
   const parsed = configOf(config);
   const files = metadata?.files;
 
-  // CHECK
   const ready = parsed !== undefined && files !== undefined;
 
-  // VERDICT
   if (parsed === undefined) return verdict(false, NEEDS_CONFIG);
   if (!ready) return verdict(false, NO_FILES);
   return filesVerdict(files, parsed);

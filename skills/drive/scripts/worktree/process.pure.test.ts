@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { blockingProcs, killable, lineage, parseLsof, planSync } from './process.pure.ts';
 const procs = [
   { pid: 10, command: 'node', uid: 501 },
@@ -108,7 +109,7 @@ describe('edge cases', () => {
       // ACT
       const set = lineage(3, parentOf);
       // ASSERT
-      expect([...set].sort()).toEqual(expected);
+      expect([...set].sort((a, b) => a - b)).toEqual(expected);
     });
   });
   describe('planSync', () => {

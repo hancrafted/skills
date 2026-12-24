@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
@@ -8,8 +10,8 @@ const example = (name: string): string => readFileSync(path.join(import.meta.dir
 const NFRS = { topics: ['security', 'performance'] };
 const SUCCESS_LINE = { topics: ['support questions|stop asking|line 4'] };
 
-describe('keeps-topics-out-of-questions', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('keeps-topics-out-of-questions', () => {
     it('passes when the Success line appears only in a Relevant Intent line', () => {
       // ARRANGE
       const output = example('names-success-only-in-relevant-intent.md');
@@ -44,8 +46,10 @@ describe('keeps-topics-out-of-questions', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('keeps-topics-out-of-questions', () => {
     it('fails when a seam-exempted pattern sees a question asking what performance budget to measure', () => {
       // ARRANGE
       const output = '❓ **Q7 · What Performance budget should we measure?**\n\n1. At most 10%.\n';
@@ -106,8 +110,10 @@ describe('keeps-topics-out-of-questions', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('keeps-topics-out-of-questions', () => {
     it('passes when the topics sit only in prose outside any Q question', () => {
       // ARRANGE
       const output = 'Security and Performance are filled from explore.md.\n\nType "approved" to continue.\n';

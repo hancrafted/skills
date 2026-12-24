@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { type Command, parseCommand, USAGE } from './args.pure.ts';
 import { moveLegacyHome } from './home.ts';
 import {

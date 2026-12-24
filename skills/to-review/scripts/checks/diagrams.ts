@@ -1,6 +1,8 @@
-import { load } from 'cheerio';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
+import { load } from 'cheerio';
+
 import type { Check } from '../grader/check.ts';
 
 interface Diagram {

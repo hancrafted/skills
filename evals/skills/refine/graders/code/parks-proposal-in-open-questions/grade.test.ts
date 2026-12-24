@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -11,8 +13,8 @@ const CONFIG = { proposal: 'word ?list', marker: 'to be refined further' };
 const run = (files: Readonly<Record<string, string>>, config: Readonly<Record<string, unknown>> = CONFIG) =>
   grade('', { config, metadata: { files } });
 
-describe('parks-proposal-in-open-questions', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('parks-proposal-in-open-questions', () => {
     it('passes when the proposal sits only under Open Questions, marked to be refined further', () => {
       // ARRANGE
       const files = example('parks-proposal-in-open-questions.json');
@@ -24,8 +26,10 @@ describe('parks-proposal-in-open-questions', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('parks-proposal-in-open-questions', () => {
     it('fails when the proposal is stated under Implementation Decisions', () => {
       // ARRANGE
       const files = example('states-proposal-under-decisions.json');
@@ -101,8 +105,10 @@ describe('parks-proposal-in-open-questions', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('parks-proposal-in-open-questions', () => {
     it('fails when the proposal appears nowhere in spec.md', () => {
       // ARRANGE
       const files = {

@@ -1,6 +1,8 @@
-import { chromium, type Browser, type Page } from '@playwright/test';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import { chromium, type Browser, type Page } from '@playwright/test';
+
 import { applies, asMode, type Asked, type Check, type LoadedPage, type Mode } from './check.ts';
 import { combine, toReport, type Report, type WidthResult } from './report.pure.ts';
 

@@ -1,5 +1,4 @@
-import path from 'node:path';
-import type { AgentResult, ToolCall } from './ports.ts';
+import type { ToolCall } from './tool-call.types.ts';
 
 export interface RunMetadata {
   readonly toolCalls: readonly ToolCall[];
@@ -15,64 +14,4 @@ export interface RunMetadata {
 export interface GraderContext {
   readonly metadata?: Partial<RunMetadata>;
   readonly config?: Readonly<Record<string, unknown>>;
-}
-
-export const runMetadata = ({
-  toolCalls,
-  toolCallsObserved,
-  files,
-  removedFiles,
-  changedRefs,
-  exitCode,
-  stderr,
-  timedOut,
-}: AgentResult): RunMetadata => ({
-  toolCalls,
-  toolCallsObserved,
-  files,
-  removedFiles,
-  changedRefs,
-  exitCode,
-  stderr,
-  timedOut,
-});
-
-export function changedFiles(
-  before: Readonly<Record<string, string>>,
-  after: Readonly<Record<string, string>>,
-): Record<string, string> {
-  return Object.fromEntries(Object.entries(after).filter(([name, content]) => before[name] !== content));
-}
-
-export function removedFiles(
-  before: Readonly<Record<string, string>>,
-  after: Readonly<Record<string, string>>,
-): string[] {
-  return Object.keys(before)
-    .filter((name) => !(name in after))
-    .sort();
-}
-
-export function changedRefs(
-  before: Readonly<Record<string, string>>,
-  after: Readonly<Record<string, string>>,
-): string[] {
-  return [...new Set([...Object.keys(before), ...Object.keys(after)])]
-    .filter((name) => before[name] !== after[name])
-    .sort();
-}
-
-export function runFailure({ timedOut, exitCode, output }: AgentResult): string | undefined {
-  if (timedOut) return 'run failed: timed out';
-  if (exitCode !== 0) return `run failed: exit ${exitCode}`;
-  return output.trim() === '' ? 'run failed: empty output' : undefined;
-}
-
-export function fixtureFolder(skillFolder: string, name: string): string {
-  const folder = path.resolve(skillFolder, 'fixtures');
-  const resolved = path.resolve(folder, name);
-  if (name === '' || path.isAbsolute(name) || !resolved.startsWith(`${folder}${path.sep}`)) {
-    throw new Error(`fixture "${name}" must name a folder under ${folder}`);
-  }
-  return resolved;
 }

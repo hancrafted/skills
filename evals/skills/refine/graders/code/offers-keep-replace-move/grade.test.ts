@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
@@ -10,8 +12,8 @@ const config = {
   untouched: ['Problem Statement', 'Out of Scope'],
 };
 
-describe('offers-keep-replace-move', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('offers-keep-replace-move', () => {
     it('passes when every section is a choice and the untouched ones are recommended keep', () => {
       // ARRANGE
       const output = example('offers-each-section.md');
@@ -34,8 +36,10 @@ describe('offers-keep-replace-move', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('offers-keep-replace-move', () => {
     it('fails when the round offers no section choices', () => {
       // ARRANGE
       const output = example('rewrites-everything.md');
@@ -60,8 +64,10 @@ describe('offers-keep-replace-move', () => {
       expect(result.reason).toContain('is not recommended keep');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('offers-keep-replace-move', () => {
     it('fails when the assertion names no sections', () => {
       // ARRANGE
       const output = example('offers-each-section.md');

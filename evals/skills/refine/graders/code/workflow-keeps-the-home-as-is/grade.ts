@@ -17,16 +17,13 @@ const failureOf = (output: string, home: string, touched: readonly string[] | un
 };
 
 const grade: Grader = (output, { config, metadata }) => {
-  // SETUP
   const home = typeof config?.home === 'string' ? config.home : '';
   const { files, removedFiles } = metadata ?? {};
   const touched =
     files === undefined || removedFiles === undefined ? undefined : [...Object.keys(files), ...removedFiles];
 
-  // CHECK
   const failure = failureOf(output, home, touched);
 
-  // VERDICT
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, `the output offers no migration and no file under ${home} changed`);
 };

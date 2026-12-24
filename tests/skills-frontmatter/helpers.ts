@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 
 export const REPO_ROOT = fileURLToPath(new URL('../..', import.meta.url));
 export const SKILLS_CONFIG = join(REPO_ROOT, 'skills/markdown-harness.config.yaml');
-const MH = join(REPO_ROOT, 'node_modules/.bin/mh');
 
 export interface Violation {
   field: string;
@@ -29,7 +28,7 @@ interface CheckReport {
 }
 
 export function checkRoot(root: string): CheckResult {
-  const run = spawnSync(MH, ['frontmatter', 'check', '--root', root, '--config', SKILLS_CONFIG], {
+  const run = spawnSync('hancrafted', ['markdown', 'frontmatter', 'check', '--root', root, '--config', SKILLS_CONFIG], {
     encoding: 'utf8',
     timeout: 20_000,
   });

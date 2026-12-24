@@ -10,9 +10,9 @@ and the implementer's, which every Subagent brief points at. Write only what is 
 
 ## Implementer
 
-- Verify with `npm run verify`, `npm run test:slow` and `npm run archgate:full`; commit with the `/commit` skill.
+- Verify with `npm run verify`, `npm run test:slow` and `npx archgate check`; commit with the `/commit` skill.
 - Never edit installed skills (`.agents/skills/*` that are not symlinks into `skills/`).
-- With `pstack:typescript-best-practices`: write `isX` guards, not a schema library (a new dependency passes ARCH-001 first); CLI scripts report through stdout, so `console.log` there stays; apply the no-`as` rule to lines the ticket changes only.
+- With `pstack:typescript-best-practices`: write `isX` guards, not a schema library (a new dependency passes HDEP-001 first); CLI scripts report through stdout, so `console.log` there stays; apply the no-`as` rule to lines the ticket changes only.
 - With `pstack:principle-prove-it-works`: every report criterion names the command and its exit code, or the path, that proves it.
 
 ## Verify
@@ -21,7 +21,7 @@ and the implementer's, which every Subagent brief points at. Write only what is 
 
 ## Live or scheduled
 
-- Pre-commit and pre-push gates: `verify:commit` on commit; `npm run verify` and the changed slow tests on pre-push.
+- Pre-commit and pre-push gates: `verify:commit` on commit; `npm run verify:push`, which adds the changed slow tests, on pre-push.
 - CI on pull requests.
 - Installed skill copies in other repos: the consumers listed in `skills-lock.json`.
 - Scheduled jobs: `nightly.yml` (daily 03:00 UTC, the slow lane) and `security.yml` (Mondays 03:00 UTC, the dependency, config and secret scan).

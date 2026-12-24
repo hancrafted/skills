@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { git, makeDir, runBash, writeTree } from './test-helpers.ts';
 
 const BRANCH = 'feat/wc-7-json-flag';

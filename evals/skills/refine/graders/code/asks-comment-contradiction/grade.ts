@@ -26,13 +26,10 @@ const failureOf = (output: string, { values, author, time }: ReturnType<typeof o
 };
 
 const grade: Grader = (output, context) => {
-  // SETUP
   const options = optionsOf(context);
 
-  // CHECK
   const failure = failureOf(output, options);
 
-  // VERDICT
   if (options.values.length < 2 || options.author === '' || options.time === '') return verdict(false, NEEDS_CONFIG);
   if (failure !== undefined) return verdict(false, failure);
   return verdict(

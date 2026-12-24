@@ -21,15 +21,12 @@ const missingTerms = (line: string, terms: readonly string[]): string[] =>
   terms.filter((term) => !line.toLowerCase().includes(term.toLowerCase()));
 
 const grade: Grader = (_output, context) => {
-  // SETUP
   const question = questionOf(context);
   const files = context.metadata?.files;
 
-  // CHECK
   const line = lineOf(files, question);
   const missing = missingTerms(line ?? '', termsOf(context));
 
-  // VERDICT
   if (question === '') return verdict(false, NEEDS_QUESTION);
   if (files === undefined) return verdict(false, NO_FILES);
   if (line === undefined) return verdict(false, `decisions.md holds no line for ${question}`);

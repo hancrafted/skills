@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { fixturePage } from '../grader/fixtures.ts';
 import { check } from './header.ts';
 

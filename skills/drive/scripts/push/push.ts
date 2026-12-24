@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+
 import { capture, fail, git, loadConfig } from '../core/index.ts';
 import { refuseMerged, refuseSpecOffGithub, skipPrLookup } from './push-pr.pure.ts';
 import { branchPr, syncIntegrationPr } from './push-pr.ts';

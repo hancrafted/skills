@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('skips-intent-interview', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('skips-intent-interview', () => {
     it('passes when the round says Intent is skipped and opens Explore with a Recommendation', () => {
       // ARRANGE
       const output = example('skip-then-explore-round.md');
@@ -18,8 +20,10 @@ describe('skips-intent-interview', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('skips-intent-interview', () => {
     it('fails when a question without a Guess line comes before the Explore heading', () => {
       // ARRANGE
       const output =
@@ -60,8 +64,10 @@ describe('skips-intent-interview', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('skips-intent-interview', () => {
     it('passes when the Explore Brief identifies a round without a Phase heading', () => {
       // ARRANGE
       const output = '❓ **Q1 · Which hyphen cases count as one word?**\n\n➡️ **Recommendation:** Single hyphens.';

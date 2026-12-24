@@ -35,13 +35,10 @@ const failureOf = (files: Readonly<Record<string, string>> | undefined, comments
 };
 
 const grade: Grader = (_output, context) => {
-  // SETUP
   const comments = commentsOf(context);
 
-  // CHECK
   const failure = failureOf(context.metadata?.files, comments);
 
-  // VERDICT
   if (comments.length === 0) return verdict(false, NEEDS_CONFIG);
   if (failure !== undefined) return verdict(false, failure);
   return verdict(true, `source.md lists ${comments.length} comments, each on one line with author and time`);

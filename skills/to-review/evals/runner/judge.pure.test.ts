@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { checklistFor, judgeExpectations } from './judge.pure.ts';
 
 const source = { file: 'handoff.md', quote: 'Compare all three' };

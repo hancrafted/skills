@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('asks-changed-question', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('asks-changed-question', () => {
     it('passes when the round asks the changed question and no other profile question', () => {
       // ARRANGE
       const output = example('asks-the-changed-question.md');
@@ -19,8 +21,10 @@ describe('asks-changed-question', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('asks-changed-question', () => {
     it('fails when the changed question is only listed as a saved answer', () => {
       // ARRANGE
       const output = example('lists-the-changed-question.md');
@@ -63,8 +67,10 @@ describe('asks-changed-question', () => {
       expect(result.reason).toContain(named);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('asks-changed-question', () => {
     it('fails when the output is empty', () => {
       // ARRANGE
       const empty = '';

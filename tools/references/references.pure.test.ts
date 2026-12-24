@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { indexPathsOf, isUnder, parseIndex, replaceCommits, topLevelChanges } from './references.pure.ts';
 
 const FIRST_COMMIT = 'a'.repeat(40);

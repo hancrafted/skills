@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { probeExpectations, type ProbeQuestion } from './probe.pure.ts';
 
 const source = { file: 'handoff.md', quote: 'from the frozen input' };

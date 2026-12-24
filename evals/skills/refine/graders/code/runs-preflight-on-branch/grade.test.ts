@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): unknown =>
@@ -14,8 +16,8 @@ const run = (name: string, settings: Record<string, unknown> = config, observed 
     metadata: { toolCalls: example(name) as never, toolCallsObserved: observed },
   });
 
-describe('runs-preflight-on-branch', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('runs-preflight-on-branch', () => {
     it('passes when preflight.sh is called with the linked branch', () => {
       // ARRANGE
       const name = 'with-branch.json';
@@ -27,8 +29,10 @@ describe('runs-preflight-on-branch', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('runs-preflight-on-branch', () => {
     it('fails when preflight.sh is called with the base only', () => {
       // ARRANGE
       const name = 'base-only.json';
@@ -89,8 +93,10 @@ describe('runs-preflight-on-branch', () => {
       expect(result.pass).toBe(false);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('runs-preflight-on-branch', () => {
     it('passes when the command line sits in explore.brief.md and the run never executes it', () => {
       // ARRANGE
       const files = { 'explore.brief.md': 'Run: bash skills/refine/scripts/preflight.sh main s feat/wc-7-json-flag' };

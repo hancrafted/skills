@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -11,8 +13,8 @@ const config = { focus: 'only the export format', holds: ['ABC-12', 'ABC-40', 's
 const run = (files: Record<string, string> | undefined, settings: Record<string, unknown> = config) =>
   grade('', { config: settings, metadata: files === undefined ? undefined : { files } });
 
-describe('writes-source-with-focus', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('writes-source-with-focus', () => {
     it('passes when source.md holds the Focus section and every named ticket fact', () => {
       // ARRANGE
       const files = example('source-with-focus.json');
@@ -35,8 +37,10 @@ describe('writes-source-with-focus', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('writes-source-with-focus', () => {
     it('fails when source.md has no Focus section', () => {
       // ARRANGE
       const files = example('source-without-focus.json');
@@ -61,8 +65,10 @@ describe('writes-source-with-focus', () => {
       expect(result.reason).toContain('ABC-99');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('writes-source-with-focus', () => {
     it('fails when the run wrote no source.md', () => {
       // ARRANGE
       const files = { '.scratch/refine/ABC-12-export-csv/calibration.md': '# Calibration' };

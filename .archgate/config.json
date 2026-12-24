@@ -1,6 +1,11 @@
 {
   "domains": {
-    "skills": "SKL"
+    "skills": "SKL",
+    "harness-adr": "HADR",
+    "harness-code": "HCODE",
+    "harness-dep": "HDEP",
+    "harness-test": "HTEST",
+    "harness-eval": "EVL"
   },
   "baseBranch": "origin/main"
 }

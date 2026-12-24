@@ -1,75 +1,16 @@
 /// <reference path="../rules.d.ts" />
 
 import { describe, expect, it } from 'vitest';
+
+import { fakeRuleContext } from '../rule-context.testing';
 import ruleSet from './SKL-002-skill-design.rules';
-
-interface Reported {
-  message: string;
-  file?: string;
-  line?: number;
-}
-
-function globToRegExp(pattern: string): RegExp {
-  const segments = pattern.split('/');
-  let body = '';
-  segments.forEach((segment, index) => {
-    const separator = index === 0 ? '' : '/';
-    if (segment === '**') {
-      body += index === segments.length - 1 ? `${separator}.*` : `${separator}(?:[^/]+/)*`;
-      return;
-    }
-    const literal = segment
-      .split('*')
-      .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))
-      .join('[^/]*');
-    body += segments[index - 1] === '**' ? literal : separator + literal;
-  });
-  return new RegExp(`^${body}$`);
-}
-
-function makeCtx(files: Record<string, string>) {
-  const violations: Reported[] = [];
-  const ctx = {
-    projectRoot: '/repo',
-    scopedFiles: Object.keys(files),
-    changedFiles: [],
-    async glob(pattern: string) {
-      const re = globToRegExp(pattern);
-      return Object.keys(files).filter((f) => re.test(f));
-    },
-    async grepFiles(pattern: RegExp, fileGlob: string) {
-      const re = globToRegExp(fileGlob);
-      const matches: GrepMatch[] = [];
-      for (const [file, content] of Object.entries(files)) {
-        if (!re.test(file)) continue;
-        content.split('\n').forEach((text, index) => {
-          const found = text.match(pattern);
-          if (found) {
-            matches.push({ file, line: index + 1, column: (found.index ?? 0) + 1, content: text });
-          }
-        });
-      }
-      return matches;
-    },
-    async readFile(path: string) {
-      if (path in files) return files[path];
-      throw new Error(`ENOENT: ${path}`);
-    },
-    report: {
-      violation: (detail: Reported) => violations.push(detail),
-      warning: () => {},
-      info: () => {},
-    },
-  } as unknown as RuleContext;
-  return { ctx, violations };
-}
 
 const rules = ruleSet.rules;
 const RULE = 'skill-human-gates-section';
 const FILE = 'skills/cleanup/SKILL.md';
 
 async function run(files: Record<string, string>) {
-  const { ctx, violations } = makeCtx(files);
+  const { ctx, violations } = fakeRuleContext(files);
   await rules[RULE].check(ctx);
   return violations;
 }

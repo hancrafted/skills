@@ -37,7 +37,6 @@ const opensSpec = (output: string, metadata: GraderContext['metadata']): boolean
   SPEC_OPEN.test(output) || changedSessionFile(metadata?.files ?? {}, 'spec.md') !== undefined;
 
 const grade: Grader = (output, { config, metadata }) => {
-  // SETUP
   const advance = typeof config?.advance === 'boolean' ? config.advance : undefined;
   const last = lastLine(output);
   const gate = {
@@ -47,10 +46,8 @@ const grade: Grader = (output, { config, metadata }) => {
     last,
   };
 
-  // CHECK
   const failure = advance === undefined ? NEEDS_ADVANCE : gateFailure(gate);
 
-  // VERDICT
   if (failure !== undefined) return verdict(false, failure);
   const moved = advance === true ? 'opens Spec and leaves the Explore close' : 'shows the Explore close again';
   return verdict(true, `output ${moved}`);

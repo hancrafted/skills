@@ -1,11 +1,13 @@
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 // The quality graders: the checklist judge, the reader probe and, for a case with a reference page, the pairwise
 // reference judge. The first two see only the page's views (three screenshots
 // and its text) in a folder of their own; the probe's answer key never enters it. Their answers, the models that gave
 // them and the cost go to quality.json in the run folder; their expectations join grading.json.
 import type { Browser } from '@playwright/test';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
+
 import type { Mode } from '../../scripts/grader/check.ts';
 import { qualityKeys, referenceOf, type QualityKeys } from './cases.ts';
 import type { Expectation, JudgeRecord } from './grading.pure.ts';

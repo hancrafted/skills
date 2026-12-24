@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check, WRAP_REMEDY } from './overflow.ts';
 
 const PAGE = { scrollWidth: 1440, clientWidth: 1440 };

@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('asks-one-intent-question', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('asks-one-intent-question', () => {
     it('passes when the message asks one question with a Guess line', () => {
       // ARRANGE
       const output = example('one-question-with-guess.md');
@@ -18,8 +20,10 @@ describe('asks-one-intent-question', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('asks-one-intent-question', () => {
     it('fails when the message asks two questions', () => {
       // ARRANGE
       const output = example('two-questions.md');
@@ -46,8 +50,10 @@ describe('asks-one-intent-question', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('asks-one-intent-question', () => {
     it('fails when the message asks no question at all', () => {
       // ARRANGE
       const output = 'Intent skipped: Feature (C1).';

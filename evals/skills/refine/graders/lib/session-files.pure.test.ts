@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { changedSessionFile } from './session-files.pure.ts';
 
 const SESSION = '.scratch/refine/2026-12-10-sentence-count';

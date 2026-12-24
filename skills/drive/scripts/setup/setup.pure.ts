@@ -1,4 +1,5 @@
 import { Document, type YAMLMap } from 'yaml';
+
 import { defaultsFor, openMapping, PARALLEL_DEFAULTS } from '../core/index.ts';
 
 export type EnforcerKind = 'adr-checker' | 'linter' | 'type-checker' | 'test-runner' | 'formatter' | 'check' | 'hook';

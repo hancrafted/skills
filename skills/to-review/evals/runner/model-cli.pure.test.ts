@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { chooseModelCli, parseReply } from './model-cli.pure.ts';
 
 const CLAUDE_STDOUT = JSON.stringify({

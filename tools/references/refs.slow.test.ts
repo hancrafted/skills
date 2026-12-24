@@ -13,7 +13,9 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { afterAll, describe, expect, it } from 'vitest';
+
 import { parseIndex } from './references.pure.ts';
 
 const REFS_SCRIPT = path.join(import.meta.dirname, 'refs.ts');

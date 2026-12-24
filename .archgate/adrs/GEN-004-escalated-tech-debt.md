@@ -28,7 +28,7 @@ Prohibition fails the other way: an agent forbidden to cut corners cuts them out
 
 ### 2. Mark and file (📜 Rule: `tech-debt-links-issue`)
 
-1. An accepted shortcut MUST carry a `tech-debt` comment at the fence: `// tech-debt: https://github.com/hancrafted/skills/issues/12`.
+1. An accepted shortcut MUST carry a marker at the fence. In YAML and shell it is a `tech-debt` comment: `# tech-debt: https://github.com/hancrafted/skills/issues/12`. In TypeScript, JavaScript and CSS it is the `debt:` pointer of HCODE-004 to a repo file that states the cost and links the issue, since HCODE-003 admits no other comment there.
 2. The issue link MUST sit on the marker's own line; a bare `#12` does not count.
 3. The issue carries the `tech-debt` label and states the cost and the undo.
 4. Prose naming the marker is not one: only a marker opening a comment is checked.
@@ -40,7 +40,7 @@ Prohibition fails the other way: an agent forbidden to cut corners cuts them out
 1. **DO** stop and ask before a shortcut, naming its cost. (Decision 1)
 2. **DO** proceed without asking when a change trades neither architecture nor agent legibility. (Decision 1)
 3. **DO** fence the shortcut and file its issue in the same change. (Decision 1)
-4. **DO** put the issue URL on the `tech-debt` line. (Decision 2, 📜 Rule: `tech-debt-links-issue`)
+4. **DO** put the issue URL on the `tech-debt` line, or in the file a `debt:` pointer names. (Decision 2, 📜 Rule: `tech-debt-links-issue`)
 
 ### Don'ts
 
@@ -61,7 +61,7 @@ Prohibition fails the other way: an agent forbidden to cut corners cuts them out
 
 ## Compliance and Enforcement
 
-1. **Rule** `tech-debt-links-issue` (archgate, error): source files under `skills/*/scripts/`, `tools/`, `evals/` and `.github/`; a `tech-debt` comment without an issue URL fails.
+1. **Rule** `tech-debt-links-issue` (archgate, error): source files under `skills/*/scripts/`, `tools/`, `evals/` and `.github/`; a `tech-debt` comment without an issue URL fails. HCODE-004 checks that a `debt:` pointer names a file that exists; review checks that the file links the issue.
 2. **Review:** a shortcut with no marker is caught by `/code-review`.
 
 **Exceptions:** raise a separate ADR; human approval required.

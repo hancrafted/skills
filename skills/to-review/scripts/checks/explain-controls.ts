@@ -1,4 +1,5 @@
 import { load, type CheerioAPI } from 'cheerio';
+
 import type { Check } from '../grader/check.ts';
 
 const PICK_HOOKS = ['[data-option]', '[data-next-action]'] as const;

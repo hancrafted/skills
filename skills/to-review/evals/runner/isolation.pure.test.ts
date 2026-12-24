@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { isolationProblems } from './isolation.pure.ts';
 
 // The sandbox sits in the system temp folder, as makeSandbox creates it; its parent is that temp folder.

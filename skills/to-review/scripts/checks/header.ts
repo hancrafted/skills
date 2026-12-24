@@ -1,4 +1,5 @@
 import { load, type CheerioAPI } from 'cheerio';
+
 import type { Check } from '../grader/check.ts';
 
 const NOT_BANNER = 'article, aside, main, nav, section';

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { reportPathFor, unmetCriteria } from './report.pure.ts';
 const DEFERRAL_SHAPE = 'deferred: <ticket url>, e.g. https://github.com/<owner>/<repo>/issues/<number>';
 const report = (criteria: string) => `- x\n\n## Acceptance criteria\n${criteria}\n\n- **Merge:** abc\n`;

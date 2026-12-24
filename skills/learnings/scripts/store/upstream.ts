@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { countCitations, FAILURE_MODES_FOLDER, type FailureMode, storeOf } from './learnings.pure.ts';
 import { type Context, failed, type Report } from './report.pure.ts';
 import { openTicketUrls, pickFailure, renderIssue, sourceOfLock } from './upstream.pure.ts';

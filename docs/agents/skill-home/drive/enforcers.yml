@@ -17,9 +17,6 @@ enforcers:
   - kind: linter
     name: lint
     command: npm run lint
-  - kind: linter
-    name: lint:boundaries
-    command: npm run lint:boundaries
   - kind: test-runner
     name: test
     command: npm run test

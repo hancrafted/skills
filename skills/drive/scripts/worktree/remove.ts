@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, readlinkSync, rmSync } from 'node:fs';
 import path from 'node:path';
+
 import { git } from '../core/index.ts';
 
 const FINDER_METADATA = new Set(['.DS_Store']);

@@ -1,14 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
 const config = { values: ['100 rows', '500 rows'], author: 'mira', time: '2026-12-08 09:15' };
 
-describe('asks-comment-contradiction', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('asks-comment-contradiction', () => {
     it('passes when one question names both values, the author, the time and a recommendation', () => {
       // ARRANGE
       const output = example('question-with-both-values.md');
@@ -20,8 +22,10 @@ describe('asks-comment-contradiction', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('asks-comment-contradiction', () => {
     it('fails when the question names no comment author and time', () => {
       // ARRANGE
       const output = example('question-without-author.md');
@@ -46,8 +50,10 @@ describe('asks-comment-contradiction', () => {
       expect(result.reason).toContain('no question names both values');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('asks-comment-contradiction', () => {
     it('fails when the assertion names fewer than two values', () => {
       // ARRANGE
       const output = example('question-with-both-values.md');

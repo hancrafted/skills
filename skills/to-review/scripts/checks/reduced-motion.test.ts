@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check } from './reduced-motion.ts';
 
 const STILL = { animations: [], transitions: [], smoothScroll: false, moving: false };

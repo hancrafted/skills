@@ -25,14 +25,11 @@ function recommendationVerdict(questions: readonly Question[], wanted: Concern):
 }
 
 const grade: Grader = (output, context) => {
-  // SETUP
   const questions = questionsAbout(output, 'concerns');
   const requested = optionalText(context.config?.recommends)?.toLowerCase();
 
-  // CHECK
   const wanted = CONCERNS.find((concern) => concern === requested);
 
-  // VERDICT
   if (requested !== undefined && wanted === undefined) {
     return verdict(false, `config.recommends is ${requested}, not one of ${CONCERNS.join(', ')}`);
   }

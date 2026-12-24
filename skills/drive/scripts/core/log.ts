@@ -1,5 +1,6 @@
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { CONFIG_PATH, parseConfig } from './config.pure.ts';
 import { run } from './git.ts';
 import { commandEntry, type LogEntry, logPath, serializeEntry, topicOfCommand } from './log.pure.ts';

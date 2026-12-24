@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync, rmdirSync } from 'node:fs';
 import path from 'node:path';
+
 import { parseDocument } from 'yaml';
+
 import { DRIVE_FOLDER, run } from '../core/index.ts';
 import { LEARNINGS_INSTALL, readRecordedVersion, renderHomeReadme, SELF } from './readme.pure.ts';
 

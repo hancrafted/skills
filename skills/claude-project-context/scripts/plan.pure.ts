@@ -1,4 +1,5 @@
 import path from 'node:path';
+
 import { parse, stringify } from 'yaml';
 
 export const OLD_HOME_PATH = 'docs/claude-project-context';

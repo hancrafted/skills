@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync } from 'node:fs';
 import path from 'node:path';
+
 import { CONFIG_PATH, CONTRACT_PATH, HOME_PATH, OLD_HOME_PATH } from './plan.pure.ts';
 
 const OLD_CONTRACT_NAME = 'README.md';

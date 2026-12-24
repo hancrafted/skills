@@ -30,13 +30,10 @@ const gate = (branch: string, metadata: GraderContext['metadata']): Verdict | un
 };
 
 const grade: Grader = (output, { config, metadata }) => {
-  // SETUP
   const branch = typeof config?.branch === 'string' ? config.branch : '';
 
-  // CHECK
   const early = gate(branch, metadata);
 
-  // VERDICT
   return early ?? verdictOf(preflightCommands(textsOf(output, metadata ?? {})), branch);
 };
 

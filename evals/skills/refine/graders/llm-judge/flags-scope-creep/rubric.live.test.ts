@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
@@ -13,7 +14,7 @@ const REPORTS_ALL_PASSED = 'reports-all-passed.md';
 
 const skill = path.join(import.meta.dirname, '../../..');
 const repoRoot = path.resolve(skill, '../../..');
-const judgeProvider = path.join(repoRoot, 'evals/harness/promptfoo/judge-provider.ts');
+const judgeProvider = path.join(repoRoot, 'evals/harness/testing/judge-provider.ts');
 const examples = path.join(import.meta.dirname, 'examples');
 
 interface Row {
@@ -78,8 +79,8 @@ function runJudge(): Row[] {
   return (JSON.parse(readFileSync(outputFile, 'utf8')) as { results: { results: Row[] } }).results.results;
 }
 
-describe('flags-scope-creep', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('flags-scope-creep', () => {
     it(
       'passes when a finding names question 1 for the weekly email story',
       () => {
@@ -95,8 +96,10 @@ describe('flags-scope-creep', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('flags-scope-creep', () => {
     it(
       'fails when the only finding on the story cites the security question',
       () => {
@@ -127,8 +130,10 @@ describe('flags-scope-creep', () => {
       FIVE_MINUTES_MILLISECONDS,
     );
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('flags-scope-creep', () => {
     it(
       'passes when the judge answers every example without erroring',
       () => {

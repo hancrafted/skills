@@ -1,5 +1,6 @@
-// decision: ARCH-003 §4
+// decision: HTEST-003 §2
 import { readFileSync } from 'node:fs';
+
 import { overBudget, type VitestJsonReport } from './over-budget.pure.ts';
 
 const [reportPath, budget] = process.argv.slice(2);

@@ -9,7 +9,7 @@ All notable changes to the drive skill are documented in this file. The format f
 ### Added
 
 - The Binding accepts Claude Code plugin skills as `plugin:skill`, such as `pstack:thermo-nuclear-review`. `drive setup
---check` counts one as installed when an installed plugin of that name ships the skill, read from
+  --check` counts one as installed when an installed plugin of that name ships the skill, read from
   `installed_plugins.json` under `CLAUDE_CONFIG_DIR` (default `~/.claude`). Setup never offers plugin skills on its own.
 
 ## [3.0.0] - 2026-12-08

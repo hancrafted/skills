@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check } from './diagrams.ts';
 
 const SOURCE = '\n  flowchart LR\n    Client --> Cache --> Service\n';

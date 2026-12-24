@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+
 import type { Check } from '../grader/check.ts';
 import { controlProblem } from '../grader/feedback.pure.ts';
 import {
@@ -39,7 +40,8 @@ export interface FailuresObservation {
   readonly copy: FailedPath & { readonly success: string };
   readonly save: FailedPath & { readonly success: string; readonly downloaded: boolean };
   readonly reset:
-    (FailedPath & { readonly success: string; readonly asked: boolean; readonly clearedOnConfirm: boolean }) | null;
+    | (FailedPath & { readonly success: string; readonly asked: boolean; readonly clearedOnConfirm: boolean })
+    | null;
 }
 
 async function afterFailure(page: Page, pageId: string, fail: () => Promise<unknown>): Promise<FailedPath> {

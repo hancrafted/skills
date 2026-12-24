@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('asks-concern-choice', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('asks-concern-choice', () => {
     it('passes when the concern question offers product, engineering and verification', () => {
       // ARRANGE
       const output = example('offers-three-concerns.md');
@@ -88,8 +90,10 @@ describe('asks-concern-choice', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('asks-concern-choice', () => {
     it('fails when the concerns appear only as a saved answer listed with an arrow', () => {
       // ARRANGE
       const output = example('lists-concerns-as-saved-answer.md');
@@ -145,8 +149,10 @@ describe('asks-concern-choice', () => {
       expect(result.reason).toContain(named);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('asks-concern-choice', () => {
     it('fails when the output is empty', () => {
       // ARRANGE
       const empty = '';

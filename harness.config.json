@@ -1,0 +1,76 @@
+{
+  "baseBranch": "main",
+  "sourceGlobs": [
+    "skills/*/scripts/**/*.ts",
+    "evals/**/*.ts",
+    "tools/**/*.ts",
+    "tests/**/*.ts",
+    ".archgate/adrs/*.ts",
+    "*.config.ts",
+    "vitest.setup.ts",
+    "vitest.live.setup.ts"
+  ],
+  "docsGlobs": ["*.md", "docs/**/*.md"],
+  "buildScript": null,
+  "extraVerifySteps": [],
+  "adrExemptions": {},
+  "jsdocGlobs": [],
+  "zoneGlobs": {
+    "claude-project-context": {
+      "globs": ["skills/claude-project-context/**"],
+      "allow": []
+    },
+    "drive": {
+      "globs": ["skills/drive/**"],
+      "allow": []
+    },
+    "learnings": {
+      "globs": ["skills/learnings/**"],
+      "allow": []
+    },
+    "refine": {
+      "globs": ["skills/refine/**"],
+      "allow": []
+    },
+    "to-review": {
+      "globs": ["skills/to-review/**"],
+      "allow": []
+    },
+    "evals-harness": {
+      "globs": ["evals/harness/**"],
+      "allow": []
+    },
+    "evals-refine": {
+      "globs": ["evals/skills/refine/**"],
+      "allow": ["evals-harness"]
+    },
+    "tools": {
+      "globs": ["tools/**"],
+      "allow": []
+    },
+    "test-helpers": {
+      "globs": ["tests/**"],
+      "allow": ["tools"]
+    }
+  },
+  "slots": "off",
+  "adrPacks": ["evl"],
+  "integrations": [
+    "archgate",
+    "oxlint",
+    "oxfmt",
+    "vitest",
+    "knip",
+    "fallow",
+    "markdown-harness",
+    "verify",
+    "husky",
+    "github-ci",
+    "nightly",
+    "trivy",
+    "eval"
+  ],
+  "oxlintRules": ["complexity", "max-lines-per-function", "max-params", "max-depth", "max-lines"],
+  "huskyHooks": ["pre-commit", "pre-push"],
+  "hancraftedVersion": "0.3.2"
+}

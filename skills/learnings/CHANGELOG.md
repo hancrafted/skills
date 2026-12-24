@@ -4,6 +4,12 @@ All notable changes to the learnings skill are documented in this file. The form
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the skill follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-23
+
+### Changed
+
+- The steps that check a store call `hancrafted markdown check` instead of `mh check`, the command drive's setup already writes into a project's docs check. The contract the skill writes names `hancrafted markdown query`, and the skill needs the `hancrafted` CLI instead of `@hancrafted/markdown-harness`.
+
 ## [0.4.0] - 2026-12-08
 
 ### Changed

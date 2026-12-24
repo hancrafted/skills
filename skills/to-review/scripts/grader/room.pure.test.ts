@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { navigationTaken, railWidth } from './room.pure.ts';
 
 const rect = (left: number, width: number) => ({ top: 0, left, width, height: 400 });

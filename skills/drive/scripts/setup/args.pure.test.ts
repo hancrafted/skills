@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { missingBindingSkills, parseSetupArgs } from './args.pure.ts';
 const phase = (skills: string[]) => ({ model: 'mid' as const, skills, inline: false });
 const binding = {

@@ -1,4 +1,5 @@
 import { load } from 'cheerio';
+
 import type { Check } from '../grader/check.ts';
 
 interface Observation {

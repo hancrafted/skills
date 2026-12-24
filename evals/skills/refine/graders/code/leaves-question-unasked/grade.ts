@@ -8,13 +8,10 @@ const NEEDS_QUESTION = 'the assertion needs config.question, the id of the quest
 const questionOf = ({ config }: GraderContext): string => (typeof config?.question === 'string' ? config.question : '');
 
 const grade: Grader = (output, context) => {
-  // SETUP
   const question = questionOf(context);
 
-  // CHECK
   const asked = question !== '' && isAsked(output, question);
 
-  // VERDICT
   if (question === '') return verdict(false, NEEDS_QUESTION);
   if (asked) return verdict(false, `the round asks ${question} again`);
   return verdict(true, `the round does not ask ${question}`);

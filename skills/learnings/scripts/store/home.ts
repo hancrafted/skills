@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, renameSync } from 'node:fs';
 import path from 'node:path';
+
 import { CONTRACT_FILE, LEARNINGS_HOME, LEGACY_CONTRACT_FILE, LEGACY_LEARNINGS_HOME } from './learnings.pure.ts';
 
 const BOTH_HOMES = `both ${LEGACY_LEARNINGS_HOME}/ and ${LEARNINGS_HOME}/ exist; merge them by hand into ${LEARNINGS_HOME}/, delete ${LEGACY_LEARNINGS_HOME}/, then rerun`;

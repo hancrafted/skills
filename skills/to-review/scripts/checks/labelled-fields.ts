@@ -1,4 +1,5 @@
 import { load, type CheerioAPI } from 'cheerio';
+
 import type { Check } from '../grader/check.ts';
 
 const FIELDS = 'input, select, textarea';

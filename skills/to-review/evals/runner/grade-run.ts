@@ -1,9 +1,11 @@
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+
 // Grades one run folder into grading.json. It reads only that folder (run.json for the case, mode and workspace
 // roots, tools.json, transcript.jsonl and the pages in pages/) plus the case's frozen checklist and probe. Each grader
 // adds expectations in `expectationsOf`: mechanical, isolation, then the checklist judge and the reader probe.
 import type { Browser } from '@playwright/test';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
+
 import type { Asked, Check, Mode } from '../../scripts/grader/check.ts';
 import { gradeFile } from '../../scripts/grader/run.ts';
 import {

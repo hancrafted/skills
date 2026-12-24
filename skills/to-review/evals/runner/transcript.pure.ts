@@ -26,11 +26,13 @@ interface Block {
   readonly input?: Record<string, unknown>;
 }
 
+const isEvent = (value: unknown): value is Event => value !== null && typeof value === 'object';
+
 function events(lines: readonly string[]): Event[] {
   return lines.flatMap((text) => {
     try {
       const event: unknown = JSON.parse(text);
-      return event !== null && typeof event === 'object' ? [event as Event] : [];
+      return isEvent(event) ? [event] : [];
     } catch {
       return [];
     }
@@ -40,7 +42,7 @@ function events(lines: readonly string[]): Event[] {
 export function toolCalls(lines: readonly string[]): ToolCall[] {
   return events(lines)
     .filter((event) => event.type === 'assistant')
-    .flatMap((event) => ((event.message as { content?: Block[] } | undefined)?.content ?? []) as Block[])
+    .flatMap((event) => (event.message as { content?: Block[] } | undefined)?.content ?? [])
     .filter((block) => block.type === 'tool_use')
     .map((block) => ({ name: String(block.name), input: block.input ?? {} }));
 }

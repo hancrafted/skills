@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { auditNfrItems, nfrItemsOf } from './nfr-items.pure.ts';
 
 const SPEC = '.scratch/refine/2026-12-11-show-words/spec.md';

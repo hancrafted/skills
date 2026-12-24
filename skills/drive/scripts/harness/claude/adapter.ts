@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+
 import { appendLog, branchOf, configuredWorktree, run } from '../../core/index.ts';
 import {
   agentTranscriptOf,

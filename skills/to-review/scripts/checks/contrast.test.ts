@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { check, contrastRatio } from './contrast.ts';
 
 const WHITE = [255, 255, 255, 1] as const;

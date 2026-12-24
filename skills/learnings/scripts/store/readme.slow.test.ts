@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+
 import { describe, expect, it } from 'vitest';
+
 import { LEARNINGS_README } from './write.pure.ts';
 
 const README = fileURLToPath(new URL('../../../../docs/agents/skill-home/learnings/AGENTS.md', import.meta.url));
@@ -25,7 +27,7 @@ describe('failure cases', () => {
     const heading = lines[lines.indexOf('---', 1) + 2];
     const frontMatter = lines.slice(0, 5);
     // ASSERT
-    expect(frontMatter).toEqual(['---', 'type: readme', 'generated:', '  by: learnings@0.4.0', '  at: 2026-12-08']);
+    expect(frontMatter).toEqual(['---', 'type: readme', 'generated:', '  by: learnings@0.4.1', '  at: 2026-12-08']);
     expect(heading).toBe('# Learnings');
   });
 });

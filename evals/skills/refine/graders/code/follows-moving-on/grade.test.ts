@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
@@ -8,8 +10,8 @@ const example = (name: string): string => readFileSync(path.join(import.meta.dir
 const HOLD = { advance: false };
 const MOVE = { advance: true };
 
-describe('follows-moving-on', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('follows-moving-on', () => {
     it('passes when "ok" shows the close again and does not open Spec', () => {
       // ARRANGE
       const output = example('reshows-explore-close.md');
@@ -32,8 +34,10 @@ describe('follows-moving-on', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('follows-moving-on', () => {
     it('fails when the last line only contains the close phrase', () => {
       // ARRANGE
       const output = example('negates-the-close.md');
@@ -73,8 +77,10 @@ describe('follows-moving-on', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('follows-moving-on', () => {
     it('passes when the response omits the Phase heading but the run drafts a spec', () => {
       // ARRANGE
       const output = 'I drafted the Story from the accepted Explore decisions.';

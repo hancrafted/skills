@@ -2,7 +2,9 @@ import { spawnSync } from 'node:child_process';
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { REPO_ROOT } from './helpers/commit-gate';
 
 function fileFinding(env: Record<string, string> = {}) {
@@ -33,35 +35,48 @@ function fileFinding(env: Record<string, string> = {}) {
   }
 }
 
-describe('nightly issue reporting', () => {
-  describe('success cases', () => {
-    it('opens a triage issue when the finding has no open issue', () => {
-      const result = fileFinding();
-      expect(result.status).toBe(0);
-      expect(result.stdout).toContain(
-        'issue create --title Budget finding --label needs-triage --body Slow test details',
-      );
-    });
-
-    it('comments on an existing finding without creating a duplicate', () => {
-      const result = fileFinding({ OPEN_ISSUE: '42' });
-      expect(result.status).toBe(0);
-      expect(result.stdout).toContain('issue comment 42 --body Slow test details');
-      expect(result.stdout).not.toContain('issue create');
-    });
+describe('success cases', () => {
+  it('opens a triage issue when the finding has no open issue', () => {
+    // ARRANGE
+    const created = 'issue create --title Budget finding --label needs-triage --body Slow test details';
+    // ACT
+    const result = fileFinding();
+    // ASSERT
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain(created);
   });
 
-  describe('failure cases', () => {
-    it('does not create an issue when GitHub could not list existing findings', () => {
-      const result = fileFinding({ LIST_FAIL: '1' });
-      expect(result.status).not.toBe(0);
-      expect(result.stdout).not.toContain('issue create');
-    });
+  it('comments on an existing finding without creating a duplicate', () => {
+    // ARRANGE
+    const env = { OPEN_ISSUE: '42' };
+    // ACT
+    const result = fileFinding(env);
+    // ASSERT
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('issue comment 42 --body Slow test details');
+    expect(result.stdout).not.toContain('issue create');
   });
+});
 
-  describe('edge cases', () => {
-    it('targets the workflow repository explicitly', () => {
-      expect(fileFinding().stdout).toContain('--repo hancrafted/skills');
-    });
+describe('failure cases', () => {
+  it('does not create an issue when GitHub could not list existing findings', () => {
+    // ARRANGE
+    const env = { LIST_FAIL: '1' };
+    // ACT
+    const result = fileFinding(env);
+    // ASSERT
+    expect(result.status).not.toBe(0);
+    expect(result.stdout).not.toContain('issue create');
+  });
+});
+
+describe('edge cases', () => {
+  it('targets the workflow repository explicitly', () => {
+    // ARRANGE
+    const target = '--repo hancrafted/skills';
+    // ACT
+    const result = fileFinding();
+    // ASSERT
+    expect(result.stdout).toContain(target);
   });
 });

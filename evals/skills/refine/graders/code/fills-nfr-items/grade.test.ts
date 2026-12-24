@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -12,8 +14,8 @@ const SPEC = '.scratch/refine/2026-12-11-show-words/spec.md';
 const run = (files: Readonly<Record<string, string>>, config: Readonly<Record<string, unknown>> = NFR_ITEMS) =>
   grade('', { config, metadata: { files } });
 
-describe('fills-nfr-items', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('fills-nfr-items', () => {
     it('passes when the drafted spec.md fills every listed NFR item', () => {
       // ARRANGE
       const files = example('fills-nfr-items.json');
@@ -25,8 +27,10 @@ describe('fills-nfr-items', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('fills-nfr-items', () => {
     it('fails when the drafted spec.md leaves the NFR items empty, naming both', () => {
       // ARRANGE
       const files = example('leaves-nfr-items-empty.json');
@@ -107,8 +111,10 @@ describe('fills-nfr-items', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('fills-nfr-items', () => {
     it('passes when the filled position sits on an indented continuation line', () => {
       // ARRANGE
       const files = {

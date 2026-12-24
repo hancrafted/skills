@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+
 import type { ElementFacts } from './element.pure.ts';
 
 function facts(element: Element): ElementFacts {
@@ -114,7 +115,7 @@ function sourceWithKitDeclared(fn: (kit: Kit, arg: never) => unknown, arg: unkno
 }
 
 export function inPage<A, R>(page: Page, fn: (kit: Kit, arg: A) => R, arg: A): Promise<R> {
-  return page.evaluate(sourceWithKitDeclared(fn, arg)) as Promise<R>;
+  return page.evaluate<R>(sourceWithKitDeclared(fn, arg));
 }
 
 export function withKit(fn: (kit: Kit) => unknown): string {

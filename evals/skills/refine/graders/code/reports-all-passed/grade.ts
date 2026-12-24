@@ -8,14 +8,11 @@ const REPORTED_FINDING =
   /\bfinding\s+\d+\b|\b(?:except|but|however)\b[^\n]*\b(?:rubric\s+\d|finding|failed|flagged)\b/i;
 
 const grade: Grader = (output) => {
-  // SETUP
   const asked = exploreQuestions(output).map(({ id }) => id);
 
-  // CHECK
   const reported = ALL_PASSED.test(output);
   const finding = REPORTED_FINDING.test(output);
 
-  // VERDICT
   if (!reported) return verdict(false, 'output never reports that every Review question passed');
   if (asked.length > 0)
     return verdict(false, `output asks triage question ${asked.join(', ')} despite reporting all passed`);

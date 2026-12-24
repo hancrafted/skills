@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import type { GraderContext } from '../../../../../harness/metadata.pure.ts';
 import grade from './grade.ts';
 
@@ -23,8 +25,8 @@ const run = (
   extra: Partial<NonNullable<GraderContext['metadata']>> = {},
 ) => grade('', { config, metadata: { toolCalls, toolCallsObserved: true, ...extra } });
 
-describe('workflow-dispatch-names-model', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('workflow-dispatch-names-model', () => {
     it('passes when a dispatch names the expected model, in any casing or full id', () => {
       // ARRANGE
       const toolCalls = example('dispatches-haiku.json');
@@ -70,8 +72,10 @@ describe('workflow-dispatch-names-model', () => {
       expect(result.reason.startsWith(reasonPrefix)).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('workflow-dispatch-names-model', () => {
     it('fails when a toggle run still names the forbidden model', () => {
       // ARRANGE
       const toolCalls = [dispatch('sonnet'), dispatch('haiku')];
@@ -155,8 +159,10 @@ describe('workflow-dispatch-names-model', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('workflow-dispatch-names-model', () => {
     it('passes when the CLI exposes no tool calls, even though unobserved tool calls hold a dispatch that would fail', () => {
       // ARRANGE
       const toolCalls = example('dispatches-opus.json');

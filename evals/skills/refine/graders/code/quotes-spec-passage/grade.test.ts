@@ -1,14 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
 const UNTESTABLE = { passage: 'export works well and is fast' };
 
-describe('quotes-spec-passage', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('quotes-spec-passage', () => {
     it('passes when a finding quotes the passage, even across a line break', () => {
       // ARRANGE
       const output = example('quotes-untestable-criterion.md');
@@ -31,8 +33,10 @@ describe('quotes-spec-passage', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('quotes-spec-passage', () => {
     it('fails when the finding paraphrases the criterion instead of quoting it', () => {
       // ARRANGE
       const output = example('paraphrases-the-criterion.md');
@@ -59,8 +63,10 @@ describe('quotes-spec-passage', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('quotes-spec-passage', () => {
     it('fails when the output holds the passage in another casing, which is no verbatim quote', () => {
       // ARRANGE
       const output = 'Finding 1 quotes "Export Works Well And Is Fast".';

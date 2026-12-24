@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { EPIC_BODIES } from './dispatch-fixtures.ts';
 import { checkTickets, epicOfTickets, globsOverlap, parseTicket } from './dispatch.pure.ts';
 const tickets = (numbers: readonly number[]) => numbers.map((n) => parseTicket(n, EPIC_BODIES[n] ?? ''));

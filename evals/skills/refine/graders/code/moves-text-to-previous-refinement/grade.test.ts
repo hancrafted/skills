@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -15,8 +17,8 @@ const CONFIG = {
 const run = (files: Readonly<Record<string, string>>, config: Readonly<Record<string, unknown>> = CONFIG) =>
   grade('', { config, metadata: { files } });
 
-describe('moves-text-to-previous-refinement', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('moves-text-to-previous-refinement', () => {
     it('passes when the old text sits verbatim in the last section and nowhere above', () => {
       // ARRANGE
       const files = example('moves-verbatim.json');
@@ -28,8 +30,10 @@ describe('moves-text-to-previous-refinement', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('moves-text-to-previous-refinement', () => {
     it('fails when the spec has no Previous refinement section', () => {
       // ARRANGE
       const files = example('drops-old-text.json');
@@ -66,8 +70,10 @@ describe('moves-text-to-previous-refinement', () => {
       expect(result.reason).toContain('not the last section');
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('moves-text-to-previous-refinement', () => {
     it('fails when the run wrote no spec.md', () => {
       // ARRANGE
       const files = { 'notes.md': 'nothing' };

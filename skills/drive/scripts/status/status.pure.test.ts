@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import {
   derivePhase,
   type Facts,
@@ -190,8 +191,8 @@ describe('success cases', () => {
       const unknownEpic = derivePhase(allMerged).next;
       // ASSERT
       expect(none).toContain(expectedNone);
-      expect(draft).toEqual(expect.stringContaining(expectedDraft[0] as string));
-      expect(draft).toEqual(expect.stringContaining(expectedDraft[1] as string));
+      expect(draft).toEqual(expect.stringContaining(expectedDraft[0]));
+      expect(draft).toEqual(expect.stringContaining(expectedDraft[1]));
       expect(ready).toContain(expectedReady);
       expect(unknownEpic).toContain('--spec <epic>');
     });

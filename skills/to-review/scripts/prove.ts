@@ -1,6 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { FIXTURE_ASKED, fixtureNames, fixturePage } from './grader/fixtures.ts';
 import { loadChecks } from './grader/registry.ts';
 import { proofOf, type Proof } from './grader/report.pure.ts';

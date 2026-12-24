@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { COMMENT } from '../grader/feedback.pure.ts';
 import { check, type ExportObservation } from './export.ts';
 

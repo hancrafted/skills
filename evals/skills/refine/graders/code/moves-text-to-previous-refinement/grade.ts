@@ -36,14 +36,11 @@ const filesVerdict = (files: Readonly<Record<string, string>>, verbatim: readonl
 };
 
 const grade: Grader = (_output, { config, metadata }) => {
-  // SETUP
   const verbatim = stringsOf(config?.verbatim);
   const files = metadata?.files;
 
-  // CHECK
   const ready = verbatim.length > 0 && files !== undefined;
 
-  // VERDICT
   if (verbatim.length === 0) return verdict(false, NEEDS_CONFIG);
   if (!ready) return verdict(false, NO_FILES);
   return filesVerdict(files, verbatim);

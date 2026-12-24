@@ -1,0 +1,40 @@
+/// <reference path="../rules.d.ts" />
+
+// decision: HADR-001 §3
+const ADR_MD_GLOB = '.archgate/adrs/*.md';
+const ADR_BASENAME_RE = /^([A-Z][A-Z0-9]*-\d{3})-.+\.md$/;
+const MAX_ADR_CHARS = 12_000;
+
+function basename(p: string): string {
+  return p.split('/').pop() ?? p;
+}
+
+function adrFiles(files: string[]): string[] {
+  return files.filter((f) => ADR_BASENAME_RE.test(basename(f)));
+}
+
+function codePointCount(text: string): number {
+  return Array.from(text).length;
+}
+
+export default {
+  rules: {
+    'adr-size-budget': {
+      description:
+        'An ADR markdown file stays under the character budget — its whole body loads into agent context on every Read matching its paths:, so length is a cost paid per Read, not per commit.',
+      severity: 'error',
+      async check(ctx) {
+        const files = adrFiles(await ctx.glob(ADR_MD_GLOB));
+        for (const file of files) {
+          const size = codePointCount(await ctx.readFile(file));
+          if (size > MAX_ADR_CHARS) {
+            ctx.report.violation({
+              message: `ADR is ${size} characters, over the ${MAX_ADR_CHARS}-character budget — split Disciplines by glob into a second ADR, or compress prose to one-line imperatives (HADR-001 [adr-size-budget]).`,
+              file,
+            });
+          }
+        }
+      },
+    },
+  },
+} satisfies RuleSet;

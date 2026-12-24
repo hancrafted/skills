@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { exitProblem, parseLsRemote, pushedLine, remoteDiffersFrom } from './push.pure.ts';
 const HEAD = 'a'.repeat(40);
 const OTHER = 'b'.repeat(40);

@@ -2,7 +2,9 @@ import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { describe, expect, it, vi } from 'vitest';
+
 import type { Timing } from '../core/index.ts';
 import { withLock } from './lock.fixture.ts';
 import { forkDateBeforeMerge, mergeIntoBase, withMergeLock } from './merge.ts';

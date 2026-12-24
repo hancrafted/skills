@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { bumpRepo, cacheDirOf, checkoutsAt, existsAtPin, linkIntoWorktree, syncRepo } from './git-cache.ts';
 import { indexPathsOf, isUnder, parseIndex, replaceCommits } from './references.pure.ts';
 

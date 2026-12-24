@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import type { FailureMode } from './learnings.pure.ts';
 import { openTicketUrls, pickFailure, renderIssue, sourceOfLock } from './upstream.pure.ts';
 

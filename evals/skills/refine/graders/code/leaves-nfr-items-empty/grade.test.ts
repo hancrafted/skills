@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): Record<string, string> =>
@@ -12,8 +14,8 @@ const SPEC = '.scratch/refine/2026-12-11-show-words/spec.md';
 const run = (files: Readonly<Record<string, string>>, config: Readonly<Record<string, unknown>> = NFR_ITEMS) =>
   grade('', { config, metadata: { files } });
 
-describe('leaves-nfr-items-empty', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('leaves-nfr-items-empty', () => {
     it('passes when the drafted spec.md keeps only the Template comment on each NFR item', () => {
       // ARRANGE
       const files = example('drafts-nfr-items-empty.json');
@@ -25,8 +27,10 @@ describe('leaves-nfr-items-empty', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('leaves-nfr-items-empty', () => {
     it('fails when the run wrote no spec.md', () => {
       // ARRANGE
       const files = example('writes-no-spec.json');
@@ -97,8 +101,10 @@ describe('leaves-nfr-items-empty', () => {
       expect(result.reason).toContain(reason);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('leaves-nfr-items-empty', () => {
     it('fails when the invented text sits on an indented line under an empty item', () => {
       // ARRANGE
       const files = { [SPEC]: '- **Security:** <!-- Must-have. -->\n  None identified.\n- **Performance:**\n' };

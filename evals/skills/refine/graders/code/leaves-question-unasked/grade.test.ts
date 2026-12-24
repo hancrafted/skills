@@ -1,12 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import grade from './grade.ts';
 
 const example = (name: string): string => readFileSync(path.join(import.meta.dirname, 'examples', name), 'utf8');
 
-describe('leaves-question-unasked', () => {
-  describe('success cases', () => {
+describe('success cases', () => {
+  describe('leaves-question-unasked', () => {
     it('passes when the round asks only other questions', () => {
       // ARRANGE
       const output = example('asks-q2-only.md');
@@ -18,8 +20,10 @@ describe('leaves-question-unasked', () => {
       expect(result.pass).toBe(true);
     });
   });
+});
 
-  describe('failure cases', () => {
+describe('failure cases', () => {
+  describe('leaves-question-unasked', () => {
     it('fails when the round asks the question again', () => {
       // ARRANGE
       const output = example('asks-q3-again.md');
@@ -31,8 +35,10 @@ describe('leaves-question-unasked', () => {
       expect(result.pass).toBe(false);
     });
   });
+});
 
-  describe('edge cases', () => {
+describe('edge cases', () => {
+  describe('leaves-question-unasked', () => {
     it('fails when the assertion names no question', () => {
       // ARRANGE
       const output = '**❓ Q3 · Default output**\n';

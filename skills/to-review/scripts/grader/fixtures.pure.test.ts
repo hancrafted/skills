@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { applyDefect, checkOfFixture } from './fixtures.pure.ts';
 
 describe('success cases', () => {

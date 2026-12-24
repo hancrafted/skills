@@ -20,14 +20,11 @@ function specVerdict(items: readonly string[], audit: NfrItemsAudit | undefined)
 }
 
 const grade: Grader = (_output, { config, metadata }) => {
-  // SETUP
   const items = nfrItemsOf(config);
   const files = metadata?.files;
 
-  // CHECK
   const audit = files === undefined || items === undefined ? undefined : auditNfrItems(files, items);
 
-  // VERDICT
   if (items === undefined) return verdict(false, NEEDS_ITEMS);
   if (files === undefined) return verdict(false, NO_FILES);
   return specVerdict(items, audit);

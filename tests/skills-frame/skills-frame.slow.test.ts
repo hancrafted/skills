@@ -1,5 +1,7 @@
 import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+
 import { checkBody, checkRoot, CONTEXT_AND_GATES, FRAME, insertBefore, REPO_ROOT } from './helpers';
 
 const MISSING = 'BODY_STRUCTURE__HEADING_MISSING';

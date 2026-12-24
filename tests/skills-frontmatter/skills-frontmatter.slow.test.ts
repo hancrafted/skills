@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { checkSkill } from './helpers';
 
 const RULE_ID = 'agentskills-spec';
