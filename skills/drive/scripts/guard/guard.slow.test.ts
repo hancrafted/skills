@@ -9,8 +9,9 @@ function dropGitVariablesACommitHookExports(): void {
 }
 dropGitVariablesACommitHookExports();
 const CLI = path.join(import.meta.dirname, '..', 'drive.ts');
+const IDENTITY = ['-c', 'user.name=t', '-c', 'user.email=t@t'];
 const git = (cwd: string, ...args: string[]): string =>
-  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], {
+  execFileSync('git', [...IDENTITY, ...args], {
     cwd,
     encoding: 'utf8',
   }).trim();
@@ -149,7 +150,7 @@ describe('edge cases', () => {
       put(root, 'GLOSSARY.md', 'main glossary');
       git(root, 'commit', '-qam', 'main edit');
       git(root, 'checkout', '-q', 'feat/x');
-      spawnSync('git', ['merge', 'main'], { cwd: root });
+      spawnSync('git', [...IDENTITY, 'merge', 'main'], { cwd: root });
       put(root, 'src/a.ts', 'resolved');
       git(root, 'add', 'src/a.ts');
       // ACT
