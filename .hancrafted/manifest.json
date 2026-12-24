@@ -379,8 +379,7 @@
       "policy": "tool"
     },
     "file:vitest.config.ts": {
-      "digest": "sha256:e2a622356fc4534343848be06d86d09572726c2ee4dcff963793c142477e8591",
-      "policy": "tool"
+      "policy": "kept"
     },
     "file:vitest.live.config.ts": {
       "digest": "sha256:d2bd6c20599e3128a8a1a265fffa1238c6e234a0276639e6ca84c4741eb781cf",
