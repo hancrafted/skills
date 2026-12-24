@@ -18,7 +18,7 @@ The Operator approved this on 2026-11-19, in the drive-to-skills grill. `/drive`
    - The skill, installed: an issue on the repo `skills-lock.json` names as its source.
    - The skill, authored in `skills/` (as here): a branch in this repo.
 5. **A failure mode lives where its fix lives.** Records, the evidence, stay in the repo whose Workflow wrote them. A failure mode about drive itself is an issue on this repo; the consumer's failure-mode file carries `status: ticket` and the issue's URL, so recurrences are still counted locally.
-6. **Drive's code meets this repo's gate on arrival.** The port brings tests to `ARCH-003-testing`'s three suite blocks and AAA marks, `yaml` to `ARCH-001-dependency-admission-bar`'s tilde range, scripts to the dependency-cruiser rules (`pure-no-node-io`, `no-cross-skill-scripts`) and names to `GEN-007-naming`. Fixtures name no content-library facts.
+6. **Drive's code meets this repo's gate on arrival.** The port brings tests to `HTEST-002`'s three suite blocks and AAA marks, `yaml` to `HDEP-002`'s tilde range, scripts to the import boundaries (`ARCH-004` and the fallow zones) and names to `HCODE-005`. Fixtures name no content-library facts.
 7. **Two releases.** `1.0.0` is the port: today's behaviour, passing this repo's gate, run by this repo and content-library. `2.0.0` is setup v2 (`docs/decision-records/drive/0005-drive-setup-is-a-scan-an-interview-and-an-apply.md` to `docs/decision-records/drive/0007-drive-runs-on-four-harnesses.md`). Both consumers reach `2.0.0` through its own migration path.
 
 ## Considered options
@@ -34,4 +34,4 @@ The Operator approved this on 2026-11-19, in the drive-to-skills grill. `/drive`
 - A drive fix found in content-library reaches it only through an issue here, a release and `npx skills update`; the learning is not lost, but it is no longer instant.
 - This repo becomes drive's second consumer and dogfoods it, which surfaces the content-library assumptions the code still carries.
 - About 30 of content-library's failure modes are about drive itself; the port files them here, so this repo's Fortify starts with history.
-- Enforcement: this repo's `npm run verify` (vitest fast and slow lanes, dependency-cruiser, archgate, `mh check` per skill) covers the code; `skills-lock.json` pins each consumer; Fortify's routing is checked by review only.
+- Enforcement: this repo's `npm run verify` (the fast tests, fallow, archgate and `hancrafted markdown check`) and `npm run test:slow` covers the code; `skills-lock.json` pins each consumer; Fortify's routing is checked by review only.
