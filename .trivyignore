@@ -1,0 +1,8 @@
+# domutils 3.2.2, through cheerio 1.2.0. The fix is in domutils 4.1, which cheerio 1.2.0 breaks on.
+# Both can only exhaust CPU or memory. Remove these lines once cheerio accepts domutils 4.1.
+
+# Feed parsing (getFeed), which this repository never calls.
+CVE-2026-145164 exp:2027-03-24
+
+# Selector matching (removeSubsets), which the to-review checks run on local review pages.
+CVE-2026-145165 exp:2027-03-24
