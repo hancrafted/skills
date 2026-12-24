@@ -11,6 +11,7 @@ export default defineConfig({
       '.agents/**',
       '.claude/**',
       '.worktrees/**',
+      '.references/**',
       '**/*.slow.test.ts',
       '**/*.build.test.ts',
       '**/*.live.test.ts',
