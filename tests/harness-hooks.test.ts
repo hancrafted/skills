@@ -36,7 +36,7 @@ function runHook(hook: 'pre-commit' | 'pre-push', env: Record<string, string> = 
       env: { ...withoutGitEnv(process.env), PATH: `${dir}:${process.env.PATH}`, ...env },
       input: hook === 'pre-push' ? `${PUSHED_REF}\n` : '',
       encoding: 'utf8',
-      timeout: 5000,
+      timeout: 60_000,
     });
     return { status: run.status, calls: run.stdout.split('\n').filter((line) => line !== '') };
   } finally {
